@@ -89,7 +89,7 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "1ee4f346ee3927683765ee3a4933be5b9372337d"
+      "commit": "b25f93fe1bb35593482f0a68dae995e7a0f60660"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
