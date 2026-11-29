@@ -47,7 +47,10 @@
       "kind": "debian"
     },
     "xr-controller-tracking": {
-      "kind": "debian"
+      "kind": "debian",
+      "required_compiler_headers": [
+        "xr/device/a081_controller_input_wire.h"
+      ]
     },
     "xr-spatial-kit": {
       "kind": "debian"
