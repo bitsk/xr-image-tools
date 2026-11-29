@@ -3,7 +3,7 @@
   "components": {
     "xr-kernel": {
       "repository": "https://github.com/bitsk/xr-kernel",
-      "commit": "d56d9f56e7202f76b2fcb290d9180263f85825d7"
+      "commit": "524760a3f6dcce83968cdfb8cf19ed5d4df44ecb"
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
