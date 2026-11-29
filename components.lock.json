@@ -7,16 +7,16 @@
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
-      "commit": "b94af8bd0634a0d44851a584124fe1b747139bc9",
+      "commit": "7033d2def78d56afdc7e9cf7cac6af009d375824",
       "public_headers_sha256": {
-        "include/xr/device/a081_camera_capture.hpp": "d7f2b6986b32f90864cdc84082f06d21d1c5fa5d923fcd7c27f65ed85b01c0eb",
+        "include/xr/device/a081_camera_capture.hpp": "c1b836db81f0530e081bc757375a814ca2c9c181a576cd06755be51150cd878f",
         "include/xr/device/a081_camera_groups.hpp": "f2780f093a71771561d810851d02635e9698de92d140c4b00aade6278ed24630",
-        "include/xr/device/a081_camera_metadata.hpp": "5aa27b6c2455a4ea6c07ca85b1516babe805c3ebfef5ca91016bd3ba9cca355c",
+        "include/xr/device/a081_camera_metadata.hpp": "49750bb902932764e0ded790f227c86dd3c50899e8da1c27d974c232397d5605",
         "include/xr/device/a081_camera_pattern.hpp": "2c84da83236b291f3094183b30c322001adede16dfd00c5162c33cb9b9b8fd2b",
-        "include/xr/device/a081_camera_pixels.hpp": "f45aded681b2966e91e81f44edae8fa10e5785521d0a6bd043648579b230bab1",
+        "include/xr/device/a081_camera_pixels.hpp": "f0c584898c389a0ffaf1b419cde14d17f24031fefcdec1975aa1a6265a00aeb1",
         "include/xr/device/a081_camera_timing.hpp": "9269cb96cb8f8e005b0979e7db7d4efdac7eb7fb037b483ba73e757fbc65ba52",
         "include/xr/device/a081_controller_abi.h": "82638128d8da1aaf56b305b2401c9ac4a1bdfdbc4b4fb3f172ccbace6c7ffe9d",
-        "include/xr/device/a081_controller_frame_export.hpp": "866e858a3a57f3e166bed5eb63485a70a9aed3474287a8e5d08d695a955f85b9",
+        "include/xr/device/a081_controller_frame_export.hpp": "c7830a0b6332591070d03e03283fbf6064d39837465d5d38412b7f392e7624dd",
         "include/xr/device/a081_controller_haptics.h": "830807999dc348a7be467b4c65ec0955d806b75c4507288ce755782e41a34765",
         "include/xr/device/a081_controller_input_wire.h": "6c6de7968a661e8636af440f25639beb4edde5e52bf3eebfc716d0af5dff1ab3",
         "include/xr/device/a081_controller_reference.hpp": "9e9418a287264debeb31ea68fa50a752aa03453ac01d9cc9b097242da8ed799d",
@@ -32,7 +32,7 @@
     },
     "xr-head-tracking": {
       "repository": "https://github.com/bitsk/xr-head-tracking",
-      "commit": "a7d930de1bde1ce3ef0bd8a43e1af4bfee71387a",
+      "commit": "b37d2434386bf810b306377d8e322435f73082db",
       "public_headers_sha256": {
         "include/xr/head/production-v2/a081_qvr_pose.h": "482983abb888bead7f9b6f4324eb73c1123d9089d9029298a0e30aa5d66b57d2",
         "include/xr/head/production-v2/a081_tracking_client.h": "36869aa710f7d61cddde19c336a06cf4707b9bb2ccd978c6bb666ec6c3d2a3ba",
