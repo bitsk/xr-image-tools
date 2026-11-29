@@ -85,7 +85,7 @@
     },
     "xr-shell": {
       "repository": "https://github.com/bitsk/xr-shell",
-      "commit": "f604ddfb39c431bc6aba61edda043afebabfea3e"
+      "commit": "34b9acf89e4962462c0d5adc6fd3ece5a294b0a8"
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
