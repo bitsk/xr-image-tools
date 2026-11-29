@@ -362,16 +362,13 @@ class Scene:
             for role, process in self.processes.items():
                 if process.poll() is not None:
                     raise RuntimeError(role + ' exited before scene readiness')
-            try:
-                snapshot = json.loads(command([str(self.opts.prefix / 'bin/xr-shellctl'),
-                                              '--socket', str(shell_socket)], environment, 2))
-                peers = snapshot.get('payload', {}).get('components', [])
-                ready = {row['role'] for row in peers if row.get('node_count', 0) > 0}
-                if {'dock', 'system_ui'} <= ready:
-                    atomic(self.run / 'startup-snapshot.json', snapshot)
-                    return
-            except (RuntimeError, subprocess.TimeoutExpired, ValueError):
-                pass
+            snapshot = json.loads(command([str(self.opts.prefix / 'bin/xr-shellctl'),
+                                           '--socket', str(shell_socket)], environment, 2))
+            ready = {row['endpoint'] for row in snapshot['payload']['components']
+                     if row['role'] == 'shell_chrome' and row['node_count'] > 0}
+            if {'dock', 'system_ui'} <= ready:
+                atomic(self.run / 'startup-snapshot.json', snapshot)
+                return
             time.sleep(.1)
         raise RuntimeError('Dock and System UI did not publish their actual Shell scenes')
 
