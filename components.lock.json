@@ -113,7 +113,7 @@
     },
     "xr-cinema": {
       "repository": "https://github.com/bitsk/xr-cinema",
-      "commit": "1ba0756410c6648802e1c37398008ade94c807ab"
+      "commit": "b6c81fda847748deb6d6e5d3c56612dc0f1ad578"
     },
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
