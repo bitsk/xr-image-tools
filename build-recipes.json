@@ -204,7 +204,7 @@
       "xr-kernel": {
         "kind": "kernel-device",
         "device": "vr700",
-        "version": "7.3.0+xr.vr700.2"
+        "version": "7.3.0+xr.vr700.3"
       }
     },
     "saberv": {
