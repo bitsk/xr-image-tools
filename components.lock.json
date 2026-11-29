@@ -52,7 +52,7 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "91f56e0a94967647088ee3a01b382800a3be1812"
+      "commit": "d36a2fc1cc345b5b20e9441db502034690bf8890"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
