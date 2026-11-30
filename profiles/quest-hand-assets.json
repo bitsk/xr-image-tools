@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "quest-hand-assets",
+  "components": [
+    "xr-hand-tracking"
+  ],
+  "packages": [
+    "xr-hand-assets-quest"
+  ],
+  "automatic_service_enable": false
+}

@@ -220,6 +220,12 @@
       "xr-shell": {
         "kind": "source"
       }
+    },
+    "quest-hand-assets": {
+      "xr-hand-tracking": {
+        "kind": "component-script",
+        "script": "tools/package-quest-assets.py"
+      }
     }
   }
 }
