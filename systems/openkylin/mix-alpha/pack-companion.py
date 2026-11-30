@@ -77,7 +77,7 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
         manifest['recipe_sha256'] = {
             str(path.relative_to(recipe.parent)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in [*(board_recipe / name for name in ('stage-board.py', 'convert-root',
-                         'seal-root', 'recovery.py', 'controller-models.py', 'provision', 'vr700-alpha-provision.service')),
+                         'seal-root', 'recovery.py', 'controller-models.py', 'controller-anchors.json', 'provision', 'vr700-alpha-provision.service')),
                          *(recipe / name for name in ('init', 'shutdown', 'install-mix.py', 'pack-release', 'pack-companion.py'))]}
     (stage / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     # Grant original binary rights exactly as stated in the distribution guide.

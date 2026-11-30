@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 
@@ -83,14 +84,23 @@ def link(path, target):
 
 for over in [integr / "iqiyi-audio/overlay", board / "overlay"]:
     shutil.copytree(over, stage, dirs_exist_ok=True, symlinks=True)
+# The release serves an authenticated getty on the board's USB serial port.
+units = stage / "etc/systemd/system"
+for path in [units / "multi-user.target.wants", units]:
+    (path / "vr700-usb-console.service").unlink(missing_ok=True)
 prefix = "opt/xr/vr700"
 caps = prefix + "/session"
 sdk = prefix + "/controller-root"
 old = paths["oem_capsule_root"]
-files = doc(old / sdk / "manifest.json")["files"]
+manifest = doc(old / sdk / "manifest.json")
+files = {
+    name: entry
+    for name, entry in manifest["files"].items()
+    if name.startswith(sdk + "/system/")
+}
 for name, e in files.items():
-    if name.startswith(sdk + "/system/"):
-        copy(old / name, name, e["sha256"])
+    copy(old / name, name, e["sha256"])
+js(sdk + "/manifest.json", {**manifest, "files": files})
 for sub in ["dev", "proc", "tmp", "data/local/tmp", "mnt/vendor/persist/qvr"]:
     p = stage / sdk / sub
     p.mkdir(parents=True, exist_ok=True)
@@ -246,7 +256,7 @@ s = (
     .replace("vr700-alpha-calibration", "vr700-alpha-provision")
     .replace(
         "Requires=user@1000.service",
-        "Requires=user@1000.service vr700-alpha-provision.service vr700-sensors-files.service",
+        "Requires=user@1000.service vr700-alpha-provision.service\nWants=vr700-sensors-files.service",
     )
     .replace(
         "After=user@1000.service", "After=vr700-sensors-files.service user@1000.service"
@@ -286,6 +296,10 @@ for entry in selected:
     if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
         raise ValueError(f"Component package digest mismatch: {source.name}")
     shutil.copyfile(source, out / source.name)
+anchor_file = rec / "vr700-alpha/controller-anchors.json"
+copy(anchor_file, "usr/share/xr/devices/vr700/controllers/controller-anchors.json")
+anchors = doc(anchor_file)
+steamvr_model = runpy.run_path(str(integr.parent / "tools/package-controller-models.py"))["steamvr_model"]
 for hand, letter in (("left", "L"), ("right", "R")):
     name = "vr700_controller_" + hand
     directory = (
@@ -294,10 +308,9 @@ for hand, letter in (("left", "L"), ("right", "R")):
     source = stage / "usr/share/xr/devices/vr700/controllers" / hand
     for file in (letter + "_handle.obj", letter + "_handle.mtl", "handle_D.png"):
         copy(source / file, directory / file)
-    js(
-        directory / (name + ".json"),
-        {"components": {"body": {"filename": letter + "_handle.obj"}}},
-    )
+    model = steamvr_model(anchors)
+    model["components"]["body"]["filename"] = letter + "_handle.obj"
+    js(directory / (name + ".json"), model)
 for entry in [stage, *stage.rglob("*")]:
     if entry.is_symlink():
         continue

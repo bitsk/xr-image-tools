@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "device": "vr700",
+  "hands": ["left", "right"],
+  "coordinates": {
+    "unit": "meters",
+    "rotation_unit": "degrees",
+    "basis": "Right-handed, +X right, +Y up, -Z forward"
+  },
+  "source": {
+    "scene": "QiyuHome.apk/assets/bin/Data/level0",
+    "scene_sha256": "c75b1c86ef167c049b4de42ab97e9693d1a76ba3f754f214e06d8073da7543bb",
+    "left_laser_transform_id": 337,
+    "right_laser_transform_id": 336,
+    "laser_parent": ["LeftHandAnchor", "RightHandAnchor"],
+    "laser_local_position_unity_m": [0, -0.032999999821186066, -0.02199999988079071],
+    "laser_local_orientation_unity_xyzw": [0.34202009439468384, 0, 0, 0.9396926760673523],
+    "orientation_reference": "MIX R3.2 physically accepted grip, aim and model binding",
+    "orientation_reference_sha256": "5a4a2df35f71b34966ce743abd2c636f18f4ff12033c865eea711739098369cb",
+    "core_library_sha256": "a3bea9aa0208671d7046dfa6345fece8f4a0350ffaf91e73ef9fbc41c713c41b"
+  },
+  "model_binding": {
+    "rotation_xyzw": [-0.30070580590552126, -1.3144268258138533e-08, 4.168829281871083e-08, 0.9537169487299201]
+  },
+  "anchors": {
+    "model": {"origin": [0, 0, 0], "rotate_xyz": [-35.00000076912656, 3.12189085732496e-14, 5.008956236134213e-06]},
+    "grip": {"origin": [0, 0, 0], "rotate_xyz": [0, 0, 0]},
+    "aim": {"origin": [0, -0.033, 0.022], "rotate_xyz": [0, 0, 0], "forward": [0, 0, -1]}
+  },
+  "component_anchors": {
+    "body": "model",
+    "openxr_grip": "grip",
+    "handgrip": "grip",
+    "openxr_aim": "aim",
+    "tip": "aim"
+  }
+}
