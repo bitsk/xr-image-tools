@@ -30,7 +30,7 @@ def sha(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action', choices=('check', 'install', 'repair', 'update-recovery', 'restore'))
+    p.add_argument('action', choices=('check', 'install', 'restore'))
     p.add_argument('--serial', help='ADB serial when several devices are connected')
     p.add_argument('--backup', type=Path, default=Path('mix-device-backup'))
     a = p.parse_args()
@@ -179,7 +179,7 @@ done
             sys.exit('已恢复并读回原 recovery。')
         pending.unlink()
 
-    if a.action in ('install', 'restore', 'update-recovery'):
+    if a.action in ('install', 'restore'):
         old = remote_sha(recovery_dev)
         sums = {}
         sums_file = base / 'SHA256SUMS'
@@ -190,33 +190,6 @@ done
             sums[name.strip().lstrip('*')] = digest
         if a.action == 'install' and (BOOT not in sums or ROOTFS not in sums):
             sys.exit('SHA256SUMS 缺少本版镜像条目，请重新解压配套文档脚本包。')
-    if a.action in ('update-recovery', 'repair'):
-        info = base / 'mix-alpha-repair.json'
-        if not info.is_file():
-            sys.exit('请使用包含修复材料的配套文档脚本包。')
-        repair_info = json.loads(info.read_text())
-    if a.action == 'update-recovery':
-        record = backup_record()
-        recovery = base / BOOT
-        new = repair_info['recovery_sha256']
-        if not recovery.is_file() or sha(recovery) != new:
-            sys.exit('请把修订版 recovery IMG 放到安装器目录，核对版本后重试。')
-        size = int(query('blockdev --getsize64 ' + recovery_dev))
-        if recovery.stat().st_size != size or not backup.is_file() or backup.stat().st_size != size or sha(backup) != record['sha256']:
-            sys.exit('本机原 recovery 备份或分区长度不匹配。')
-        if old == new:
-            print('本槽已使用修订版 recovery。')
-            return
-        if old not in {record['sha256'], record.get('installed_sha256'), repair_info['previous_recovery_sha256'],
-                       *repair_info.get('compatible_recovery_sha256', [])}:
-            sys.exit('当前 recovery 来源不明，已停止。')
-        if input(f'输入 UPDATE 更新 {part} 并保留原备份：') != 'UPDATE':
-            sys.exit('已取消。')
-        if remote_sha(recovery_dev) != old:
-            sys.exit('确认期间 recovery 已改变。')
-        write_recovery(recovery, new)
-        print(f'{part} 已更新并读回校验。')
-        return
     if a.action == 'restore':
         record = backup_record()
         if (not backup.is_file() or sha(backup) != record['sha256']
@@ -227,11 +200,6 @@ done
             print('原 recovery 已在位。')
             return
         known = {d for d in (sums.get(BOOT), record.get('installed_sha256')) if d}
-        repair_manifest = base / 'mix-alpha-repair.json'
-        if repair_manifest.is_file():
-            releases = json.loads(repair_manifest.read_text())
-            known.update((releases['previous_recovery_sha256'], releases['recovery_sha256']))
-            known.update(releases.get('compatible_recovery_sha256', []))
         if old not in known and not (pending.is_file() and pending.read_text() in known):
             sys.exit('当前 recovery 与此版本不同，请先确认它的来源。')
         if input(f'输入 RESTORE 恢复这台设备的 {part}：') != 'RESTORE':
@@ -271,52 +239,10 @@ done
         if a.action == 'check':
             available = int(query(f'df -k {STORE} | tail -1').split()[-3]) * 1024
             if query(f'if test -f {TARGET}/rootfs.img; then echo yes; fi'):
-                print('已发现现有 Alpha 系统。保留用户数据进行修复时请使用 repair。')
+                print('已发现现有 Alpha 系统。安装器会保留现有系统。')
             elif available < (24 * 1024 + 64) * 1024 * 1024:
                 sys.exit('osstore 可用空间不足 24 GiB + 64 MiB。')
             print(f'A081、当前槽位、root、{part}、本机标定和 ext4 osstore 已确认。')
-            return
-        if a.action == 'repair':
-            payload = base / 'mix-alpha-repair.tar'
-            unit = base / 'mix-alpha-repair.service'
-            for path, key in ((payload, 'payload_sha256'), (unit, 'unit_sha256')):
-                if not path.is_file() or sha(path) != repair_info[key]:
-                    sys.exit('修复材料不完整，请重新解压文档脚本包。')
-            root(f'test ! -L {STORE}/systems; test ! -L {TARGET}; test -f {TARGET}/rootfs.img; test ! -L {TARGET}/rootfs.img')
-            if input('输入 REPAIR 更新已有 Alpha 并保留账户、应用和当前槽位：') != 'REPAIR':
-                sys.exit('已取消。')
-            scratch = query(f'umask 077; mktemp -d {STORE}/.alpha-repair.XXXXXXXX')
-            if not scratch.startswith(STORE + '/.alpha-repair.') or '/' in scratch[len(STORE) + 1:]:
-                sys.exit('无法创建修复临时目录。')
-            try:
-                put(payload, scratch + '/payload.tar')
-                put(unit, scratch + '/mix-alpha-repair.service')
-                if remote_sha(scratch + '/payload.tar') != repair_info['payload_sha256'] or remote_sha(scratch + '/mix-alpha-repair.service') != repair_info['unit_sha256']:
-                    sys.exit('修复文件传输校验失败。')
-                import_factory(TARGET)
-                root(f'''umask 077
-work={scratch}
-r="$work/root"
-mkdir "$r"
-mount -t ext4 -o loop,rw,noatime {TARGET}/rootfs.img "$r"
-trap 'umount "$r"' EXIT
-test "$(cat "$r/etc/a081-rootfs-id")" = a081-openkylin-3.0-arm64
-test -f "$r/etc/xr/session.json"
-dest="$r/var/lib/mix-alpha-repair"
-units="$r/etc/systemd/system"
-test ! -L "$dest"
-mkdir -p "$dest"
-cp "$work/payload.tar" "$dest/incoming.tar"
-cp "$work/mix-alpha-repair.service" "$units/mix-alpha-repair.service.tmp"
-chmod 0644 "$units/mix-alpha-repair.service.tmp"
-mv "$units/mix-alpha-repair.service.tmp" "$units/mix-alpha-repair.service"
-ln -sfn ../mix-alpha-repair.service "$units/multi-user.target.wants/mix-alpha-repair.service"
-sync
-mv "$dest/incoming.tar" "$dest/payload.tar"
-sync''')
-            finally:
-                root(f'rm -f {scratch}/payload.tar {scratch}/mix-alpha-repair.service; rmdir {scratch}/root 2>/dev/null || :; rmdir {scratch}')
-            print('已准备本机修复。执行 adb reboot recovery；首次启动会安装更新。')
             return
         image = base / ROOTFS
         recovery = base / BOOT
@@ -334,13 +260,13 @@ sync''')
         existing = query(f'if test -d {TARGET}; then echo yes; fi')
         if existing and (not recorded.is_file() or
                          query(f'cat {TARGET}/release.sha256') != sums[ROOTFS]):
-            sys.exit('目标目录已有安装。如需保留现有 Alpha，请使用 repair。')
+            sys.exit('目标目录已有安装，已停止以保留现有系统。')
         if existing and old == sums[BOOT]:
-            sys.exit('本槽已有 Alpha。保留可写系统和用户数据，请使用 repair。')
+            sys.exit('本槽已安装 Alpha，可直接从 Android 进入 openKylin。')
         # A retry before writing recovery can reuse a previously verified pristine transfer.
         ready = bool(existing and remote_sha(TARGET + '/rootfs.img') == sums[ROOTFS])
         if existing and not ready:
-            sys.exit('已使用的根镜像包含本机修改。请使用 repair 保留其中的数据。')
+            sys.exit('目标系统已经使用过，已停止以保留其中的数据。')
         available = int(query(f'df -k {STORE} | tail -1').split()[-3]) * 1024
         partial = int(query(f'if test -f {staging}/rootfs.img && test ! -L {staging}/rootfs.img; '
                             f'then du -k {staging}/rootfs.img | cut -f1; else echo 0; fi')) * 1024

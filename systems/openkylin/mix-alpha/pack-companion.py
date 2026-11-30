@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the Chinese guide, installer, generic signed APK and repair inputs."""
+"""Package the Chinese guide, installer, generic signed APK."""
 import argparse
 import hashlib
 import json
@@ -30,8 +30,6 @@ if sums != (a.archives / 'SHA256SUMS').read_bytes():
     p.error('The image archive and the build belong to different releases')
 with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
     stage = Path(temporary)
-    for filename in ('mix-alpha-repair.json', 'mix-alpha-repair.tar', 'mix-alpha-repair.service'):
-        shutil.copyfile(a.build / 'repair' / filename, stage / filename)
     shutil.copyfile(recipe / 'install-mix.py', stage / 'install-mix.py')
     shutil.copyfile(a.apk, stage / 'openkylin.apk')
     (stage / 'SHA256SUMS').write_bytes(sums)
@@ -67,18 +65,16 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
                                    'maintenance-sources.json', 'start-xr', 'make-tracker-config.py', 'mix-alpha-account',
                                    'mix-alpha-repair.service', 'mix-alpha-xr.service', '10-mix-alpha.conf',
                                    'apply-runtime-fixes', 'apply-alpha-update', 'mix-alpha-calibration')},
-                'repair': json.loads((stage / 'mix-alpha-repair.json').read_text()),
                 'guide_sha256': hashlib.sha256(a.guide.read_bytes()).hexdigest(),
                 'apk_sha256': apk_digest}
     (stage / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     # Grant original binary rights exactly as stated in the distribution guide.
     (stage / 'RELEASE-NOTES.zh-CN.md').write_text(
         '# 奇遇 MIX 空间智能 Alpha ' + a.revision.upper() + '\n\n'
-        '本版从官网首版重新装配。安装器支持原厂 Android 的短命令，'
-        '含开发系统已用的 Gamescope 启动修复、头追与手柄栈、空间文件、手柄模型和充电温控内核。'
+        '镜像内置 ARM64 SteamVR、Gamescope、头部与手柄追踪、空间桌面和姿态观察器。'
         '使用实体手柄时，长按 Home 一秒可重新居中空间桌面。'
         '透视标定在目标机器生成，手势模型可按需导入。'
-        '安装、原地修复、备份和还原见 INSTALL.zh-CN.md。\n\n'
+        '安装、备份和还原见 INSTALL.zh-CN.md。\n\n'
         'SteamVR、原厂固件及外部姿态观察器的再分发适用各权利人的授权条款。\n')
     members = sorted(stage.iterdir())
     def normalize(info):
