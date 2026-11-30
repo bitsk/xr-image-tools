@@ -2,6 +2,8 @@
 
 多系统 rootfs 的准备和组件组装。系统、型号与使用场景分别扩展，首批为 Debian / SteamOS 和 MIX A081。
 
+构建余量、数据盘配置和中间产物回收见 [构建空间规则](docs/storage.md)。
+
 ```sh
 python3 tools/rootfs.py plan --system debian --device a081 --profile debug
 python3 tools/rootfs.py plan --system steamos --device a081 --profile vr

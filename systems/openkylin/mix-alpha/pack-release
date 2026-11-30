@@ -8,6 +8,9 @@ epoch=${SOURCE_DATE_EPOCH:-1}
 if [[ $# -lt 2 || $# -gt 3 ]]; then echo 'Usage: pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY [rNUMBER]' >&2; exit 2; fi
 payload=$(realpath "$1")
 output=$(realpath "$2")
+if [[ ${_XR_STORAGE_SUPERVISED:-} != 1 ]]; then
+    exec python3 "$(dirname "$(realpath "$0")")/../../../tools/storage.py" supervise --output "$output" --working-gib 32 -- "$0" "$@"
+fi
 base=${payload##*/}
 case "$base" in openKylin-3.0-Spatial-Alpha-MIX|openKylin-3.0-Spatial-Alpha-VR700) ;; *) exit 2 ;; esac
 archive=$base
@@ -22,6 +25,7 @@ for member in "${members[@]}"; do
 done
 temp=$(mktemp -d "$output/.compress.XXXXXX")
 trap 'rm -f "$temp/$archive.tar.xz" "$temp/$archive.tar.xz.sha256" "$temp/SHA256SUMS"; rmdir "$temp"' EXIT
+trap 'exit 143' TERM
 ( cd "$payload"; sha256sum "${members[@]}" ) > "$temp/SHA256SUMS"
 tar --format=gnu --mtime="@$epoch" --mode=0644 --numeric-owner --owner=0 --group=0 -C "$payload" -cf - "${members[@]}" |
     xz -2 -T8 --block-size=8MiB --check=crc64 -c > "$temp/$archive.tar.xz"

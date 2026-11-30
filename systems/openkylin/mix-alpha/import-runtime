@@ -6,6 +6,9 @@ set -eu
 adapter=$(dirname "$(realpath "$0")")
 archive=$(realpath "$1")
 root=$(realpath "$2")
+if [ "${_XR_STORAGE_SUPERVISED:-}" != 1 ]; then
+    exec python3 "$adapter/../../../tools/storage.py" supervise --output "$root" --working-gib 16 -- "$0" "$@"
+fi
 [ "$root" != / ] && [ -d "$root/usr/lib/aarch64-linux-gnu" ] || exit 2
 echo "fbee6c8ec2c3e388686d34a27511e2f9561499239f1452e1f64f9ad6fa67fe2f  $archive" | sha256sum -c -
 private="$root/usr/lib/aarch64-linux-gnu/mix-xr-runtime"

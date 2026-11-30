@@ -10,6 +10,9 @@ if [ "$#" -ne 2 ] || [ "$(id -u)" -ne 0 ]; then
 fi
 root=$(realpath "$1")
 destination=$(realpath -m "$2")
+if [[ ${_XR_STORAGE_SUPERVISED:-} != 1 ]]; then
+    exec python3 "$(dirname "$(realpath "$0")")/../../../tools/storage.py" supervise --output "$destination" --working-gib 32 -- "$0" "$@"
+fi
 case "$destination" in "$root"|"$root"/*) exit 2;; esac
 [ "$root" != / ] && [ ! -e "$destination" ] && [ ! -L "$destination" ] || exit 1
 grep -qx a081-openkylin-3.0-arm64 "$root/etc/a081-rootfs-id"
@@ -21,6 +24,7 @@ grep -qx a081-openkylin-3.0-arm64 "$root/etc/a081-rootfs-id"
 [ -x "$root/usr/lib/aarch64-linux-gnu/xr/monado/pose-watch" ]
 work=$(mktemp -d "$(dirname "$destination")/.mix-alpha-image.XXXXXX")
 trap 'rm -f "$work/root.img" "$work/mke2fs.conf"; rmdir "$work"' EXIT
+trap 'exit 143' TERM
 truncate -s 24G "$work/root.img"
 # Directory import preserves file capabilities, ACLs, hard links and device nodes.
 fs_uuid=501ecbc6-4a24-50b7-8f00-c9ecbcbdc8e2

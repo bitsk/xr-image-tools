@@ -8,6 +8,9 @@ umask 022
 recipe=$(cd -- "$(dirname -- "$0")" && pwd)
 inputs=$(realpath "$1")
 out=$(realpath -m "$2")
+if [[ ${_XR_STORAGE_SUPERVISED:-} != 1 ]]; then
+    exec python3 "$recipe/../../../tools/storage.py" supervise --output "$out" --working-gib 64 -- "$0" "$@"
+fi
 mkdir "$out"
 work=$(mktemp -d "$(dirname "$out")/.mix-build.XXXXXXXX")
 root="$work/root"
@@ -30,6 +33,7 @@ cleanup() {
     exit "$status"
 }
 trap cleanup EXIT
+trap 'exit 143' TERM
 ( cd "$inputs"; sha256sum -c "$recipe/maintenance-inputs.sha256" )
 if [[ -n ${MIX_BUILD_LOOP:-} ]]; then
     # losetup rejects a device already attached by another builder.

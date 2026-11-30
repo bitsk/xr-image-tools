@@ -2,6 +2,9 @@
 # Seal the unmounted, converted ext4 working copy and give it VR700 media identity.
 set -euo pipefail
 image=${1:?Expected the unmounted root image}
+if [[ ${_XR_STORAGE_SUPERVISED:-} != 1 ]]; then
+    exec python3 "$(dirname "$(realpath "$0")")/../../../tools/storage.py" supervise --output "$image" --working-gib 8 -- "$0" "$@"
+fi
 [[ -f "$image" && ! -L "$image" ]]
 [[ $(debugfs -R 'cat /etc/xr-rootfs-id' "$image" 2>/dev/null) == vr700-openkylin-3.0-arm64 ]]
 [[ $(stat -c %s "$image") == 25769803776 ]]

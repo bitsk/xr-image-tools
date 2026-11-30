@@ -10,6 +10,10 @@ import shutil
 import subprocess
 import struct
 import tarfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from storage import Guard
 
 
 def digest(path):
@@ -40,10 +44,10 @@ def identity(archive):
         return fields
 
 
-def extract_iso(source, output):
+def extract_iso(source, output, space_guard):
     squash = output / 'filesystem.squashfs'
     checksums = output / 'ISO-SHA256SUMS'
-    subprocess.run(['xorriso', '-osirrox', 'on', '-indev', str(source),
+    space_guard.run(['xorriso', '-osirrox', 'on', '-indev', str(source),
                     '-extract', '/casper/filesystem.squashfs', str(squash),
                     '-extract', '/SHA256SUMS', str(checksums)], check=True)
     entries = [line.split(maxsplit=1) for line in checksums.read_text().splitlines() if line.strip()]
@@ -72,6 +76,7 @@ def extract_iso(source, output):
             src.seek(offset)
             remaining = length
             while remaining:
+                space_guard.check()
                 block = src.read(min(4194304, remaining))
                 if not block:
                     raise ValueError('Truncated ISO extent')
@@ -91,26 +96,28 @@ def main():
     a.source = a.source.resolve()
     if a.output.exists() or not a.source.is_file():
         p.error('Use an existing ISO or tar archive and a new output directory')
+    space_guard = Guard(a.output)
+    space_guard.check(initial=True)
     sidecar = a.source.with_name(a.source.name + '.sha256')
     expected = a.sha256 or (sidecar.read_text().split()[0] if sidecar.exists() else None)
     if not expected or not re.fullmatch('[0-9a-fA-F]{64}', expected):
         p.error('Provide --sha256 or a source .sha256 sidecar')
     if digest(a.source) != expected.lower():
         p.error('Source checksum mismatch')
-    a.output.mkdir(parents=True)
+    space_guard.acquire()
     archive = a.output / 'rootfs.tar'
     with a.source.open('rb') as f:
         f.seek(32769)
         iso = f.read(5) == b'CD001'
     if iso:
-        extract_iso(a.source, a.output)
+        extract_iso(a.source, a.output, space_guard)
         # Convert directly: no host chown/mknod and no loss of unreadable files,
         # numeric owners, symlinks, hard links, capabilities or other xattrs.
         with archive.open('wb') as target:
-            subprocess.run(['sqfs2tar', '--no-skip', '--root-becomes', '.',
+            space_guard.run(['sqfs2tar', '--no-skip', '--root-becomes', '.',
                             str(a.output / 'filesystem.squashfs')], stdout=target, check=True)
     else:
-        shutil.copyfile(a.source, archive)
+        space_guard.copyfile(a.source, archive)
     release = identity(archive)
     result = {'system': 'openkylin', 'version': '3.0', 'architecture': 'arm64',
               'source_format': 'iso9660' if iso else 'tar', 'source_sha256': expected.lower(),
@@ -121,6 +128,7 @@ def main():
         result['squashfs_sha256'] = digest(a.output / 'filesystem.squashfs')
     (a.output / 'prepare.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2))
+    space_guard.finish()
 
 
 if __name__ == '__main__':

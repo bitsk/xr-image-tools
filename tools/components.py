@@ -11,8 +11,10 @@ import shutil
 import shlex
 import subprocess
 import sys
+from storage import Guard, cleanup
 
 ROOT = Path(__file__).resolve().parents[1]
+space_guard = None
 
 
 def digest(path):
@@ -28,10 +30,14 @@ def read(path):
 
 
 def write(path, value):
+    if space_guard and space_guard.receipt == Path(path) and Path(path).exists():
+        value['storage'] = read(Path(path)).get('storage', value.get('storage', {}))
     Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
 
 
 def command(argv, **options):
+    if space_guard:
+        return space_guard.run(argv, **options)
     return subprocess.run([str(value) for value in argv], check=True, **options)
 
 
@@ -73,8 +79,9 @@ def audit_project_headers(repo, sources, prefix, lock, required=()):
 
 
 def main():
+    global space_guard
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index'])
+    parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index', 'cleanup'])
     parser.add_argument('--profile', default='vr-hands')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--source-cache', type=Path,
@@ -85,7 +92,13 @@ def main():
     parser.add_argument('--builder-commit', help='Exact builder source commit when running an installed tool')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--keep-going', action='store_true', help='Collect independent package build failures')
+    parser.add_argument('--apply', action='store_true', help='cleanup: execute the previewed reclamation')
+    parser.add_argument('--scan', action='store_true', help='cleanup: inspect registered immediate child outputs')
+    parser.add_argument('--older-than-days', type=float, default=7, help='cleanup: minimum idle retention in days')
     args = parser.parse_args()
+    if args.command == 'cleanup':
+        print(json.dumps(cleanup(args.output, args.apply, args.older_than_days, args.scan), indent=2))
+        return
     if not args.profile or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in args.profile):
         parser.error('Invalid profile identifier')
     lock = read(ROOT / 'components.lock.json')
@@ -118,6 +131,9 @@ def main():
     out = args.output.resolve()
     if args.command != 'index' and out.exists() and not args.resume:
         parser.error('Choose a new output directory, or explicitly resume the same locked build')
+    if args.command in ['build', 'checkout']:
+        space_guard = Guard(out)
+        space_guard.acquire()
     out.mkdir(parents=True, exist_ok=True)
     receipt = dict(schema=1, profile=args.profile,
                    profile_sha256=digest(ROOT / 'profiles' / (args.profile + '.json')),
@@ -152,6 +168,7 @@ def main():
     if args.command == 'plan':
         print(json.dumps(receipt, indent=2))
         return
+    space_guard.bind(receipt_path)
     sources = out / 'sources'
     sources.mkdir(exist_ok=True)
     # Fetch each selected repository before building any package. Relative Cargo
@@ -177,6 +194,7 @@ def main():
             if digest(destination / file) != expected:
                 raise ValueError('Public interface digest mismatch: ' + name + '/' + file)
     if args.command == 'checkout':
+        space_guard.finish()
         return
     config = read(args.environment) if args.environment else {}
     if args.environment:
@@ -370,6 +388,7 @@ def main():
     command(index_args)
     if receipt.get('failures'):
         raise SystemExit('Failed components: ' + ', '.join(receipt['failures']))
+    space_guard.finish()
 
 
 if __name__ == '__main__':

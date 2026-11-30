@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 export LC_ALL=C
+if [[ ${_XR_STORAGE_SUPERVISED:-} != 1 ]]; then
+    exec python3 "$(dirname "$(realpath "$0")")/../../../tools/storage.py" supervise --output /work/root-working.img --working-gib 16 -- "$0" "$@"
+fi
 mkdir -p /tmp/root
 r=/tmp/root
 loop=${XR_BUILD_LOOP:?Choose an unused loop device in the disposable builder}
@@ -8,6 +11,7 @@ loop=${XR_BUILD_LOOP:?Choose an unused loop device in the disposable builder}
 echo "3c055cf9c71494e00ce7581070c61b9e7d47ddc0ba7ad098a3e5ed61291047f1  /work/root-working.img" | sha256sum -c -
 losetup "$loop" /work/root-working.img
 trap 'umount -R "$r" 2>/dev/null || true; losetup -d "$loop"' EXIT
+trap 'exit 143' TERM
 mount "$loop" "$r"
 for node in null zero urandom random; do touch "$r/dev/$node"; mount --bind "/dev/$node" "$r/dev/$node"; done
 mkdir -p "$r/run/vr700-build"

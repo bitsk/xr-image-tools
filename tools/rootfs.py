@@ -5,6 +5,7 @@ import argparse,hashlib,io,json,shutil,subprocess,sys,tarfile
 from pathlib import Path,PurePosixPath
 from vendor import verify_cache
 from package_bundle import export as export_packages
+from storage import Guard
 r=Path(__file__).resolve().parents[1]
 def load(p):return json.loads(p.read_text())
 def digest(p):
@@ -36,10 +37,14 @@ vendor_lock=board/'vendor.lock.json'
 manifest={'schema':1,'system':adapter,'device':model,'profile':profile,'components':selected,'hardware_validated':False,'device_write_performed':False,'vendor_requirements':{'lock':str(Path('devices')/a.device/'vendor.lock.json'),'bundles':vendor_bundles},'vendor_included':False}
 if a.command=='plan':print(json.dumps(manifest,indent=2,ensure_ascii=False));sys.exit(0)
 if a.output is None or a.output.exists() or a.output.is_symlink():p.error('Choose a new output directory')
+space_guard=Guard(a.output)
+space_guard.check(initial=True)
 if a.command=='prepare':
  if not a.source:p.error('prepare requires --source')
  substitutions={'output':str(a.output.resolve()),'source':a.source}
- spec=adapter['prepare'];cmd=[sys.executable,str(adapter_path/spec['program'])]+[x.format(**substitutions) for x in spec['arguments']];subprocess.run(cmd,check=True);(a.output/'composition-plan.json').write_text(json.dumps(manifest,indent=2)+'\n');sys.exit(0)
+ spec=adapter['prepare'];cmd=[sys.executable,str(adapter_path/spec['program'])]+[x.format(**substitutions) for x in spec['arguments']]
+ space_guard.run(cmd)
+ (a.output/'composition-plan.json').write_text(json.dumps(manifest,indent=2)+'\n');sys.exit(0)
 if a.base_archive is None or not a.base_archive.is_file():p.error('assemble requires an existing base archive')
 for name,lock in selected.items():
  if len(lock.get('commit',''))!=40:p.error('Need exact component commits: '+name)
@@ -60,7 +65,8 @@ for item in items:
  if dest.is_absolute() or '..' in dest.parts or not dest.parts or dest.parts[0] not in ['opt','usr','etc','lib']:p.error('Invalid root-relative artifact destination')
  if not src.is_file() or src.is_symlink() or digest(src)!=item['sha256']:p.error('Artifact missing, symlink, or checksum mismatch')
  validated.append((src,str(dest),item['sha256']))
-a.output.mkdir(parents=True);base=a.output/('base'+''.join(a.base_archive.suffixes));shutil.copyfile(a.base_archive,base);members={}
+space_guard.check(extra=a.base_archive.stat().st_size,initial=True)
+space_guard.acquire();base=a.output/('base'+''.join(a.base_archive.suffixes));space_guard.copyfile(a.base_archive,base);members={}
 overlay_roots=[board/model['overlay']]
 if model.get('shared_overlay'):
  overlay_roots.insert(0,board.parent/model['shared_overlay'])
@@ -75,8 +81,10 @@ for q,dest,_ in validated:
  members[dest]=q
 with tarfile.open(a.output/'overlay.tar','w',format=tarfile.PAX_FORMAT) as tf:
  for dest,q in sorted(members.items()):
+  space_guard.check()
   data=q.read_bytes();ti=tarfile.TarInfo(dest);ti.mode=q.stat().st_mode&0o777;ti.size=len(data);ti.uid=ti.gid=0;ti.mtime=0;tf.addfile(ti,io.BytesIO(data))
 if a.package_manifest:
  manifest['package_repository']=export_packages(a.package_manifest,a.output,selected,digest(r/'components.lock.json'),list(dict.fromkeys([*profile.get('packages',[]),*board_packages])),[n for n in recipes['order'] if n in selected or n=='xr-image-tools'])
 manifest.update(base_archive={'name':base.name,'sha256':digest(base),'metadata_preservation':'input archive copied byte-for-byte'},overlay={'name':'overlay.tar','sha256':digest(a.output/'overlay.tar')},artifacts=[{'destination':d,'sha256':h} for _,d,h in validated],status='composition bundle; system-specific preparation, native board packages, kernel image and device acceptance are separate gates')
 (a.output/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n');print(json.dumps({'bundle':str(a.output),'hardware_validated':False}))
+space_guard.finish()
