@@ -11,7 +11,7 @@ output=$(realpath "$2")
 base=openKylin-3.0-Spatial-Alpha-MIX
 archive=$base
 if [[ $# == 3 ]]; then
-    [[ $3 =~ ^r[1-9][0-9]*$ ]] || exit 2
+    [[ $3 =~ ^r[1-9][0-9]*(\.[1-9][0-9]*)?$ ]] || exit 2
     archive="$base-$3"
 fi
 [[ ${payload##*/} == "$base" && "$output" != "$payload" && "$output" != "$payload/"* ]]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the four installed ARM64 package updates and first-boot files for MIX Alpha."""
+"""Export locked ARM64 package updates and first-boot files for MIX Alpha."""
 import argparse
 import hashlib
 import json
@@ -39,19 +39,19 @@ with tempfile.TemporaryDirectory(dir=args.output) as work:
     stage = Path(work)
     packages = stage / 'packages'
     packages.mkdir()
-    for name, arch in [('xr-head-tracking', 'arm64'), ('xr-head-tracking-tools', 'arm64'),
-                       ('xr-session-manager', 'all'), ('xr-diagnostic-tools', 'all')]:
-        deb, = args.packages.glob(f'{name}_*_{arch}.deb')
-        if subprocess.check_output(['dpkg-deb', '-f', deb, 'Package'], text=True).strip() != name:
-            raise ValueError(f'Wrong package: {deb.name}')
-        shutil.copy2(deb, packages / deb.name)
-    for name in ('apply-alpha-update', 'make-tracker-config.py', 'mix-alpha-calibration',
-                 'apply-runtime-fixes', 'maintenance-inputs.sha256', 'mix-alpha-account', 'start-xr', 'mix-alpha-xr.service', '10-mix-alpha.conf'):
-        shutil.copy2(recipe / name, stage / name)
     locked = {n: h for h, n in (line.split() for line in (recipe / 'maintenance-inputs.sha256').read_text().splitlines())}
-    for deb in packages.iterdir():
-        if digest(deb) != locked[deb.name]:
-            raise ValueError(f'Incorrect release package: {deb.name}')
+    for filename in sorted(n for n in locked if n.endswith('.deb')):
+        deb = args.packages / filename
+        if digest(deb) != locked[filename]:
+            raise ValueError(f'Incorrect release package: {filename}')
+        shutil.copyfile(deb, packages / filename)
+    gamescope = args.packages / 'gamescope'
+    if digest(gamescope) != locked['gamescope']:
+        raise ValueError('Incorrect upstream Gamescope build')
+    shutil.copyfile(gamescope, stage / 'gamescope')
+    for name in ('apply-alpha-update', 'make-tracker-config.py', 'mix-alpha-calibration',
+                 'apply-runtime-fixes', 'imx471-modes.json', 'mix-alpha-inputs.py', 'maintenance-inputs.sha256', 'mix-alpha-account', 'start-xr', 'mix-alpha-xr.service', '10-mix-alpha.conf'):
+        shutil.copy2(recipe / name, stage / name)
     runtime = stage / 'controller-runtime'
     runtime.mkdir()
     for name, expected in locked.items():
@@ -70,5 +70,7 @@ with tempfile.TemporaryDirectory(dir=args.output) as work:
     shutil.copyfile(recipe / unit.name, unit)
     manifest = dict(payload_sha256=digest(archive), unit_sha256=digest(unit),
                     previous_recovery_sha256=digest(args.old_recovery),
+                    compatible_recovery_sha256=[digest(args.old_recovery),
+                        "a29af040f754f9fd1883cfec9789af6ec3c801c9ce93391d10304dc63f9d0749"],
                     recovery_sha256=digest(args.new_recovery))
     (args.output / 'mix-alpha-repair.json').write_text(json.dumps(manifest, indent=2) + '\n')

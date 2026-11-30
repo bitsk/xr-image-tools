@@ -46,15 +46,27 @@ losetup -d "$loop"
 loop=''
 name=openKylin-3.0-Spatial-Alpha-MIX
 mkdir "$work/$name" "$work/repair"
-python3 "$recipe/rebuild-recovery.py" "$inputs/original-recovery.img" "$work/$name/$name-recovery.img"
+python3 "$recipe/rebuild-recovery.py" "$inputs/original-recovery.img" "$inputs"/linux-image-7.*-qiyu-mix-scheduling_*.deb "$work/$name/$name-recovery.img"
 python3 "$recipe/pack-repair.py" --packages "$inputs" --controller-runtime "$inputs/controller-runtime" \
     --old-recovery "$inputs/original-recovery.img" --new-recovery "$work/$name/$name-recovery.img" --output "$work/repair"
 stage=$(mktemp -d "$root/tmp/mix-release.XXXXXXXX")
 tar -xf "$work/repair/mix-alpha-repair.tar" -C "$stage"
+# A081 boots the distribution recovery ramdisk. Avoid generating an unrelated
+# generic initrd from the build host's devices or seeding its filesystem state.
+kernel_hook="$root/etc/kernel/postinst.d/initramfs-tools"
+initconf="$root/etc/initramfs-tools/update-initramfs.conf"
+cp -a "$initconf" "$work/initramfs.conf"
+printf '%s\n' 'update_initramfs=no' > "$initconf"
+hook_mode=$(stat -c %a "$kernel_hook")
+chmod a-x "$kernel_hook"
 for node in null zero random urandom; do mount --bind "/dev/$node" "$root/dev/$node"; done
 chroot "$root" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C TZ=UTC \
     SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0 DEBIAN_FRONTEND=noninteractive \
     "/tmp/${stage##*/}/apply-alpha-update"
+chmod "$hook_mode" "$kernel_hook"
+cp -a "$work/initramfs.conf" "$initconf"
+unpack_bootimg --boot_img "$work/$name/$name-recovery.img" --out "$work/boot-readback" > "$work/header"
+install -m 0644 "$work/boot-readback/ramdisk" "$root/boot/initrd.img-7.3.0-qiyu-mix-scheduling"
 chroot "$root" /usr/bin/dpkg --audit > "$work/audit"
 [[ ! -s "$work/audit" ]] || { cat "$work/audit" >&2; exit 1; }
 chroot "$root" /usr/bin/apt-get check

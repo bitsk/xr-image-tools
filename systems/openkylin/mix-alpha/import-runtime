@@ -11,9 +11,13 @@ echo "fbee6c8ec2c3e388686d34a27511e2f9561499239f1452e1f64f9ad6fa67fe2f  $archive
 private="$root/usr/lib/aarch64-linux-gnu/mix-xr-runtime"
 mkdir -p "$private"
 tar --zstd --warning=no-unknown-keyword -xf "$archive" -C "$root" --transform='flags=r;s,^opt/steamvr,var/opt/steamvr,' \
-    opt/steamvr usr/bin/gamescope usr/bin/gamescopereaper usr/share/gamescope \
+    opt/steamvr usr/bin/gamescopereaper usr/share/gamescope \
     usr/share/licenses/libavif usr/share/licenses/luajit usr/share/licenses/rav1e \
     usr/share/licenses/libyuv usr/share/licenses/pixman
+gamescope=$(realpath "${MIX_GAMESCOPE:?Supply the patched ARM64 Gamescope from the release inputs}")
+expected=$(awk '$2 == "gamescope" {print $1}' "$adapter/maintenance-inputs.sha256")
+printf '%s  %s\n' "$expected" "$gamescope" | sha256sum -c -
+install -D -m 0755 "$gamescope" "$root/usr/bin/gamescope"
 install -D -m 0644 "$adapter/gamescope.LICENSE" "$root/usr/share/licenses/gamescope/LICENSE"
 # The runtime needs older ABIs than the desktop provides. Keep these local to the XR session.
 set -- libavif.so.16.0.4 libluajit-5.1.so.2.1.1713773202 librav1e.so.0.7.1 libyuv.so libpixman-1.so.0.46.4

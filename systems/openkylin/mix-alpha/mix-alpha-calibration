@@ -28,3 +28,4 @@ if [ -d "$src/sensors/registry" ]; then
         ' sh "$dst" {} +
     done
 fi
+/usr/local/libexec/mix-alpha-inputs

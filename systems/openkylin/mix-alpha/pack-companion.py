@@ -16,7 +16,7 @@ for arg in ('build', 'archives', 'guide', 'apk'):
     p.add_argument('--' + arg, type=Path, required=True)
 p.add_argument('--revision', required=True)
 a = p.parse_args()
-if not re.fullmatch(r'r[1-9][0-9]*', a.revision):
+if not re.fullmatch(r'r[1-9][0-9]*(?:\.[1-9][0-9]*)?', a.revision):
     p.error('Expected a revision such as r3')
 recipe = Path(__file__).resolve().parent
 name = 'openKylin-3.0-Spatial-Alpha-MIX'
@@ -55,6 +55,7 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
     shutil.rmtree(db)
     manifest = {'release': f'{name}-{a.revision}', 'base': 'original public MIX Alpha',
                 'inputs': {n: h for h, n in (line.split() for line in (recipe / 'maintenance-inputs.sha256').read_text().splitlines())},
+                'component_sources': json.loads((recipe / 'maintenance-sources.json').read_text()),
                 'images': {n: h for h, n in (line.split() for line in sums.decode().splitlines())},
                 'image_archive': archive, 'archive_format': 'GNU tar + XZ (CRC64)',
                 'source_date_epoch': 1,
@@ -62,7 +63,10 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
                 'recipe_sha256': {n: hashlib.sha256((recipe / n).read_bytes()).hexdigest() for n in
                                   ('build-maintenance', 'maintenance-inputs.sha256', 'make-root-image', 'normalize-ext4.py',
                                    'init', 'shutdown', 'rebuild-recovery.py', 'pack-release', 'pack-companion.py',
-                                   'pack-repair.py', 'install-mix.py')},
+                                   'pack-repair.py', 'install-mix.py', 'mix-alpha-inputs.py', 'imx471-modes.json',
+                                   'maintenance-sources.json', 'start-xr', 'make-tracker-config.py', 'mix-alpha-account',
+                                   'mix-alpha-repair.service', 'mix-alpha-xr.service', '10-mix-alpha.conf',
+                                   'apply-runtime-fixes', 'apply-alpha-update', 'mix-alpha-calibration')},
                 'repair': json.loads((stage / 'mix-alpha-repair.json').read_text()),
                 'guide_sha256': hashlib.sha256(a.guide.read_bytes()).hexdigest(),
                 'apk_sha256': apk_digest}
@@ -71,7 +75,8 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
     (stage / 'RELEASE-NOTES.zh-CN.md').write_text(
         '# 奇遇 MIX 空间智能 Alpha ' + a.revision.upper() + '\n\n'
         '本版从官网首版重新装配。安装器支持原厂 Android 的短命令，'
-        'Gamescope 使用系统 Vulkan 驱动，手柄使用同一套 A081 原厂控制器 SDK、ARM 运行库和 1.61 DSP 库。'
+        '含开发系统已用的 Gamescope 启动修复、头追与手柄栈、空间文件、手柄模型和充电温控内核。'
+        '透视标定在目标机器生成，手势模型可按需导入。'
         '安装、原地修复、备份和还原见 INSTALL.zh-CN.md。\n\n'
         'SteamVR、原厂固件及外部姿态观察器的再分发适用各权利人的授权条款。\n')
     members = sorted(stage.iterdir())

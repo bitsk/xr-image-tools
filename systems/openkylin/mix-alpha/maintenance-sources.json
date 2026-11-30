@@ -1,0 +1,148 @@
+{
+  "openkylin-xr-integration@02f4dc88cf9d85d99d7b48e43c246a623667ba64": {
+    "component_lock_sha256": "63f978981d0dcc1b8649aeb24209e60e2358d2a589dd262143e773fb32437067",
+    "packages": [
+      "xr-device-a081"
+    ],
+    "recipes_sha256": "dfc63f1fd6e6e41300be34d9b6a35b9531aee32c9e1a9f9a9766dda9d9a46eb0"
+  },
+  "openkylin-xr-integration@feb86514df0617d9a2b2f49a6a10192c9c9119c8": {
+    "packages": [
+      "xr-device-a081-controller-models"
+    ]
+  },
+  "xr-cinema@1ba0756410c6648802e1c37398008ade94c807ab": {
+    "component_lock_sha256": "b5de96fb46b72fc0ca41d9d7f9a077234d2cd3d060fd88a426972972aa5f8c22",
+    "packages": [
+      "xr-cinema"
+    ],
+    "recipes_sha256": "0e681623ad8d87ca331a25e4ae4c83ada33a0a0f55be4c470a40e9be6a71c383"
+  },
+  "xr-controller-tracking@2064f2a7a8accb136a353fbee7a07c00e7c4e02d": {
+    "component_lock_sha256": "90e6d7d4a66a56fcc65502218a9b396c239aaeb3f0d35d2337880a5b17a44c7c",
+    "packages": [
+      "xr-controller-worker-bionic"
+    ],
+    "recipes_sha256": "4cd7af406cd9bfc6040d7f8e93f752fb6aeb9cac015a3db6e659c85e2216f877"
+  },
+  "xr-controller-tracking@9250a1f5c5d5eecbc6c90b3095e68bb44af2bbe5": {
+    "component_lock_sha256": "dfcdf91a4a48530c3a25edcd4277c7b73a162a6e7cd9fa267d3ff711fba13670",
+    "packages": [
+      "xr-controller-tools"
+    ],
+    "recipes_sha256": "4cd7af406cd9bfc6040d7f8e93f752fb6aeb9cac015a3db6e659c85e2216f877"
+  },
+  "xr-debug-console@f54266ea241b1b05598aa7caee3b9a710acc1374": {
+    "component_lock_sha256": "be41704a7e45beb40339ebeea3bd06dfd94e371a8e21fd83ebb304ab2e22b539",
+    "packages": [
+      "xr-debug-gstreamer",
+      "xr-debug-server",
+      "xr-debug-tools",
+      "xr-debug-video",
+      "xr-debug-web"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-device-io@51ad75fbdb405aa26aae1cec4bfe5f3f43c23672": {
+    "component_lock_sha256": "4a8eca752d5eb117be79932cdb5497866f3a507a50a736821d207fc4c51406c1",
+    "packages": [
+      "xr-device-tools"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-dock@5bae792e0bf662df8080335effd070e3b390a311": {
+    "component_lock_sha256": "6d32e1d31a3f55a3568957afc978fdb7dbee89c9596e71c8a1aa3a56c9430cdb",
+    "packages": [
+      "xr-dock"
+    ],
+    "recipes_sha256": "dfc63f1fd6e6e41300be34d9b6a35b9531aee32c9e1a9f9a9766dda9d9a46eb0"
+  },
+  "xr-files@4d1638cc2444d655d4505712eaaf20d0498ab7bb": {
+    "component_lock_sha256": "7a250a5bf54712e5dae8825d5e3734f678891a687ff9a38da359853ba9d735f7",
+    "packages": [
+      "xr-files"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-hand-tracking@4118af4df04e76f83c8ce6922fee001ca37f0281": {
+    "component_lock_sha256": "49df6edae5c7d41972347e51ab89333518f8a5488bb733501d69cf2d5a932fab",
+    "packages": [
+      "xr-hand-backend-quest-dsp",
+      "xr-hand-tracking"
+    ],
+    "recipes_sha256": "4cd7af406cd9bfc6040d7f8e93f752fb6aeb9cac015a3db6e659c85e2216f877"
+  },
+  "xr-head-tracking@7deb5b77300880ee9e12e4f07aecef1b38f57a29": {
+    "component_lock_sha256": "4a8eca752d5eb117be79932cdb5497866f3a507a50a736821d207fc4c51406c1",
+    "packages": [
+      "xr-head-tracking",
+      "xr-head-tracking-tools"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-kernel@90abae3ae2b6c55fcbb1ddf93c5a871b56613395": {
+    "component_lock_sha256": "ce7d417c99ff1fe93d8ee8bf760f9c75ec74e915b6abc976b8553b9bfb6ea94c",
+    "packages": [
+      "linux-image-7.3.0-qiyu-mix-scheduling",
+      "linux-image-xr-arm64"
+    ],
+    "recipes_sha256": "3a6c13ef8d7263c623a4e19be96ba5af090051857ce516b448a58dbea58c2e47"
+  },
+  "xr-mesa@b82502dcce96c4dd51493f2094f140f0c143cae4": {
+    "component_lock_sha256": "7250a0c907ea891924599c3b3b6f3ee070b06b4c47e54620f99c9b66f9ef03f9",
+    "packages": [
+      "xr-mesa-vulkan-drivers"
+    ],
+    "recipes_sha256": "0e681623ad8d87ca331a25e4ae4c83ada33a0a0f55be4c470a40e9be6a71c383"
+  },
+  "xr-monado@6c5c81b18343e2e2f1088cc375cf0eeb7168e53f": {
+    "executable": "gamescope",
+    "patch_sha256": "a53d2ced05ea0f803c5f85ae3edea552d179f3c3d125cb68a0af364de1c46c67",
+    "source_lock": "compat/gamescope/upstream.json",
+    "source_lock_sha256": "d1c6fe6b5b4067126a771215bda4f0e0d505eec3f1a052622af06a6eedd18507",
+    "upstream_commit": "ea3579ed612151eaa005d526a2533e8932854f58"
+  },
+  "xr-monado@d36a2fc1cc345b5b20e9441db502034690bf8890": {
+    "component_lock_sha256": "67b4b7e735d1b234b23e55e1c7861fd5fdc6db097459bee3e79464e860073ea0",
+    "packages": [
+      "xr-runtime-passthrough"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-monado@eff3a08df21a9fc15ab86370f979851f886ce3ed": {
+    "component_lock_sha256": "b1bf43f5963bac30b1fc838b89f1388f1b3037bc08c5ca25032169b7949e75ea",
+    "packages": [
+      "xr-monado-steamvr-driver"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-session-manager@73f778a99ee7030f2ecb230bf6690832d42282f2": {
+    "component_lock_sha256": "4600decf09462602fa8477692a811b1eb21a24b19db4f4835efd90d4c55209bf",
+    "packages": [
+      "xr-session-manager",
+      "xr-diagnostic-tools"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-shell@34b9acf89e4962462c0d5adc6fd3ece5a294b0a8": {
+    "component_lock_sha256": "de677464f6ad99ed13eb4e4376310f276b6624a3e95b87abf4fae8953d8c26ef",
+    "packages": [
+      "xr-shell"
+    ],
+    "recipes_sha256": "4cd7af406cd9bfc6040d7f8e93f752fb6aeb9cac015a3db6e659c85e2216f877"
+  },
+  "xr-system-ui@b25f93fe1bb35593482f0a68dae995e7a0f60660": {
+    "component_lock_sha256": "0ae9313c11a7e22e21ac67105018b55b716ebfc3be3d06de336bbd8885477c8d",
+    "packages": [
+      "xr-system-ui"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  },
+  "xr-wayland@f1133ffadecbea68186c5856ddec32d35e47e426": {
+    "component_lock_sha256": "da2c9a60cef0d2f5bbbddd281936e8e727c6f850e6a92477237709677c543ab8",
+    "packages": [
+      "xr-window-server"
+    ],
+    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
+  }
+}

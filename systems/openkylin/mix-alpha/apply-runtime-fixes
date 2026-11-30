@@ -1,6 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -eu
+recipe=$(dirname "$(realpath "$0")")
 runtime=$(realpath "${1:?Path to the locked A081 controller runtime}")
 lock=$(realpath "$(dirname "$0")/maintenance-inputs.sha256")
 (
@@ -19,5 +20,33 @@ path = Path('/etc/xr/session.json')
 profile = json.loads(path.read_text())
 private_mesa = '/usr/lib/aarch64-linux-gnu/xr-mesa'
 profile['runtime_library_paths'] = [p for p in profile['runtime_library_paths'] if p != private_mesa]
+public = '/usr/lib/aarch64-linux-gnu/mix-xr-runtime'
+if public not in profile['runtime_library_paths']:
+    profile['runtime_library_paths'].insert(0, public)
+# Only the native scene uses this ICD and these layers. Gamescope's desktop
+# surface still needs the system Mesa ICD selected by the session launcher.
+interop = '/usr/lib/aarch64-linux-gnu/xr/native-interop'
+launcher = profile['scene'].get('argv', [])
+if (launcher[:1] == ['/usr/bin/xr-shell-session']
+        and not any(arg == '--ui-anchor' or arg.startswith('--ui-anchor=') for arg in launcher)):
+    launcher.append('--ui-anchor=head')
+scene = profile['scene']['environment']
+scene.update(VK_DRIVER_FILES=profile['kms_icd'], VK_ICD_FILENAMES=profile['kms_icd'],
+             VK_LAYER_PATH=interop + '/share/vulkan/explicit_layer.d',
+             VK_INSTANCE_LAYERS='VK_LAYER_QIYU_native_interop',
+             XR_API_LAYER_PATH=interop + '/share/openxr/1/api_layers/explicit.d',
+             XR_ENABLE_API_LAYERS='XR_APILAYER_QIYU_lifecycle',
+             QIYU_VK_SHARED_MUTABLE_LAYOUT='1', QIYU_XR_WAIT_IDLE_BEFORE_DESTROY='1',
+             LD_LIBRARY_PATH=':'.join([*profile['runtime_library_paths'], interop + '/lib',
+                                       private_mesa, profile['steamvr'] + '/bin/linuxarm64']))
 path.write_text(json.dumps(profile, indent=2) + '\n')
 PY
+install -D -m 0644 "$recipe/imx471-modes.json" /usr/share/xr/devices/a081/imx471-modes.json
+install -D -m 0755 "$recipe/mix-alpha-inputs.py" /usr/local/libexec/mix-alpha-inputs
+install -d /etc/systemd/system/xr-hand-tracking.service.d
+printf '%s\n' '[Unit]' 'BindsTo=qiyu-openkylin-xr-tracking.service' 'After=qiyu-openkylin-xr-tracking.service' > /etc/systemd/system/xr-hand-tracking.service.d/session.conf
+# The session manager enables stereo capture only after local calibration succeeds.
+drop=/etc/systemd/system/qiyu-openkylin-xr-tracking.service.d
+install -d "$drop"
+sed '/^Environment=A081_PASSTHROUGH=1$/d' /usr/share/xr/session-manager/integration/passthrough-tracking.conf > "$drop/60-passthrough.conf"
+/usr/local/libexec/mix-alpha-inputs

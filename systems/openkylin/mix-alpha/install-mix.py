@@ -207,7 +207,8 @@ done
         if old == new:
             print('本槽已使用修订版 recovery。')
             return
-        if old not in (record['sha256'], record.get('installed_sha256'), repair_info['previous_recovery_sha256']):
+        if old not in {record['sha256'], record.get('installed_sha256'), repair_info['previous_recovery_sha256'],
+                       *repair_info.get('compatible_recovery_sha256', [])}:
             sys.exit('当前 recovery 来源不明，已停止。')
         if input(f'输入 UPDATE 更新 {part} 并保留原备份：') != 'UPDATE':
             sys.exit('已取消。')
@@ -230,6 +231,7 @@ done
         if repair_manifest.is_file():
             releases = json.loads(repair_manifest.read_text())
             known.update((releases['previous_recovery_sha256'], releases['recovery_sha256']))
+            known.update(releases.get('compatible_recovery_sha256', []))
         if old not in known and not (pending.is_file() and pending.read_text() in known):
             sys.exit('当前 recovery 与此版本不同，请先确认它的来源。')
         if input(f'输入 RESTORE 恢复这台设备的 {part}：') != 'RESTORE':
