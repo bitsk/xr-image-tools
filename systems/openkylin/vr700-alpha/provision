@@ -1,0 +1,49 @@
+#!/usr/bin/python3
+"""Provision factory sensor data and a session profile from this installation."""
+import hashlib
+import json
+from pathlib import Path
+import os
+import shutil
+import tempfile
+
+local = Path("/osstore/systems/vr700-alpha/local-device")
+board = Path("/usr/share/qcom/sm8250/iqiyi/vr700")
+prefix = Path("/opt/xr/vr700")
+original = local / "device_calibration.xml"
+registry = local / "sensors/registry"
+if not original.is_file() or not (registry / "sns_reg_config").is_file():
+    raise SystemExit(
+        "Install the local QVR calibration and SEE registry from stock Android B"
+    )
+for path in (
+    prefix / "session/tracking/input-config/calibration.xml",
+    prefix / "controller-root/mnt/vendor/persist/qvr/device_calibration.xml",
+):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(original, path)
+    path.chmod(0o600)
+for name in ("sensors/registry", "socinfo"):
+    shutil.copytree(local / name, board / name, dirs_exist_ok=True)
+for name in ("sns_reg.conf", "sns_reg_version"):
+    source = local / "sensors" / name
+    if source.is_file():
+        shutil.copyfile(source, board / "sensors" / name)
+# This firmware consumes the persisted registry with an empty live config directory.
+(board / "sensors/config").mkdir(exist_ok=True)
+profile = json.loads(
+    Path("/usr/share/xr/devices/vr700/session-template.json").read_text()
+)
+profile["head_tracking"]["calibration_sha256"] = hashlib.sha256(
+    original.read_bytes()
+).hexdigest()
+assets = Path("/var/lib/xr-hand-tracking/vr700/quest")
+profile["hand_tracking"]["enabled"] = all(
+    (assets / name).is_file() for name in ("assets.lock.json", "mgv-contract.json")
+)
+target = Path("/etc/xr/vr700-session.json")
+with tempfile.NamedTemporaryFile(dir=target.parent, mode="w", delete=False) as tmp:
+    json.dump(profile, tmp, indent=2)
+    tmp.write("\n")
+    os.fchmod(tmp.fileno(), 0o644)
+os.replace(tmp.name, target)

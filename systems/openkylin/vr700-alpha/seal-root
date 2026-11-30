@@ -1,0 +1,12 @@
+#!/bin/bash
+# Seal the unmounted, converted ext4 working copy and give it VR700 media identity.
+set -euo pipefail
+image=${1:?Expected the unmounted root image}
+[[ -f "$image" && ! -L "$image" ]]
+[[ $(debugfs -R 'cat /etc/xr-rootfs-id' "$image" 2>/dev/null) == vr700-openkylin-3.0-arm64 ]]
+[[ $(stat -c %s "$image") == 25769803776 ]]
+tune2fs -L VR700-ALPHA -U 33e988e6-7f24-4f2a-bd2b-76dd6d95da1d "$image"
+status=0
+e2fsck -fy -E discard "$image" || status=$?
+(( status <= 1 ))
+e2fsck -fn "$image"

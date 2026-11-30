@@ -1,0 +1,8 @@
+[Unit]
+Description=Apply this VR700 headset's factory calibration
+After=local-fs.target
+Before=vr700-sensors-files.service vr700-alpha-xr.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/vr700-alpha-provision
+RemainAfterExit=yes

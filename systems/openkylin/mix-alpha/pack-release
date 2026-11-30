@@ -8,7 +8,8 @@ epoch=${SOURCE_DATE_EPOCH:-1}
 if [[ $# -lt 2 || $# -gt 3 ]]; then echo 'Usage: pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY [rNUMBER]' >&2; exit 2; fi
 payload=$(realpath "$1")
 output=$(realpath "$2")
-base=openKylin-3.0-Spatial-Alpha-MIX
+base=${payload##*/}
+case "$base" in openKylin-3.0-Spatial-Alpha-MIX|openKylin-3.0-Spatial-Alpha-VR700) ;; *) exit 2 ;; esac
 archive=$base
 if [[ $# == 3 ]]; then
     [[ $3 =~ ^r[1-9][0-9]*(\.[1-9][0-9]*)?$ ]] || exit 2

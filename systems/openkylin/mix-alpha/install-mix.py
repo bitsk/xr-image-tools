@@ -14,10 +14,13 @@ import sys
 import tempfile
 import time
 
-ROOTFS = 'openKylin-3.0-Spatial-Alpha-MIX-arm64.img'
-BOOT = 'openKylin-3.0-Spatial-Alpha-MIX-recovery.img'
+VR700 = Path(__file__).name == 'install-vr700.py'
+BOARD = 'VR700' if VR700 else 'MIX'
+USER = 'xr' if VR700 else 'mix'
+ROOTFS = f'openKylin-3.0-Spatial-Alpha-{BOARD}-arm64.img'
+BOOT = f'openKylin-3.0-Spatial-Alpha-{BOARD}-recovery.img'
 STORE = '/mnt/mix-alpha-install'
-TARGET = STORE + '/systems/openkylin-alpha'
+TARGET = STORE + ('/systems/vr700-alpha' if VR700 else '/systems/openkylin-alpha')
 
 
 def sha(path):
@@ -32,7 +35,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('action', choices=('check', 'install', 'restore'))
     p.add_argument('--serial', help='ADB serial when several devices are connected')
-    p.add_argument('--backup', type=Path, default=Path('mix-device-backup'))
+    p.add_argument('--backup', type=Path, default=Path(BOARD.lower() + '-device-backup'))
     a = p.parse_args()
     base = Path(__file__).resolve().parent
     try:
@@ -99,10 +102,13 @@ def main():
         root('test "$(id -u)" = 0')
     except subprocess.CalledProcessError:
         sys.exit('请在当前 Android 槽位授权 USB 调试和 Magisk root，然后重试。')
-    if query('getprop ro.product.model') != 'A081':
-        sys.exit('此安装器仅适用于奇遇 MIX A081。')
+    model = 'iQIYI-A7-LP' if VR700 else 'A081'
+    if query('getprop ro.product.model') != model:
+        sys.exit(f'此安装器仅适用于 {BOARD}（{model}）。')
     serial = query('getprop ro.serialno')
     slot = query('getprop ro.boot.slot_suffix')
+    if VR700 and slot != '_b':
+        sys.exit('VR700 安装或恢复需要原厂 Android B 槽。')
     if not serial or slot not in ('_a', '_b'):
         sys.exit('无法确认设备身份或当前 A/B 槽位。')
     # Bind each privileged command (including a write or rollback) to this boot slot.
@@ -242,7 +248,7 @@ done
                 print('已发现现有 Alpha 系统。安装器会保留现有系统。')
             elif available < (24 * 1024 + 64) * 1024 * 1024:
                 sys.exit('osstore 可用空间不足 24 GiB + 64 MiB。')
-            print(f'A081、当前槽位、root、{part}、本机标定和 ext4 osstore 已确认。')
+            print(f'{model}、当前槽位、root、{part}、本机标定和 ext4 osstore 已确认。')
             return
         image = base / ROOTFS
         recovery = base / BOOT
@@ -291,7 +297,7 @@ done
                 staged.rename(a.backup)
         if input(f'输入 INSTALL 安装到 osstore 并更新 {part}：') != 'INSTALL':
             sys.exit('已取消。')
-        password = getpass.getpass('为本机 mix 设置密码：')
+        password = getpass.getpass(f'为本机 {USER} 设置密码：')
         if not password or password != getpass.getpass('再次输入：'):
             sys.exit('两次密码须一致且非空。')
         hashed = subprocess.check_output(['openssl', 'passwd', '-6', '-stdin'],
@@ -305,7 +311,7 @@ done
                 sys.exit('系统文件读回失败，原 recovery 仍在位。')
         dest = TARGET if ready else staging
         import_factory(dest)
-        root(f'umask 077; cat > {dest}/mix-password.sha512', input=hashed + b'\n')
+        root(f'umask 077; cat > {dest}/{USER}-password.sha512', input=hashed + b'\n')
         if not ready:
             root(f'mv {staging} {TARGET}; sync')
         if remote_sha(recovery_dev) != old:

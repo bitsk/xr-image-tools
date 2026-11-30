@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C
+mkdir -p /tmp/root
+r=/tmp/root
+loop=${XR_BUILD_LOOP:?Choose an unused loop device in the disposable builder}
+[[ $loop =~ ^/dev/loop[0-9]+$ ]]
+echo "3c055cf9c71494e00ce7581070c61b9e7d47ddc0ba7ad098a3e5ed61291047f1  /work/root-working.img" | sha256sum -c -
+losetup "$loop" /work/root-working.img
+trap 'umount -R "$r" 2>/dev/null || true; losetup -d "$loop"' EXIT
+mount "$loop" "$r"
+for node in null zero urandom random; do touch "$r/dev/$node"; mount --bind "/dev/$node" "$r/dev/$node"; done
+mkdir -p "$r/run/vr700-build"
+cp /work/debs/*.deb "$r/run/vr700-build/"
+chroot "$r" /bin/sh -eu <<'ROOT'
+export LC_ALL=C DEBIAN_FRONTEND=noninteractive SYSTEMD_OFFLINE=1
+test "$(cat /etc/a081-rootfs-id)" = a081-openkylin-3.0-arm64
+pkgs="openkylin-xr-native xr-device-a081-vr xr-device-a081 xr-device-a081-controller-models xr-vendor-a081-controller xr-vendor-a081-dsp-host firmware-xr-a081-tracking firmware-xr-a081 linux-image-xr-arm64 linux-image-7.3.0-qiyu-mix-scheduling"
+# The embedded recovery boots its own initramfs. Preserve the generic distribution initrd.
+config=/etc/initramfs-tools/update-initramfs.conf
+cp -p "$config" /run/vr700-build/update-initramfs.conf
+printf '\nupdate_initramfs=no\n' >>"$config"
+dpkg --purge $pkgs
+# Unpack the session package first. Its new version removes the old head-worker Breaks.
+dpkg --unpack /run/vr700-build/xr-session-manager_*.deb
+dpkg --auto-deconfigure --unpack /run/vr700-build/*.deb
+dpkg --force-confold --configure -a
+mv /run/vr700-build/update-initramfs.conf "$config"
+test -z "$(dpkg --audit)"
+apt-get check
+if getent passwd mix >/dev/null; then usermod -l xr -d /home/xr -m mix; groupmod -n xr mix; fi
+for d in /etc/systemd/system/*wants; do
+ for f in "$d"/a081-* "$d"/mix-alpha-*; do [ ! -L "$f" ] || unlink "$f"; done
+done
+rm -rf /opt/mix-alpha-xr /opt/mix-steamvr /opt/mix-controller-pose-stock /usr/share/qcom/sm8250/iqiyi/a081 /usr/share/xr/devices/a081 /usr/lib/firmware/xr/a081 /var/lib/xr-hand-tracking /etc/systemd/system/a081-* /etc/systemd/system/mix-alpha-* /etc/systemd/system/qiyu-openkylin-xr-tracking.service.d /etc/systemd/system/xr-hand-tracking.service.d
+rm -f /etc/a081-rootfs-id /etc/xr/session.controller.json /etc/xr/session.json /etc/xr/hand-tracking.json /etc/lightdm/lightdm.conf.d/90-mix-alpha.conf /usr/local/libexec/mix-alpha-* /etc/udev/rules.d/80-a081-sensors.rules
+ROOT
+# The base uses /opt -> var/opt. Copy its contents into the target directory.
+for dir in etc usr opt; do cp -a --no-preserve=ownership "/work/board/$dir/." "$r/$dir/"; done
+chroot "$r" /bin/sh -eu <<'ROOT'
+k=7.3.0-xr-vr700-alpha
+depmod "$k"
+s=/opt/xr/vr700/session
+mkdir -p "$s/tracking" "$s/controller-dsp"
+install -m755 /usr/bin/xr-hexagonrpcd "$s/tracking/hexagonrpcd-a081"
+install -m755 /usr/lib/aarch64-linux-gnu/xr/monado/pose-watch "$s/pose-watch"
+# The public SteamVR runtime and patched Gamescope use the same private ABI as R3.2.
+if [ -d /usr/lib/aarch64-linux-gnu/mix-xr-runtime ]; then
+ for f in /usr/lib/aarch64-linux-gnu/mix-xr-runtime/*; do
+  dest=/opt/xr/vr700/native-libs/${f##*/}
+  [ -e "$dest" ] || cp -L "$f" "$dest"
+ done
+fi
+# Only installed package paths may provide executable XR helpers.
+for f in a081-qvr-stock-live-stream liba081-qvr-client-live-stream.so; do
+ test -f "/usr/lib/aarch64-linux-gnu/xr/head-tracking/$f"
+ install -m755 "/usr/lib/aarch64-linux-gnu/xr/head-tracking/$f" "$s/tracking/$f"
+done
+install -m755 /usr/bin/xr-head-observe "$s/tracking/a081-tracking-observe"
+test -x /usr/bin/xr-controller-uart
+test -f /usr/lib/aarch64-linux-gnu/xr/controller/controller-sdk-pose
+test -f /usr/share/xr/devices/vr700/controllers/right/mesh.json
+test -x /usr/bin/xr-shell-session
+test -x /opt/steamvr/bin/linuxarm64/vrserver
+test -s /usr/lib/firmware/xr/vr700/qcom/sm8250/iqiyi/vr700/slpi.mdt
+test ! -s /etc/machine-id
+test ! -e /opt/xr/vr700/session/tracking/input-config/calibration.xml
+test -z "$(dpkg --audit)"
+apt-get check
+find /var/log -type f -delete
+rm -rf /run/vr700-build
+ROOT
+sync

@@ -15,11 +15,13 @@ p = argparse.ArgumentParser(description=__doc__)
 for arg in ('build', 'archives', 'guide', 'apk'):
     p.add_argument('--' + arg, type=Path, required=True)
 p.add_argument('--revision', required=True)
+p.add_argument('--board', choices=('MIX', 'VR700'), default='MIX')
 a = p.parse_args()
 if not re.fullmatch(r'r[1-9][0-9]*(?:\.[1-9][0-9]*)?', a.revision):
     p.error('Expected a revision such as r3')
 recipe = Path(__file__).resolve().parent
-name = 'openKylin-3.0-Spatial-Alpha-MIX'
+name = 'openKylin-3.0-Spatial-Alpha-' + a.board
+installer = 'install-' + a.board.lower() + '.py'
 archive = f'{name}-{a.revision}.tar.xz'
 companion = f'{name}-{a.revision}-docs-scripts.tar.xz'
 apk_digest = '2652d09c702a40c50d6fecc22a8f0d9e74671ba474bbea3fd8673fb208183d85'
@@ -30,7 +32,7 @@ if sums != (a.archives / 'SHA256SUMS').read_bytes():
     p.error('The image archive and the build belong to different releases')
 with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
     stage = Path(temporary)
-    shutil.copyfile(recipe / 'install-mix.py', stage / 'install-mix.py')
+    shutil.copyfile(recipe / 'install-mix.py', stage / installer)
     shutil.copyfile(a.apk, stage / 'openkylin.apk')
     (stage / 'SHA256SUMS').write_bytes(sums)
     side = archive + '.sha256'
@@ -67,6 +69,16 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
                                    'apply-runtime-fixes', 'apply-alpha-update', 'mix-alpha-calibration')},
                 'guide_sha256': hashlib.sha256(a.guide.read_bytes()).hexdigest(),
                 'apk_sha256': apk_digest}
+    if a.board == 'VR700':
+        board_recipe = recipe.parent / 'vr700-alpha'
+        board_inputs = json.loads((a.build / 'vr700-inputs.json').read_text())
+        manifest.update(base='MIX R3.2 published root image', inputs=board_inputs,
+                        component_sources=board_inputs['components'])
+        manifest['recipe_sha256'] = {
+            str(path.relative_to(recipe.parent)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in [*(board_recipe / name for name in ('stage-board.py', 'convert-root',
+                         'seal-root', 'recovery.py', 'controller-models.py', 'provision', 'vr700-alpha-provision.service')),
+                         *(recipe / name for name in ('init', 'shutdown', 'install-mix.py', 'pack-release', 'pack-companion.py'))]}
     (stage / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     # Grant original binary rights exactly as stated in the distribution guide.
     (stage / 'RELEASE-NOTES.zh-CN.md').write_text(
@@ -76,12 +88,18 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
         '透视标定在目标机器生成，手势模型可按需导入。'
         '安装、备份和还原见 INSTALL.zh-CN.md。\n\n'
         'SteamVR、原厂固件及外部姿态观察器的再分发适用各权利人的授权条款。\n')
+    if a.board == 'VR700':
+        (stage / 'RELEASE-NOTES.zh-CN.md').write_text(
+            '# VR700 空间智能 Alpha ' + a.revision.upper() + '\n\n'
+            '空间桌面、应用、SteamVR 和 Gamescope 以 MIX R3.2 为基准。'
+            'VR700 使用四路 OV7251、UART 手柄、52 行短曝光和原厂左右手模型。'
+            '安装与还原见 INSTALL.zh-CN.md。\n')
     members = sorted(stage.iterdir())
     def normalize(info):
         info.uid = info.gid = 0
         info.uname = info.gname = ''
         info.mtime = 1
-        info.mode = 0o755 if info.name == 'install-mix.py' else 0o644
+        info.mode = 0o755 if info.name == installer else 0o644
         return info
     packed = stage / companion
     with tarfile.open(packed, 'w:xz', format=tarfile.GNU_FORMAT) as tar:

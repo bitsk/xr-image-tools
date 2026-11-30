@@ -14,7 +14,12 @@ mount -t devtmpfs devtmpfs /dev || exit 1
 mount -t proc proc /proc || fail proc
 mount -t sysfs sysfs /sys || fail sysfs
 mount -t tmpfs -o mode=0755 tmpfs /run || fail run
-tr '\000' '\n' </proc/device-tree/compatible | grep -qx 'iqiyi,a081' || fail 'model mismatch'
+case "$(cat /alpha-board 2>/dev/null)" in
+    vr700) board=VR700; compat=iqiyi,vr700; release=vr700-alpha; marker=xr-rootfs-id; root_id=vr700-openkylin-3.0-arm64 ;;
+    '') board=MIX; compat=iqiyi,a081; release=openkylin-alpha; marker=a081-rootfs-id; root_id=a081-openkylin-3.0-arm64 ;;
+    *) fail 'unknown image board' ;;
+esac
+tr '\000' '\n' </proc/device-tree/compatible | grep -Fxq "$compat" || fail 'model mismatch'
 
 # Use the GPT partition name. Filesystem and partition UUIDs vary by installation.
 store=
@@ -31,12 +36,12 @@ while [ -z "$store" ] && [ "$tries" -lt 60 ]; do
 done
 [ -b "$store" ] || fail 'osstore unavailable'
 mount -t ext4 -o noatime "$store" /store || fail 'cannot mount osstore'
-payload=/store/systems/openkylin-alpha/rootfs.img
+payload=/store/systems/$release/rootfs.img
 [ -f "$payload" ] && [ ! -L "$payload" ] || fail 'missing rootfs.img'
 loop=$(losetup -f) || fail 'no loop device'
 losetup "$loop" "$payload" || fail 'cannot attach root image'
 mount -t ext4 -o noatime "$loop" /newroot || fail 'invalid root filesystem'
-[ "$(cat /newroot/etc/a081-rootfs-id)" = a081-openkylin-3.0-arm64 ] &&
+[ "$(cat /newroot/etc/"$marker")" = "$root_id" ] &&
     [ -x /newroot/sbin/init ] || fail 'wrong root image'
 
 # A local login console for setup. Authentication is handled by agetty/login.
@@ -50,10 +55,10 @@ setup_usb() (
     echo 0x18d1 > idVendor
     echo 0x4ee7 > idProduct
     mkdir -p strings/0x409 configs/c.1 functions/acm.usb0
-    echo 'MIX' > strings/0x409/manufacturer
-    echo 'openKylin MIX Alpha' > strings/0x409/product
+    echo "$board" > strings/0x409/manufacturer
+    echo "openKylin $board Alpha" > strings/0x409/product
     # Reuse an identifier from this unit for Windows CDC port enumeration.
-    serial=$(cat /store/systems/openkylin-alpha/local-device/usb-serial 2>/dev/null) || serial=
+    serial=$(cat /store/systems/$release/local-device/usb-serial 2>/dev/null) || serial=
     if [ -z "$serial" ]; then
         serial=$(cat /sys/devices/soc0/serial_number 2>/dev/null) || serial=
     fi
@@ -63,7 +68,8 @@ setup_usb() (
     if [ -z "$serial" ]; then
         serial=$(cat /newroot/etc/machine-id 2>/dev/null) || serial=
     fi
-    echo "A081-${serial:-MIX}" > strings/0x409/serialnumber
+    if [ "$board" = MIX ]; then serial="A081-${serial:-MIX}"; else serial="VR700-${serial:-VR700}"; fi
+    echo "$serial" > strings/0x409/serialnumber
     echo 250 > configs/c.1/MaxPower
     echo 0x80 > configs/c.1/bmAttributes
     ln -s "$g/functions/acm.usb0" configs/c.1/acm.usb0
