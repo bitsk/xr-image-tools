@@ -5,6 +5,7 @@ import getpass
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import shutil
@@ -44,8 +45,23 @@ def main():
     guard = ''
 
     def root(script, **kwargs):
-        cmd = 'su -mm -c ' + shlex.quote('set -eu\n' + guard + script)
-        return subprocess.run(adb + ['shell', '-T', cmd], check=True, **kwargs)
+        source = ('set -eu\n' + guard + script + '\n').encode()
+        shell = adb + ['shell', '-T']
+        if 'stdin' not in kwargs and 'input' not in kwargs:
+            return subprocess.run(shell + ['su -mm -c sh'], input=source, check=True, **kwargs)
+        # Keep binary input separate from the shell program; Android's shell
+        # can abort on a long -c argument. The temporary script is root-only.
+        create = 'su -mm -c ' + shlex.quote('umask 077; f=$(mktemp /data/mix-alpha.XXXXXXXX) || exit 1; cat > "$f" && echo "$f"')
+        reply = subprocess.run(shell + [create], input=source, check=True, stdout=subprocess.PIPE)
+        remote = reply.stdout.decode().strip()
+        if not re.fullmatch(r'/data/mix-alpha\.[a-zA-Z0-9]{8}', remote):
+            raise ValueError('Unexpected remote script path')
+        try:
+            return subprocess.run(shell + ['su -mm -c ' + shlex.quote('sh ' + remote)], check=True, **kwargs)
+        finally:
+            clean = subprocess.run(shell + ['su -mm -c ' + shlex.quote('rm -f ' + remote)])
+            if clean.returncode:
+                print('ADB 连接中断，可能留下临时安装脚本 ' + remote, file=sys.stderr)
 
     def query(script):
         return root(script, stdout=subprocess.PIPE).stdout.decode().strip()
@@ -145,12 +161,12 @@ done
         old = remote_sha(recovery_dev)
         sums = {}
         sums_file = base / 'SHA256SUMS'
-        if not sums_file.is_file():
+        if a.action == 'install' and not sums_file.is_file():
             sys.exit('请将同版本文档脚本包和镜像包解压到同一目录。')
-        for line in sums_file.read_text().splitlines():
+        for line in (sums_file.read_text().splitlines() if sums_file.is_file() else []):
             digest, name = line.split(maxsplit=1)
             sums[name.strip().lstrip('*')] = digest
-        if BOOT not in sums or ROOTFS not in sums:
+        if a.action == 'install' and (BOOT not in sums or ROOTFS not in sums):
             sys.exit('SHA256SUMS 缺少本版镜像条目，请重新解压配套文档脚本包。')
     if a.action in ('update-recovery', 'repair'):
         info = base / 'mix-alpha-repair.json'
@@ -187,7 +203,7 @@ done
             pending.unlink(missing_ok=True)
             print('原 recovery 已在位。')
             return
-        known = {sums[BOOT], record.get('installed_sha256')}
+        known = {d for d in (sums.get(BOOT), record.get('installed_sha256')) if d}
         repair_manifest = base / 'mix-alpha-repair.json'
         if repair_manifest.is_file():
             releases = json.loads(repair_manifest.read_text())
@@ -197,7 +213,7 @@ done
         if input(f'输入 RESTORE 恢复这台设备的 {part}：') != 'RESTORE':
             sys.exit('已取消。')
         # An interrupted restore can leave a partially written partition too.
-        pending.write_text(record.get('installed_sha256') or sums[BOOT])
+        pending.write_text(old if old in known else pending.read_text())
         put(backup, recovery_dev)
         if remote_sha(recovery_dev) != record['sha256']:
             sys.exit('恢复读回失败。请留在 Android。')

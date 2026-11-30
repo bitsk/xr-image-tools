@@ -2,6 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Package the system and recovery images at the archive root.
 set -euo pipefail
+export LC_ALL=C TZ=UTC
+epoch=${SOURCE_DATE_EPOCH:-1}
+[[ $epoch =~ ^[1-9][0-9]*$ ]] || exit 2
 if [[ $# -lt 2 || $# -gt 3 ]]; then echo 'Usage: pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY [rNUMBER]' >&2; exit 2; fi
 payload=$(realpath "$1")
 output=$(realpath "$2")
@@ -19,8 +22,8 @@ done
 temp=$(mktemp -d "$output/.compress.XXXXXX")
 trap 'rm -f "$temp/$archive.tar.xz" "$temp/$archive.tar.xz.sha256" "$temp/SHA256SUMS"; rmdir "$temp"' EXIT
 ( cd "$payload"; sha256sum "${members[@]}" ) > "$temp/SHA256SUMS"
-tar --format=gnu --sparse --owner=0 --group=0 -C "$payload" -cf - "${members[@]}" |
-    xz -2 -T8 -c > "$temp/$archive.tar.xz"
+tar --format=gnu --mtime="@$epoch" --mode=0644 --numeric-owner --owner=0 --group=0 -C "$payload" -cf - "${members[@]}" |
+    xz -2 -T8 --block-size=8MiB --check=crc64 -c > "$temp/$archive.tar.xz"
 xz -T8 -t "$temp/$archive.tar.xz"
 ( cd "$temp"; sha256sum "$archive.tar.xz" > "$archive.tar.xz.sha256" )
 mv "$temp/$archive.tar.xz" "$temp/$archive.tar.xz.sha256" "$temp/SHA256SUMS" "$output/"

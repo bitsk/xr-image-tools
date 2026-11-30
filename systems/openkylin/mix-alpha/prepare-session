@@ -17,7 +17,7 @@ from pathlib import Path
 p = json.loads(Path('/usr/share/xr/session-manager/profiles/openkylin-xr.example.json').read_text())
 icds = list(Path('/usr/share/vulkan/icd.d').glob('freedreno_icd*.json'))
 assert len(icds) == 1, icds
-p.update(system_icd=str(icds[0]), runtime_library_paths=['/usr/lib/aarch64-linux-gnu/xr-mesa'],
+p.update(system_icd=str(icds[0]), runtime_library_paths=[],
          kms_icd='/usr/lib/aarch64-linux-gnu/xr-mesa/icd.d/freedreno_icd.aarch64.json')
 assert Path(p['kms_icd']).is_file()
 for key in ('example_not_device_verified', 'deployment_note'):
@@ -28,6 +28,7 @@ xr-session configure --profile /tmp/mix-source-profile.json --output /etc/xr/ses
 rm -r "$seed"
 mkdir -p "$capsule/tracking/input-config" "$capsule/tracking/stock-runtime/qcom/dsp/slpi"
 cp -a "$vendor/controller-root" "$stock"
+"$adapter/apply-runtime-fixes" "${MIX_CONTROLLER_RUNTIME:?Supply the locked A081 controller runtime directory}"
 mkdir -p "$stock/proc" "$stock/dev" "$stock/sys/firmware/devicetree/base" "$stock/data/local/tmp" "$stock/tmp" "$stock/mnt/vendor/persist/qvr" "$stock/system/bin" /opt/mix-steamvr
 touch "$stock/system/bin/a081-controller-sdk-probe"
 printf '%s\n' '{"source":"firmware-xr-a081-tracking","calibration":"local-device"}' >"$stock/manifest.json"

@@ -11,6 +11,7 @@ import tempfile
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--packages', type=Path, required=True, help='Verified locked build package directory')
+parser.add_argument('--controller-runtime', type=Path, required=True)
 parser.add_argument('--old-recovery', type=Path, required=True)
 parser.add_argument('--new-recovery', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
@@ -29,6 +30,7 @@ def digest(path):
 def normalize(member):
     member.uid = member.gid = member.mtime = 0
     member.uname = member.gname = ''
+    member.mode = 0o755 if member.isdir() or member.name in ('apply-alpha-update', 'apply-runtime-fixes', 'start-xr', 'mix-alpha-account', 'mix-alpha-calibration') else 0o644
     return member
 
 
@@ -44,8 +46,20 @@ with tempfile.TemporaryDirectory(dir=args.output) as work:
             raise ValueError(f'Wrong package: {deb.name}')
         shutil.copy2(deb, packages / deb.name)
     for name in ('apply-alpha-update', 'make-tracker-config.py', 'mix-alpha-calibration',
-                 'mix-alpha-account', 'start-xr', 'mix-alpha-xr.service', '10-mix-alpha.conf'):
+                 'apply-runtime-fixes', 'maintenance-inputs.sha256', 'mix-alpha-account', 'start-xr', 'mix-alpha-xr.service', '10-mix-alpha.conf'):
         shutil.copy2(recipe / name, stage / name)
+    locked = {n: h for h, n in (line.split() for line in (recipe / 'maintenance-inputs.sha256').read_text().splitlines())}
+    for deb in packages.iterdir():
+        if digest(deb) != locked[deb.name]:
+            raise ValueError(f'Incorrect release package: {deb.name}')
+    runtime = stage / 'controller-runtime'
+    runtime.mkdir()
+    for name, expected in locked.items():
+        if name.startswith('controller-runtime/'):
+            source = args.controller_runtime / Path(name).name
+            if digest(source) != expected:
+                raise ValueError(f'Incorrect A081 factory library: {source.name}')
+            shutil.copyfile(source, stage / name)
     sums = [f'{digest(p)}  {p.relative_to(stage)}\n' for p in sorted(stage.rglob('*')) if p.is_file()]
     (stage / 'payload.sha256').write_text(''.join(sums))
     archive = args.output / 'mix-alpha-repair.tar'

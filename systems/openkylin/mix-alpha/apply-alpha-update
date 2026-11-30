@@ -17,3 +17,4 @@ install -m 0755 mix-alpha-calibration mix-alpha-account /usr/local/libexec/
 install -m 0755 start-xr /usr/local/libexec/mix-alpha-start-xr
 install -m 0644 mix-alpha-xr.service /etc/systemd/system/
 install -D -m 0644 10-mix-alpha.conf /etc/systemd/system/a081-sensors-files.service.d/10-mix-alpha.conf
+./apply-runtime-fixes ./controller-runtime

@@ -6,7 +6,7 @@ Build in a disposable ARM64 root extracted with numeric ownership, hard links an
 
 Before APT installs the packages, set dpkg a path exclusion for `/usr/share/rvvr-saberv/songs/TheFatRat_Timelapse*` only. Install the complete locked `xr-monado-steamvr-driver` package including its pose observer. Disable the live ISO's OSTree/GRUB kernel postinstall/postremove hooks for the writable root (dpkg statoverrides preserve that choice across package upgrades). Keep the A081 module package and verify that `dpkg --audit` is empty and `apt-get check` succeeds.
 
-Keep the adjacent account helper, calibration helper, SEE drop-in and configuration generator alongside the recipe scripts. Run `prepare-session`, then `configure-root`, inside the disposable root with `MIX_IMAGE_BUILD=1`. These scripts create a model-wide XR profile and desktop account and strip installation-only state. The USB serial login uses the password chosen at installation. The account and calibration units consume only the files provisioned on that device.
+Keep the adjacent account helper, calibration helper, SEE drop-in and configuration generator alongside the recipe scripts. Supply `MIX_CONTROLLER_RUNTIME` as the absolute path of the locked A081 controller runtime directory in the build root. Run `prepare-session`, then `configure-root`, inside the disposable root with `MIX_IMAGE_BUILD=1`. These scripts create a model-wide XR profile and desktop account and strip installation-only state. The USB serial login uses the password chosen at installation. The account and calibration units consume only the files provisioned on that device.
 
 Run `import-runtime UPSTREAM_ROOTFS_TAR_ZST STAGED_ROOT` from an isolated root-capable builder. It verifies the source archive before importing the matching native SteamVR and Gamescope pair, private ABI dependencies, and license notices. Then run `enable-xr` with its adjacent unit files, launcher and settings inside the staged root with `MIX_IMAGE_BUILD=1`. The default systemd target starts an unlimited XR session after local calibration and hardware readiness. Distribution of the bundled runtime and observer requires appropriate rights from their holders.
 
@@ -14,10 +14,56 @@ Run `make-root-image SEALED_ARM64_ROOT NEW_IMAGE` as root in an isolated build e
 
 Build the ramdisk with `ramdisk.py --help`. Use the locked vendor firmware cache and the kernel's `gen_init_cpio`. Package it with the matching kernel Image, source DTB and the A081 transport template using `xr-kernel/packaging/build-recovery.py`. Verify the packer's readback receipt and publish the full partition-sized recovery.
 
-Name the payload directory `openKylin-3.0-Spatial-Alpha-MIX`. Run `pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY`. The XZ-compressed GNU sparse tar contains exactly two files at its root, the main image and the recovery image. Publish the archive digest, the image checksum list (`SHA256SUMS`), the installer, both Chinese guides, `PACKAGES.tsv` and `release-manifest.json` alongside the archive. Extract it into an empty directory and verify both images with the external checksum list. Keep per-device calibration and Android backups private.
+Name the payload directory `openKylin-3.0-Spatial-Alpha-MIX`. Run `pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY`. The XZ-compressed GNU tar contains exactly two files at its root, the main image and the recovery image. Publish the archive digest, the image checksum list (`SHA256SUMS`), the installer, both Chinese guides, `PACKAGES.tsv` and `release-manifest.json` alongside the archive. Extract it into an empty directory and verify both images with the external checksum list. Keep per-device calibration and Android backups private.
 
 For the R2 maintenance release, use the verified sealed Alpha root as the base and apply the published four-package update in a disposable copy. Place the matching xr-head-tracking, xr-head-tracking-tools, xr-session-manager and xr-diagnostic-tools debs in `packages/` next to `apply-alpha-update`, the first-boot helpers, XR service, SEE drop-in and tracker configuration generator. Generate `payload.sha256` for these inputs and run `apply-alpha-update` as root inside the copy. It refreshes both the dpkg installation and the active tracking capsule. Repack and verify the revised root and recovery, then run `pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY r2`.
 
-Use `pack-repair.py --packages LOCKED_DEB_DIRECTORY --old-recovery ORIGINAL_IMG --new-recovery REVISED_IMG --output COMPANION_INPUT` to export the public repair files. The matching companion for each image release contains that release's download checksums and the same first-boot update tar, unit and repair manifest. The repair manifest identifies the two compatible recovery releases and the delivered update files. Installed headsets stage the update from rooted Android using `install-mix.py repair`, then apply it via systemd on their next openKylin boot. Updating the USB recovery is a separate `update-recovery` operation using the original same-device, same-slot backup. The system image checksum applies to the downloaded bytes and the initial installation transfer. Users can update their writable installed filesystem without matching the pristine image.
+Use `pack-repair.py --controller-runtime A081_RUNTIME_DIRECTORY --packages LOCKED_DEB_DIRECTORY --old-recovery ORIGINAL_IMG --new-recovery REVISED_IMG --output COMPANION_INPUT` to export the public repair files. The matching companion for each image release contains that release's download checksums and the same first-boot update tar, unit and repair manifest. The repair manifest identifies the two compatible recovery releases and the delivered update files. Installed headsets stage the update from rooted Android using `install-mix.py repair`, then apply it via systemd on their next openKylin boot. Updating the USB recovery is a separate `update-recovery` operation using the original same-device, same-slot backup. The system image checksum applies to the downloaded bytes and the initial installation transfer. Users can update their writable installed filesystem without matching the pristine image.
 
 Include the signed `openkylin.apk` from the locked integration component’s `devices/a081/android-launcher` in both Alpha companion archives. Use the same APK for both image revisions.
+
+
+## Rebuild the MIX maintenance release
+
+Start from the original website Alpha images. Use an empty input directory and copy the original two IMG files there as `original-root.img` and `original-recovery.img`. Extract the four debs listed in `maintenance-inputs.sha256` from `packages/` in the Alpha repair tar distributed with the installation materials. Put those debs at the input directory root. These are the four outputs of `xr-build-components` from the Alpha maintenance update. The original component selection and recipes are available in xr-image-tools at `da6cce3eb118d556e5f936cacbeab0e4f85f4682` (`components.lock.json` and `build-recipes.json`). The file lists the SHA-256 of every binary input.
+
+The model-wide files in `controller-runtime/` come from one A081 stock Android system image. Copy the five ARM libraries listed in the lock from `system/priv-app/ControllerCoreService/lib/arm/`, and the Hexagon skeleton from `system/lib/rfsa/adsp/`. The controller SDK, host SNPE runtime, DSP stubs and 1.61 skeleton form a matched set. A maintainer can also read these from stock Android over USB using the loop below. The builder checks each original against the input lock. End users install the same pair of images without extracting these libraries. The boot scripts obtain calibration from each recipient's headset. No running XR installation is a build input.
+
+On the build host, set `INPUTS` to your input directory and use an authorized A081 ADB transport if extracting from Android:
+
+```sh
+mkdir -p "$INPUTS/controller-runtime"
+while read -r digest file; do
+    case "$file" in controller-runtime/*) ;; *) continue ;; esac
+    name=${file##*/}
+    case "$name" in
+        *_skel.so) dir=/system/lib/rfsa/adsp ;;
+        *) dir=/system/priv-app/ControllerCoreService/lib/arm ;;
+    esac
+    printf 'set -eu\ncat "%s/%s" | cat\n:\n' "$dir" "$name" |
+        adb -s "$ADB_SERIAL" shell -T 'su -mm -c sh' > "$INPUTS/$file"
+    printf '%s  %s\n' "$digest" "$INPUTS/$file" | sha256sum -c - || exit 1
+done < maintenance-inputs.sha256
+```
+
+On Linux run the following from this recipe directory. The reference builder is an amd64 OCI image pinned by digest. Enable ARM64 binfmt on the build host (or use an ARM64 builder with matching tools); the root's dpkg maintainer scripts execute ARM64 programs. Set `INPUTS` and `RESULTS` to absolute directories outside the source checkout. Place the input files in `INPUTS`, create `RESULTS` on a filesystem with at least 65 GiB free per simultaneous build, and give the builder read-only inputs. A normal root-capable disposable Linux VM may run `build-maintenance INPUTS NEW_OUTPUT` directly.
+
+```sh
+builder=ghcr.io/armbian/docker-armbian-build@sha256:74e4ef4ea7d7d4470465748945e3ef7c001e038d0eb165fa1c6446b7d3bdb5d2
+loop=$(sudo losetup -f)
+docker run --rm --network none --read-only --tmpfs /tmp \
+  --cap-add SYS_ADMIN --security-opt apparmor=unconfined --device "$loop" \
+  -e MIX_BUILD_LOOP="$loop" -v "$PWD:/recipe:ro" \
+  -v "$INPUTS:/inputs:ro" -v "$RESULTS:/results" \
+  --entrypoint /recipe/build-maintenance "$builder" /inputs /results/build-a
+```
+
+Repeat with a second empty output name. Compare both `SHA256SUMS` and the files in `repair/`. The recipe opens the original root image read-only, imports it with ownership, hard links and xattrs, installs the four packages offline and rebuilds the tracking capsule. It also rebuilds the Android recovery from the original kernel, DT, firmware and the maintained init and shutdown programs. A fresh 24 GiB ext4 is created for each build. Image paths and filesystem times are independent of the host working directory and clock.
+
+Package a build in the same pinned container (read-only recipe, build and document inputs, writable archive directory). Use the Chinese installation guide from the release's docs commit and the signed 1.2 APK distributed with the original Alpha companion. The companion packer reads the installed package list from the generated IMG. The image archive contains exactly two regular files at its root. Reserve 25 GiB on the host for extraction in addition to both downloaded archives.
+
+```sh
+pack-release BUILD/openKylin-3.0-Spatial-Alpha-MIX ARCHIVES r3
+python3 pack-companion.py --build BUILD --archives ARCHIVES --revision r3 \
+  --guide mix-spatial-alpha.md --apk openkylin.apk
+```

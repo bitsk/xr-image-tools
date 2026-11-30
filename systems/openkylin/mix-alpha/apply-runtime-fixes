@@ -1,0 +1,23 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+runtime=$(realpath "${1:?Path to the locked A081 controller runtime}")
+lock=$(realpath "$(dirname "$0")/maintenance-inputs.sha256")
+(
+    cd "$runtime"
+    awk '$2 ~ /^controller-runtime\// { sub(/^controller-runtime\//, "", $2); print $1 "  " $2 }' "$lock" | sha256sum -c -
+)
+for name in libControllerSDK_EXPORT.so libSNPE.so libsnpe_dsp_domains_v2.so libsnpe_dsp_domains_v3.so libhta.so; do
+    install -m 0644 "$runtime/$name" "/opt/mix-controller-pose-stock/system/lib/$name"
+done
+name=libsnpe_dsp_v66_domains_v2_skel.so
+install -m 0644 "$runtime/$name" "/opt/mix-alpha-xr/tracking/stock-runtime/qcom/dsp/cdsp/$name"
+python3 - <<'PY'
+import json
+from pathlib import Path
+path = Path('/etc/xr/session.json')
+profile = json.loads(path.read_text())
+private_mesa = '/usr/lib/aarch64-linux-gnu/xr-mesa'
+profile['runtime_library_paths'] = [p for p in profile['runtime_library_paths'] if p != private_mesa]
+path.write_text(json.dumps(profile, indent=2) + '\n')
+PY

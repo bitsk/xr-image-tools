@@ -1,0 +1,68 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Run inside an isolated Linux builder with ARM64 execution or binfmt support.
+set -euo pipefail
+export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0
+umask 022
+[[ $# == 2 && $(id -u) == 0 ]] || { echo 'Usage (as root): build-maintenance LOCKED_INPUT_DIRECTORY NEW_OUTPUT' >&2; exit 2; }
+recipe=$(cd -- "$(dirname -- "$0")" && pwd)
+inputs=$(realpath "$1")
+out=$(realpath -m "$2")
+mkdir "$out"
+work=$(mktemp -d "$(dirname "$out")/.mix-build.XXXXXXXX")
+root="$work/root"
+mnt="$work/source"
+mkdir "$root" "$mnt"
+loop=''
+cleanup() {
+    local status=$?
+    set +e
+    for node in urandom random zero null; do
+        mountpoint -q "$root/dev/$node" && umount "$root/dev/$node"
+    done
+    mountpoint -q "$mnt" && umount "$mnt"
+    if [[ -n "$loop" ]]; then losetup -d "$loop" || exit 1; fi
+    if findmnt -rn -o TARGET | grep -Fq "$work/"; then
+        echo "Build mount is still in use: $work" >&2
+        exit 1
+    fi
+    rm -rf --one-file-system -- "$work"
+    exit "$status"
+}
+trap cleanup EXIT
+( cd "$inputs"; sha256sum -c "$recipe/maintenance-inputs.sha256" )
+if [[ -n ${MIX_BUILD_LOOP:-} ]]; then
+    # losetup rejects a device already attached by another builder.
+    [[ $MIX_BUILD_LOOP =~ ^/dev/loop[0-9]+$ ]]
+    losetup --read-only "$MIX_BUILD_LOOP" "$inputs/original-root.img"
+    loop=$MIX_BUILD_LOOP
+else
+    loop=$(losetup --find --show --read-only "$inputs/original-root.img")
+fi
+mount -t ext4 -o ro,noload "$loop" "$mnt"
+cp -a --sparse=always "$mnt/." "$root/"
+umount "$mnt"
+losetup -d "$loop"
+loop=''
+name=openKylin-3.0-Spatial-Alpha-MIX
+mkdir "$work/$name" "$work/repair"
+python3 "$recipe/rebuild-recovery.py" "$inputs/original-recovery.img" "$work/$name/$name-recovery.img"
+python3 "$recipe/pack-repair.py" --packages "$inputs" --controller-runtime "$inputs/controller-runtime" \
+    --old-recovery "$inputs/original-recovery.img" --new-recovery "$work/$name/$name-recovery.img" --output "$work/repair"
+stage=$(mktemp -d "$root/tmp/mix-release.XXXXXXXX")
+tar -xf "$work/repair/mix-alpha-repair.tar" -C "$stage"
+for node in null zero random urandom; do mount --bind "/dev/$node" "$root/dev/$node"; done
+chroot "$root" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C TZ=UTC \
+    SOURCE_DATE_EPOCH=1 PYTHONHASHSEED=0 DEBIAN_FRONTEND=noninteractive \
+    "/tmp/${stage##*/}/apply-alpha-update"
+chroot "$root" /usr/bin/dpkg --audit > "$work/audit"
+[[ ! -s "$work/audit" ]] || { cat "$work/audit" >&2; exit 1; }
+chroot "$root" /usr/bin/apt-get check
+for node in urandom random zero null; do umount "$root/dev/$node"; done
+rm -r -- "$stage"
+find "$root/var/log" -type f -delete
+# apt-get check embeds its build time in the generated package cache.
+rm -f "$root/var/cache/apt/pkgcache.bin" "$root/var/cache/apt/srcpkgcache.bin" "$root/var/cache/ldconfig/aux-cache"
+"$recipe/make-root-image" "$root" "$work/$name/$name-arm64.img"
+( cd "$work/$name"; sha256sum "$name-arm64.img" "$name-recovery.img" ) > "$work/SHA256SUMS"
+mv "$work/$name" "$work/repair" "$work/SHA256SUMS" "$out/"
