@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOTFS = 'openKylin-3.0-Spatial-Alpha-MIX-arm64.img'
 BOOT = 'openKylin-3.0-Spatial-Alpha-MIX-recovery.img'
@@ -41,6 +42,27 @@ def main():
     except subprocess.CalledProcessError:
         sys.exit('请用 adb devices -l 确认设备已授权；多台设备连接时请指定 --serial。')
     adb = ['adb', '-s', transport]
+
+    def wait_for_android():
+        # Stock Android can re-enumerate USB after adbd and Magisk first appear.
+        deadline = time.monotonic() + 120
+        announced = False
+        while time.monotonic() < deadline:
+            try:
+                result = subprocess.run(adb + ['shell', '-T', 'getprop sys.boot_completed'],
+                                        capture_output=True, timeout=5)
+                if result.returncode == 0 and result.stdout.strip() == b'1':
+                    return
+            except subprocess.TimeoutExpired:
+                pass
+            if not announced:
+                print('正在等待这台头显完成 Android 启动和 USB 连接…', flush=True)
+                announced = True
+            time.sleep(2)
+        sys.exit('未等到 Android 启动完成。请进入原 Android 槽、确认 USB 已授权后重试。')
+
+    if a.action != 'check':
+        wait_for_android()
 
     guard = ''
 
@@ -214,9 +236,16 @@ done
             sys.exit('已取消。')
         # An interrupted restore can leave a partially written partition too.
         pending.write_text(old if old in known else pending.read_text())
-        put(backup, recovery_dev)
-        if remote_sha(recovery_dev) != record['sha256']:
-            sys.exit('恢复读回失败。请留在 Android。')
+        try:
+            put(backup, recovery_dev)
+            restored = remote_sha(recovery_dev)
+        except subprocess.CalledProcessError:
+            # A transport error can occur after the last byte reached the device.
+            # Reconnect and read back under the same device/slot guard.
+            wait_for_android()
+            restored = remote_sha(recovery_dev)
+        if restored != record['sha256']:
+            sys.exit('原 recovery 尚未完整恢复。请留在当前 Android 槽，保留备份目录并重新运行 restore。')
         pending.unlink(missing_ok=True)
         print('已恢复并读回校验。Alpha 系统文件仍保存在 osstore。')
         return
