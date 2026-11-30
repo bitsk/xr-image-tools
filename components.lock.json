@@ -7,12 +7,12 @@
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
-      "commit": "6febd799e1c3e00bcf79eac8593cc2d03b95b039",
+      "commit": "99e8bd09d324b1a0bb21b18bf5f048094a393e86",
       "public_headers_sha256": {
         "include/xr/device/a081_camera_capture.hpp": "c1b836db81f0530e081bc757375a814ca2c9c181a576cd06755be51150cd878f",
         "include/xr/device/a081_camera_groups.hpp": "845efcbdd224a3fc7dc6b40053c2a949c69f28f118e830ad350a0901b60f92b4",
         "include/xr/device/a081_camera_metadata.hpp": "49750bb902932764e0ded790f227c86dd3c50899e8da1c27d974c232397d5605",
-        "include/xr/device/a081_camera_pattern.hpp": "2c84da83236b291f3094183b30c322001adede16dfd00c5162c33cb9b9b8fd2b",
+        "include/xr/device/a081_camera_pattern.hpp": "77fe42c4411565d2119a8b2f3c6d002b6396ff30ad858f91df4de1e5d7d561c2",
         "include/xr/device/a081_camera_pixels.hpp": "f0c584898c389a0ffaf1b419cde14d17f24031fefcdec1975aa1a6265a00aeb1",
         "include/xr/device/a081_camera_timing.hpp": "9269cb96cb8f8e005b0979e7db7d4efdac7eb7fb037b483ba73e757fbc65ba52",
         "include/xr/device/a081_controller_abi.h": "82638128d8da1aaf56b305b2401c9ac4a1bdfdbc4b4fb3f172ccbace6c7ffe9d",
@@ -32,7 +32,7 @@
     },
     "xr-head-tracking": {
       "repository": "https://github.com/bitsk/xr-head-tracking",
-      "commit": "bec82adb4ce940ae167b3c45e7153856cbee2e35",
+      "commit": "54fc170d805125b26ea1335d229207769e3f6cb2",
       "public_headers_sha256": {
         "include/xr/head/production-v2/a081_qvr_pose.h": "482983abb888bead7f9b6f4324eb73c1123d9089d9029298a0e30aa5d66b57d2",
         "include/xr/head/production-v2/a081_tracking_client.h": "36869aa710f7d61cddde19c336a06cf4707b9bb2ccd978c6bb666ec6c3d2a3ba",
@@ -41,7 +41,7 @@
     },
     "xr-controller-tracking": {
       "repository": "https://github.com/bitsk/xr-controller-tracking",
-      "commit": "ee0a8cfcab0b553c2012bf31ffbea9672e8a84ee",
+      "commit": "03529fa06091cc773651894994635231a4a3d97d",
       "public_headers_sha256": {
         "include/xr/controller/a081_controller_controls.h": "aa8307a8a72750890b57c2253b038d5936b7ff3668a7322aed3b96113de7d0ea",
         "include/xr/controller/a081_controller_image_abi.hpp": "0d6d75883df02e60bfce071629f5721d7770df5eb1150c579598b974c9ab71a0",
@@ -56,7 +56,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "19873d8ef26bc02b3c7f1f288509fb53ff35b453"
+      "commit": "e4ff6c20980f6ab5146a0d2d4c99ead80f2eaea9"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
