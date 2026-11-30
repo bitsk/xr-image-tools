@@ -7,7 +7,7 @@
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
-      "commit": "40073916eadeacc2242376004a92a1eb0c48409e",
+      "commit": "aebc5565d10619b723f8be50dbb63d7e42a6a391",
       "public_headers_sha256": {
         "include/xr/device/a081_camera_capture.hpp": "c1b836db81f0530e081bc757375a814ca2c9c181a576cd06755be51150cd878f",
         "include/xr/device/a081_camera_groups.hpp": "845efcbdd224a3fc7dc6b40053c2a949c69f28f118e830ad350a0901b60f92b4",
@@ -16,7 +16,7 @@
         "include/xr/device/a081_camera_pixels.hpp": "f0c584898c389a0ffaf1b419cde14d17f24031fefcdec1975aa1a6265a00aeb1",
         "include/xr/device/a081_camera_timing.hpp": "9269cb96cb8f8e005b0979e7db7d4efdac7eb7fb037b483ba73e757fbc65ba52",
         "include/xr/device/a081_controller_abi.h": "82638128d8da1aaf56b305b2401c9ac4a1bdfdbc4b4fb3f172ccbace6c7ffe9d",
-        "include/xr/device/a081_controller_frame_export.hpp": "e83443c4d0207e89e78d235e76be70062dc770adb5b71fabf608d010b99f1ddc",
+        "include/xr/device/a081_controller_frame_export.hpp": "1aadbc457678b686aa43479b193305e48179699b7abe47201d7981e0b300b208",
         "include/xr/device/a081_controller_haptics.h": "830807999dc348a7be467b4c65ec0955d806b75c4507288ce755782e41a34765",
         "include/xr/device/a081_controller_input_wire.h": "4f8035553275d0584a26a6b472d8220bc253a47e5ffe87016e1aca0ff3dffcc9",
         "include/xr/device/a081_controller_reference.hpp": "9e9418a287264debeb31ea68fa50a752aa03453ac01d9cc9b097242da8ed799d",
@@ -41,7 +41,7 @@
     },
     "xr-controller-tracking": {
       "repository": "https://github.com/bitsk/xr-controller-tracking",
-      "commit": "2064f2a7a8accb136a353fbee7a07c00e7c4e02d",
+      "commit": "e96c65d2b85c2339c8a2aeac87c38cb9a548cd94",
       "public_headers_sha256": {
         "include/xr/controller/a081_controller_controls.h": "aa8307a8a72750890b57c2253b038d5936b7ff3668a7322aed3b96113de7d0ea",
         "include/xr/controller/a081_controller_image_abi.hpp": "0d6d75883df02e60bfce071629f5721d7770df5eb1150c579598b974c9ab71a0",
@@ -52,11 +52,11 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "eff3a08df21a9fc15ab86370f979851f886ce3ed"
+      "commit": "f309f09a5d01022692267692b6bd3d15ecde34f2"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "73f778a99ee7030f2ecb230bf6690832d42282f2"
+      "commit": "653f08f37a3dfafb20cb88ba02de569f704d0b96"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -72,7 +72,7 @@
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "02f4dc88cf9d85d99d7b48e43c246a623667ba64"
+      "commit": "5c820f1cbf21aae1ade56efc8c3730b61979b7dc"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
