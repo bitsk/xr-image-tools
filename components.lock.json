@@ -56,7 +56,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "653f08f37a3dfafb20cb88ba02de569f704d0b96"
+      "commit": "efb59540b58b52a7de5527639c48802ae25e4d47"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -68,11 +68,11 @@
     },
     "xr-hexagonrpc": {
       "repository": "https://github.com/bitsk/xr-hexagonrpc",
-      "commit": "e43ce2cdbd960dcd34641f8d2e2bd9579bccb4b5"
+      "commit": "24fc4cdabc094f92a141235a1021e13f4c70d9cc"
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "5c820f1cbf21aae1ade56efc8c3730b61979b7dc"
+      "commit": "807a9ca3f0d12614b97415d9e3b94b01e201bc81"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
