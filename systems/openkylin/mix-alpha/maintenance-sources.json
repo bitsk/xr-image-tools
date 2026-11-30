@@ -25,12 +25,12 @@
     ],
     "recipes_sha256": "4cd7af406cd9bfc6040d7f8e93f752fb6aeb9cac015a3db6e659c85e2216f877"
   },
-  "xr-controller-tracking@9250a1f5c5d5eecbc6c90b3095e68bb44af2bbe5": {
-    "component_lock_sha256": "dfcdf91a4a48530c3a25edcd4277c7b73a162a6e7cd9fa267d3ff711fba13670",
+  "xr-controller-tracking@84511ecccc875e2e8f4c10c76b14e29407c460ce": {
+    "component_lock_sha256": "c235f0b9c1bde80bf6cfb3dd39386efe1eeff13387485e8714ae2624d61894b6",
     "packages": [
       "xr-controller-tools"
     ],
-    "recipes_sha256": "4cd7af406cd9bfc6040d7f8e93f752fb6aeb9cac015a3db6e659c85e2216f877"
+    "recipes_sha256": "8e402a6f0f00415984862d2a413093725d77b7b244f0269f416ca571fcb01c30"
   },
   "xr-debug-console@f54266ea241b1b05598aa7caee3b9a710acc1374": {
     "component_lock_sha256": "be41704a7e45beb40339ebeea3bd06dfd94e371a8e21fd83ebb304ab2e22b539",
@@ -102,17 +102,17 @@
     "source_lock_sha256": "d1c6fe6b5b4067126a771215bda4f0e0d505eec3f1a052622af06a6eedd18507",
     "upstream_commit": "ea3579ed612151eaa005d526a2533e8932854f58"
   },
+  "xr-monado@7210b56f2716dd8020cc1c7c5a284201472eeb2e": {
+    "component_lock_sha256": "e711e2e8d0f1808a0cd1f25aa356daf1bb1f11da1b02434406856c3c802915c7",
+    "packages": [
+      "xr-monado-steamvr-driver"
+    ],
+    "recipes_sha256": "8e402a6f0f00415984862d2a413093725d77b7b244f0269f416ca571fcb01c30"
+  },
   "xr-monado@d36a2fc1cc345b5b20e9441db502034690bf8890": {
     "component_lock_sha256": "67b4b7e735d1b234b23e55e1c7861fd5fdc6db097459bee3e79464e860073ea0",
     "packages": [
       "xr-runtime-passthrough"
-    ],
-    "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
-  },
-  "xr-monado@eff3a08df21a9fc15ab86370f979851f886ce3ed": {
-    "component_lock_sha256": "b1bf43f5963bac30b1fc838b89f1388f1b3037bc08c5ca25032169b7949e75ea",
-    "packages": [
-      "xr-monado-steamvr-driver"
     ],
     "recipes_sha256": "168dc627f8411a0e07c849a99e35c2c83964a283a696184f2a6395116b890682"
   },

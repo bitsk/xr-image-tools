@@ -76,6 +76,7 @@ with tempfile.TemporaryDirectory(dir=a.archives) as temporary:
         '# 奇遇 MIX 空间智能 Alpha ' + a.revision.upper() + '\n\n'
         '本版从官网首版重新装配。安装器支持原厂 Android 的短命令，'
         '含开发系统已用的 Gamescope 启动修复、头追与手柄栈、空间文件、手柄模型和充电温控内核。'
+        '使用实体手柄时，长按 Home 一秒可重新居中空间桌面。'
         '透视标定在目标机器生成，手势模型可按需导入。'
         '安装、原地修复、备份和还原见 INSTALL.zh-CN.md。\n\n'
         'SteamVR、原厂固件及外部姿态观察器的再分发适用各权利人的授权条款。\n')
