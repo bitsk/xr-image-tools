@@ -286,7 +286,7 @@ class Scene:
             'DISPLAY': '', 'XAUTHORITY': '', 'SESSION_MANAGER': '', 'DESKTOP_STARTUP_ID': '',
             'XDG_RUNTIME_DIR': str(private / 'runtime'), 'XDG_CONFIG_HOME': str(private / 'config'),
             'XDG_STATE_HOME': str(private / 'state'), 'XDG_CACHE_HOME': str(private / 'cache'),
-            'XDG_DATA_HOME': str(private / 'data'), 'XDG_CURRENT_DESKTOP': 'UKUI',
+            'XDG_DATA_HOME': str(private / 'data'), 'XDG_CURRENT_DESKTOP': 'XROS:UKUI',
             'XDG_SESSION_TYPE': 'wayland', 'WAYLAND_DISPLAY': 'xr-wayland-0',
             'GDK_BACKEND': 'wayland', 'QT_QPA_PLATFORM': 'wayland', 'GTK_CSD': '0',
             'QT_WAYLAND_SHELL_INTEGRATION': 'xdg-shell', 'QT_QUICK_BACKEND': 'software',

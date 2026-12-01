@@ -180,7 +180,7 @@ activation_env=(
  DISPLAY= XAUTHORITY= SESSION_MANAGER= DESKTOP_STARTUP_ID=
  "XDG_RUNTIME_DIR=$component_runtime" "XDG_CONFIG_HOME=$private/config"
  "XDG_STATE_HOME=$private/state" "XDG_CACHE_HOME=$private/cache"
- WAYLAND_DISPLAY=xr-wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=UKUI
+ WAYLAND_DISPLAY=xr-wayland-0 XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=XROS:UKUI
  QT_QPA_PLATFORM=wayland QT_WAYLAND_SHELL_INTEGRATION=xdg-shell QT_QUICK_BACKEND=software GSK_RENDERER=cairo GTK_CSD=0 GDK_BACKEND=wayland "QT_IM_MODULE=$qt_im_module" "GTK_IM_MODULE=$gtk_im_module" XMODIFIERS=
  "PIPEWIRE_RUNTIME_DIR=$component_runtime" PIPEWIRE_REMOTE=pipewire-0
  "PULSE_RUNTIME_PATH=$component_runtime/pulse" "PULSE_SERVER=unix:$component_runtime/pulse/native" PULSE_COOKIE=
