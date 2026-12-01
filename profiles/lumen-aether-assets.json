@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "lumen-aether-assets",
+  "components": ["xr-environments"],
+  "packages": ["xr-environment-qingkong", "xr-environment-aether"],
+  "automatic_service_enable": false,
+  "vendor_bundles": []
+}

@@ -222,7 +222,8 @@
         "xr-environments"
       ],
       "binary_packages": [
-        "xr-environment-qingkong"
+        "xr-environment-qingkong",
+        "xr-environment-aether"
       ],
       "local_path": "xr-environments"
     },
