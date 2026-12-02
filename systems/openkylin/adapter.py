@@ -37,6 +37,14 @@ def identity(archive, architecture="arm64"):
         core = [s for s in packages.split('\n\n') if s.startswith('Package: libc6\n')]
         if not any(('Architecture: ' + architecture) in s.splitlines() and 'Status: install ok installed' in s.splitlines() for s in core):
             raise ValueError('Expected installed ' + architecture + ' libc6')
+        binary = members.get('usr/bin/dpkg')
+        if binary is None or not binary.isfile():
+            raise ValueError('Base archive lacks the native dpkg executable')
+        header = tf.extractfile(binary).read(20)
+        machines = {'amd64': 62, 'arm64': 183, 'riscv64': 243}
+        if (len(header) != 20 or header[:6] != b'\x7fELF\x02\x01'
+                or int.from_bytes(header[18:20], 'little') != machines[architecture]):
+            raise ValueError('Native dpkg ELF does not match ' + architecture)
         return fields
 
 

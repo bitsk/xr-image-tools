@@ -89,7 +89,7 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "e93a4ec492b8421314879ad04477ad7b32c402ac"
+      "commit": "e1b64676e5733368bdaa2ff26e7453aa6684758f"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
@@ -133,11 +133,11 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "c7aac01c1b4f6a30ec573101b1500bed945861a5"
+      "commit": "8b52f40d72bb514ea7f8939551f47554995267de"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
-      "commit": "b125c9a3a571a3cf9ed3e5ded388c12b49243cf4"
+      "commit": "ec935d85beca0327c5601c621dbc5906a2e97907"
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
@@ -145,7 +145,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "97c3d4f1767c8cd26c585d4cfe346e295f3b935c"
+      "commit": "e19b8d0ce92b39eb05316a7bcb2c35bd095e5be0"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
