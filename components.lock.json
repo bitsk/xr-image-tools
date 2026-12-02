@@ -90,7 +90,7 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "b2c62164364630ed69909325fdc0a881817b65f8"
+      "commit": "307b09490c73e06d66e472acf60c61b0fd012449"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
@@ -98,7 +98,7 @@
     },
     "xr-dock": {
       "repository": "https://github.com/bitsk/xr-dock",
-      "commit": "0aacff0e57fa22c030d775bd70f3f59e7347e519"
+      "commit": "81266de4907aded0c94d438770225ff419b23961"
     },
     "xr-environments": {
       "repository": "https://github.com/bitsk/xr-environments",

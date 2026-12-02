@@ -960,13 +960,13 @@
     {
       "layer": "core",
       "package": "xr-dock",
-      "version": "0.2.13+lumen3",
+      "version": "0.2.13+lumen4",
       "architecture": "arm64",
-      "file": "xr-dock_0.2.13+lumen3_arm64.deb",
-      "sha256": "72c2c4c51c5b30112adbce473db1fbf84b4a15518ec6a84e8ee00e85330c29f3",
-      "bytes": 417490,
+      "file": "xr-dock_0.2.13+lumen4_arm64.deb",
+      "sha256": "470a8c03f31e560a045f65c748dfe40bc6121df135fab5c389943f1f1550440f",
+      "bytes": 417620,
       "component": "xr-dock",
-      "commit": "0aacff0e57fa22c030d775bd70f3f59e7347e519"
+      "commit": "81266de4907aded0c94d438770225ff419b23961"
     },
     {
       "layer": "board-mix",
@@ -1180,13 +1180,13 @@
     {
       "layer": "core",
       "package": "xr-system-ui",
-      "version": "0.3.8+lumen4",
+      "version": "0.3.8+lumen5",
       "architecture": "arm64",
-      "file": "xr-system-ui_0.3.8+lumen4_arm64.deb",
-      "sha256": "90dc9c22ce783840598b46cd368498b431c532da3b1618f587edda6ebc2b2a83",
-      "bytes": 1704726,
+      "file": "xr-system-ui_0.3.8+lumen5_arm64.deb",
+      "sha256": "44866e9ac4528d33aa5be61b029b7933dbd5b5d6fe8d1854a0b93c879d9b4918",
+      "bytes": 1702360,
       "component": "xr-system-ui",
-      "commit": "b2c62164364630ed69909325fdc0a881817b65f8"
+      "commit": "307b09490c73e06d66e472acf60c61b0fd012449"
     },
     {
       "layer": "board-mix",

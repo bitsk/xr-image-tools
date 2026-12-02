@@ -3,23 +3,23 @@
   "packages": {
     "xr-dock": {
       "component": "xr-dock",
-      "commit": "0aacff0e57fa22c030d775bd70f3f59e7347e519",
+      "commit": "81266de4907aded0c94d438770225ff419b23961",
       "template_sha256": "2c55e958b9b4b7f033b56cc4845ef70311c29c709deef9c5380e16f6ffde39b9",
       "binaries": {
-        "/usr/bin/xr-dock": "6c690c4de8df9d07fd92c9f3bcb8ba00d26fa6fb2d04aa294c39ee6186bbb0c6"
+        "/usr/bin/xr-dock": "c10d8a37b7424f0f46892a8371d9d6fd9cf03f11cc4153c1d9ac32f5dc0eeac9"
       },
-      "package_sha256": "72c2c4c51c5b30112adbce473db1fbf84b4a15518ec6a84e8ee00e85330c29f3",
+      "package_sha256": "470a8c03f31e560a045f65c748dfe40bc6121df135fab5c389943f1f1550440f",
       "depends": "libc6 (>= 2.43), libgcc-s1, xr-desktop-protocol-2, xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)"
     },
     "xr-system-ui": {
       "component": "xr-system-ui",
-      "commit": "b2c62164364630ed69909325fdc0a881817b65f8",
+      "commit": "307b09490c73e06d66e472acf60c61b0fd012449",
       "template_sha256": "1e4cac66cf7523428212064f6ea8cad9bcfb1446515005d634bdb9ed0ca06f68",
       "binaries": {
-        "/usr/bin/xr-system-ui": "6d3e01785ee8f827b27295e63f45ee03b338c8e36d101b1b34d6362234161f44"
+        "/usr/bin/xr-system-ui": "ae99bbd28c49b4738c0f63b0172df5c7e622dfaf63602989fb6eabef1e88bdc2"
       },
       "depends": "libc6 (>= 2.43), libgcc-s1, coreutils, xr-desktop-protocol-2, libglib2.0-bin, gsettings-desktop-schemas, xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)",
-      "package_sha256": "90dc9c22ce783840598b46cd368498b431c532da3b1618f587edda6ebc2b2a83",
+      "package_sha256": "44866e9ac4528d33aa5be61b029b7933dbd5b5d6fe8d1854a0b93c879d9b4918",
       "sources": {
         "/usr/share/themes/XROS-Adwaita-dark/gtk-3.0/gtk.css": "portal/XROS-Adwaita-dark/gtk-3.0/gtk.css"
       },
