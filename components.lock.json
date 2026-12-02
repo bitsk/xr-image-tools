@@ -3,11 +3,11 @@
   "components": {
     "xr-kernel": {
       "repository": "https://github.com/bitsk/xr-kernel",
-      "commit": "524760a3f6dcce83968cdfb8cf19ed5d4df44ecb"
+      "commit": "1da97d203262053619a2997454582c784d2292b6"
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
-      "commit": "40073916eadeacc2242376004a92a1eb0c48409e",
+      "commit": "99e8bd09d324b1a0bb21b18bf5f048094a393e86",
       "public_headers_sha256": {
         "include/xr/device/a081_camera_capture.hpp": "c1b836db81f0530e081bc757375a814ca2c9c181a576cd06755be51150cd878f",
         "include/xr/device/a081_camera_groups.hpp": "845efcbdd224a3fc7dc6b40053c2a949c69f28f118e830ad350a0901b60f92b4",
@@ -32,7 +32,7 @@
     },
     "xr-head-tracking": {
       "repository": "https://github.com/bitsk/xr-head-tracking",
-      "commit": "7deb5b77300880ee9e12e4f07aecef1b38f57a29",
+      "commit": "e8a5abae558e3c3205db007ba2c95a6842202a1d",
       "public_headers_sha256": {
         "include/xr/head/production-v2/a081_qvr_pose.h": "482983abb888bead7f9b6f4324eb73c1123d9089d9029298a0e30aa5d66b57d2",
         "include/xr/head/production-v2/a081_tracking_client.h": "36869aa710f7d61cddde19c336a06cf4707b9bb2ccd978c6bb666ec6c3d2a3ba",
@@ -41,7 +41,7 @@
     },
     "xr-controller-tracking": {
       "repository": "https://github.com/bitsk/xr-controller-tracking",
-      "commit": "2064f2a7a8accb136a353fbee7a07c00e7c4e02d",
+      "commit": "84511ecccc875e2e8f4c10c76b14e29407c460ce",
       "public_headers_sha256": {
         "include/xr/controller/a081_controller_controls.h": "aa8307a8a72750890b57c2253b038d5936b7ff3668a7322aed3b96113de7d0ea",
         "include/xr/controller/a081_controller_image_abi.hpp": "0d6d75883df02e60bfce071629f5721d7770df5eb1150c579598b974c9ab71a0",
@@ -68,11 +68,11 @@
     },
     "xr-hexagonrpc": {
       "repository": "https://github.com/bitsk/xr-hexagonrpc",
-      "commit": "e43ce2cdbd960dcd34641f8d2e2bd9579bccb4b5"
+      "commit": "24fc4cdabc094f92a141235a1021e13f4c70d9cc"
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "02f4dc88cf9d85d99d7b48e43c246a623667ba64"
+      "commit": "77b0ff5f7725b8e6fdb13b5c358511a363e381fc"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
@@ -113,11 +113,11 @@
     },
     "xr-cinema": {
       "repository": "https://github.com/bitsk/xr-cinema",
-      "commit": "4279e172929ed6650d1d97681b09374efcd1dee9"
+      "commit": "efb55baa4493e3970f31ac04573d7d0f88235390"
     },
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
-      "commit": "4d1638cc2444d655d4505712eaaf20d0498ab7bb"
+      "commit": "8f5d6964f35cba7a26cd650c831917af8fbb7369"
     },
     "xr-protocols": {
       "repository": "https://github.com/bitsk/xr-protocols",

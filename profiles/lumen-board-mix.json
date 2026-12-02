@@ -15,7 +15,9 @@
     "xr-head-tracking",
     "xr-controller-tracking",
     "xr-monado",
-    "openkylin-xr-integration"
+    "openkylin-xr-integration",
+    "xr-files",
+    "xr-cinema"
   ],
   "packages": [
     "xr-shell-direct",
@@ -32,7 +34,12 @@
     "firmware-xr-a081",
     "firmware-xr-a081-tracking",
     "xr-vendor-a081-controller",
-    "xr-vendor-a081-dsp-host"
+    "xr-vendor-a081-dsp-host",
+    "openkylin-xr-appliance-profile",
+    "xr-device-a081",
+    "xr-files",
+    "xr-cinema",
+    "xr-controller-worker-bionic"
   ],
   "vendor_bundles": []
 }
