@@ -87,6 +87,12 @@ def build(source, expected, output):
                         fileobj=encoder.stdin, mode='w|', bufsize=2**20) as target:
                     for entry in full:
                         name = relative(entry.name)
+                        # dpkg owns the selected implementation; update-alternatives
+                        # also creates the public link, absent from package .list files.
+                        if entry.issym():
+                            target_name = os.path.normpath(os.path.join(os.path.dirname(name), entry.linkname)).lstrip('/')
+                            if target_name.startswith('etc/alternatives/') and target_name in selected:
+                                selected.add(name)
                         if name not in selected or name in ('', '.') or entry.isdev() or entry.isfifo():
                             continue
                         if entry.islnk() and relative(entry.linkname) not in selected:

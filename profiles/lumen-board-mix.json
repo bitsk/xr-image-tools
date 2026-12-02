@@ -58,7 +58,12 @@
     "fcitx5",
     "fcitx5-chinese-addons",
     "xdg-desktop-portal",
+    "pipewire",
+    "pipewire-pulse",
     "wireplumber",
+    "alsa-ucm-conf",
+    "alsa-utils",
+    "pulseaudio-utils",
     "network-manager",
     "bluez",
     "upower"

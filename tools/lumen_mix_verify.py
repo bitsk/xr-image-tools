@@ -64,7 +64,17 @@ test -x /usr/libexec/xdg-desktop-portal
 test -x /usr/lib/aarch64-linux-gnu/xr/head-tracking/a081-qvr-stock-live-stream
 test -e /usr/lib/aarch64-linux-gnu/xr/controller/controller-sdk-pose
 test -n "$(find /usr/lib/modules -mindepth 1 -maxdepth 1 -type d | head -1)"
-for name in ffmpeg ffprobe brightnessctl powerprofilesctl wpctl fcitx5 nmcli bluetoothctl upower; do command -v "$name"; done
+test -e /usr/lib/tmpfiles.d/xr-lumen-user-state.conf
+grep -Fxq 'f /var/lib/systemd/linger/mix 0644 root root -' /usr/lib/tmpfiles.d/xr-lumen-user-state.conf
+test "$(readlink /etc/resolv.conf)" = ../run/NetworkManager/no-stub-resolv.conf
+python3 -c 'import ssl; assert ssl.create_default_context().cert_store_stats()["x509_ca"] > 0'
+grep -Fxq 'd /var/lib/xr-session/.local/state/xr 0700 mix mix -' /usr/lib/tmpfiles.d/xr-lumen-user-state.conf
+test -e /usr/share/alsa/ucm2/ucm.conf
+test -e "/usr/share/alsa/ucm2/conf.d/sm8250/Qiyu MIX WCD9385 DMIC.conf"
+test -e /usr/share/openxr/1/openxr_monado.json
+test -x /usr/bin/xr-controller-haptic-check
+test -x /usr/bin/xr-zhiwei
+for name in ffmpeg ffprobe brightnessctl powerprofilesctl wpctl pactl pw-cat pipewire wireplumber Xwayland pluma mate-terminal firefox fcitx5 nmcli bluetoothctl upower; do command -v "$name"; done
 ffmpeg -hide_banner -encoders >/tmp/encoders 2>&1
 grep -w h264_v4l2m2m /tmp/encoders
 grep -w libx264 /tmp/encoders
@@ -92,12 +102,6 @@ gst.gst_element_factory_find.argtypes = [ctypes.c_char_p]
 gst.gst_element_factory_find.restype = ctypes.c_void_p
 for name in (b'h264parse', b'h265parse', b'appsink'):
     assert gst.gst_element_factory_find(name), name
-turnip = ctypes.CDLL('/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so')
-getattr(turnip, 'vk_icdGetInstanceProcAddr')
-qsp = ctypes.CDLL('libxros-passthrough.so')
-for symbol in ['xros_qsp1_create','xros_qsp1_visible','xros_qsp1_prepare','xros_qsp1_destroy']:
-    getattr(qsp, symbol)
-files=[p('/usr/bin')/s for s in ('xr-shell-direct','xr-shell','xr-shellctl','xr-window-server',
 # GTK asks GIO for MIME information before loading icons from the configured theme.
 import gi
 gi.require_version('GdkPixbuf', '2.0')
@@ -121,6 +125,12 @@ assert schemas.lookup('org.mate.pluma', True) is not None
 assert p('/usr/share/dbus-1/services/org.a11y.Bus.service').is_file()
 assert p('/usr/libexec/at-spi-bus-launcher').is_file()
 assert Atspi.Role.PUSH_BUTTON
+turnip = ctypes.CDLL('/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so')
+getattr(turnip, 'vk_icdGetInstanceProcAddr')
+qsp = ctypes.CDLL('libxros-passthrough.so')
+for symbol in ['xros_qsp1_create','xros_qsp1_visible','xros_qsp1_prepare','xros_qsp1_destroy']:
+    getattr(qsp, symbol)
+files=[p('/usr/bin')/s for s in ('xr-shell-direct','xr-shell','xr-shellctl','xr-window-server',
        'xr-system-ui','xr-dock','xr-agxrui-bridge','xr-synapse','xr-settings','xr-files','xr-cinema','xr-debug-server')]
 files.extend([p('/usr/lib/aarch64-linux-gnu/libvultra-direct.so'),
               p('/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so')])

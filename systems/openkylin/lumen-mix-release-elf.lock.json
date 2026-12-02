@@ -3,12 +3,12 @@
   "packages": {
     "xr-dock": {
       "component": "xr-dock",
-      "commit": "5ddc78f826dc623070882f76da8e334cc9208c15",
-      "template_sha256": "d1df32780d660060b15fcc7e69568c91c37af3f4ad1e77d0eafc953c4efcbbe3",
+      "commit": "837d55e4507b68d24daf14d7e8dc0039d61b66cf",
+      "template_sha256": "93eaa5d9559772f5b6bf292464f6fd7177315598bb8a14bfb5f9394fb374c367",
       "binaries": {
-        "/usr/bin/xr-dock": "d9b61705837e5263196c8a4eac0f4b6b15379a8b050d514d1743b67b0e1db53c"
+        "/usr/bin/xr-dock": "0c361ade5197516f513baf9f4e3a763912affe5e0fb877ac217ea6e1d7117179"
       },
-      "package_sha256": "93eaa5d9559772f5b6bf292464f6fd7177315598bb8a14bfb5f9394fb374c367"
+      "package_sha256": "2c55e958b9b4b7f033b56cc4845ef70311c29c709deef9c5380e16f6ffde39b9"
     },
     "xr-system-ui": {
       "component": "xr-system-ui",
@@ -28,80 +28,85 @@
     },
     "xr-settings": {
       "component": "xr-settings",
-      "commit": "79b015229795247d83826b7b7e9bcabd5815a199",
+      "commit": "168c1b31f14ad317ac005b2941ed8ff22ec7a9c6",
       "template_sha256": "07bd2929dcd772e6d96de2534ab78163d0cbd1ffafbc2356026bb0e5abedd941",
       "binaries": {
-        "/usr/bin/xr-settings": "eefe6c40c75ae0d9aa01b99c5f570039a062fdbc8c409af80963156aeb3c2e80"
+        "/usr/bin/xr-settings": "16a0d7adfa5a4d3996a6ef9c57c4d76592391aec54c3cbe597b6daa31f260b50"
       },
-      "package_sha256": "55bb870fdb7a0d93a57787285e7954e06bbdc46eaedfa9f7d5a0756ad6bc5ff0"
+      "package_sha256": "88373e14c3debf1da13f14d153db1cd97e29f58c32c9ff154e456c533ce6a6fb"
     },
     "xr-window-server": {
       "component": "xr-wayland",
-      "commit": "e4f48c4745d0a10afde58de854e983758b5e191b",
-      "package_sha256": "44b685617c6dad260f04100bbd44b9aab6bbed5515bdeb243cf5c504513e3511",
+      "commit": "ca48d673e9f5cd295841946252e597fa6491eab1",
+      "template_sha256": "44b685617c6dad260f04100bbd44b9aab6bbed5515bdeb243cf5c504513e3511",
       "binaries": {
-        "/usr/bin/xr-window-server": "cd4a9fbfbe0eb17b51d8df95783dcb3f075e03f8aff66e45dd4da2e0b648b1de"
+        "/usr/bin/xr-window-server": "c65ec8e04ec2a177cb547d0af7b2921848845eef3af2a3294febb18fc7f81692"
       },
-      "template_sha256": "2fb8cf515b0580d9ebdef65c9d8ad1a933234b1b71368d09349988618252d833"
+      "package_sha256": "b3b59751fe15f30604c98d4ec89cf46d05333057920965ea108b2333f794739c"
     },
     "xr-shell": {
       "component": "vultra-compositor",
-      "commit": "d70b320cdf001e19d9773ca5f56e5797e2146608",
+      "commit": "4b2e5d69121260ef1a8dc1bdf5f1692ff11b6f6d",
       "template_sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
       "binaries": {
-        "/usr/bin/xr-shell": "3a6b749c4b5157cf3c754c580cf34a314e3770c79e7d2c5350a533af4f297830",
+        "/usr/bin/xr-shell": "c183e8cd52f30ebb762f0c9f3a56e10df98cfedc9cab9ca26680ffbe63bb1ba3",
         "/usr/bin/xr-shellctl": "0667096be645eb0a3b45c9927549263fe26215259c5e5c92dec2735841145bd1"
       },
-      "package_sha256": "898986600ad9e9e3975f2341a501620ec8ffc2e720b53217ebf15bc30d4da8ee"
+      "package_sha256": "4eeb2605649cd8deeabf8f274858bb3b04e2b7d186f534937f3cc2f93601cbae"
     },
     "xr-shell-direct": {
       "component": "vultra-compositor",
-      "commit": "d70b320cdf001e19d9773ca5f56e5797e2146608",
+      "commit": "4b2e5d69121260ef1a8dc1bdf5f1692ff11b6f6d",
       "template_sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
       "binaries": {
-        "/usr/bin/xr-shell-direct": "38870cd27869080db29a2620c3694286ae7501266bc330ce38f9c5392f8949a3"
+        "/usr/bin/xr-shell-direct": "6ab75e035ce6e975323ca0894c259b44f1bfdfab7deb1e450528bd7b34caa524"
       },
-      "package_sha256": "d9abaa88ada4c0b1c17138fc0ea584df914c24bb3b90c52878c49ba611905037",
-      "depends": "libc6, libgcc-s1, libvulkan1, xr-monado-direct (>= 25.0.0+xr32~lumen6)",
+      "package_sha256": "b19bc4577a4a81ce9b9022f971a59b6313b524585661328c3947fcefcfcfe842",
+      "depends": "libc6, libgcc-s1, libvulkan1, xr-monado-direct (>= 25.0.0+xr32~lumen7+mix2)",
       "breaks": "xr-runtime-passthrough (<< 25.0.0+xr32~lumen4+mix2)"
     },
     "xr-runtime-passthrough": {
       "component": "xr-monado",
-      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902",
+      "commit": "3179e66488ec0cc813f1cb24283231bac828dc44",
       "template_sha256": "31f900ef0abe1ed26dd7ea4dba5847f8a334e5cc04b4da6905c0127369585488",
       "binaries": {
         "/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so": "32c8a28bd4bbfe35919471c71935e4fbef6984a582d59f12774befed95c484cb"
       },
-      "package_sha256": "c2eed00624c2642dd12d78b2647458804d948deeba49f4f441903a852af191c8"
+      "package_sha256": "b239ddb4145874ac324662c1f4c0540b986359b104f4ad634d05d92ce2810f5c"
     },
     "xr-mesa-vulkan-drivers": {
       "component": "xr-mesa",
-      "commit": "b82502dcce96c4dd51493f2094f140f0c143cae4",
-      "package_sha256": "8834016b2eb893423be8ee2eda1a6b9b4ee817e774ba431e0ec980fa2c454d96",
+      "commit": "6f5fa8cce47e166fb2ad172941535fcdf2adff0e",
+      "package_sha256": "24e1d99ea1349e76bf581b3b30933d824c372b30166c28b940c9580aad3b43c2",
       "binaries": {
-        "/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so": "bd5f9327371932dd6b717423f81e414b7129a48db8ab032e2a4fa49644b5f53c"
+        "/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so": "38a1110ea360d6e9e756951070915ba38bc0f38a6ba809a46e94ed10b14bcfbc"
       },
       "template_sha256": "40d14a0c1edf85337b4e3243471c249375404a1a35d5613dd727fdc2e8a22e5f"
     },
     "xr-agent-dsh": {
       "component": "xr-agent-dsh",
-      "commit": "fac18b608882f46cef0d9fda75c28471ba9fa70e",
-      "template_sha256": "06699552c722bceabf567da9bcd854bc1c102b10134e2931aa1e96af48c77a1a",
+      "commit": "77a8710cf2d4f5bf5de7d1191b4405a463b13ba2",
+      "template_sha256": "8489c5067a34c6c225e7c785e519bcb7ff38e0b9a1a927c43e717a1c4d436d8c",
       "binaries": {},
       "sources": {
-        "/usr/share/xr-agent-dsh/packages/dsh-plugin-vultra-scene/index.js": "packages/dsh-plugin-vultra-scene/index.js"
+        "/usr/share/xr-agent-dsh/packages/dsh-plugin-vultra-scene/index.js": "packages/dsh-plugin-vultra-scene/index.js",
+        "/usr/bin/xr-zhiwei": "bin/xr-zhiwei",
+        "/usr/share/applications/org.openkylin.Zhiwei.desktop": "share/org.openkylin.Zhiwei.desktop"
       },
-      "package_sha256": "8489c5067a34c6c225e7c785e519bcb7ff38e0b9a1a927c43e717a1c4d436d8c",
+      "package_sha256": "92ea90eb7708fd34f608d524978b826d1c1cda4ba6f597cb4b32c8a980ef25f2",
       "source_sha256": {
-        "/usr/share/xr-agent-dsh/packages/dsh-plugin-vultra-scene/index.js": "dbf784a5318b3a3968ff1b582cade0a2f923c9cf55f2eb54ba6f6d5fbb3edb0d"
-      }
+        "/usr/share/xr-agent-dsh/packages/dsh-plugin-vultra-scene/index.js": "dbf784a5318b3a3968ff1b582cade0a2f923c9cf55f2eb54ba6f6d5fbb3edb0d",
+        "/usr/bin/xr-zhiwei": "59bee5108e025a70ccc536d1bdb8a7537f180491ecb756e844b9a0c79bc6da25",
+        "/usr/share/applications/org.openkylin.Zhiwei.desktop": "439e89fbd4eb3899efeb5fd6b052597c001235815a1a68a97ee4b0e4046cc70b"
+      },
+      "depends": "nodejs (>= 22), xr-synapse, python3-gi, gir1.2-gtk-3.0, xr-agxrui-bridge"
     },
     "xr-debug-server": {
       "component": "xr-debug-console",
-      "commit": "a0bf745a5211d8f10ed53d1a75470c7588222604",
+      "commit": "7d8149fae72fc2d7f2950c6406afb8b206baaea2",
       "template_sha256": "a07852c18aeed5f32009de1b48a149b7c1fab3334afea1432fb58426e3e31753",
       "binaries": {
-        "/usr/bin/xr-debug-server": "e2b9fe6296b9d53158398cbc8ebda26dc85b39c4ef27bb07871389326bee4e66"
+        "/usr/bin/xr-debug-server": "aeb39b08f4f215b447bbe54bd2c2d54ba684e6a9dd7fbd374fba51c865b21476"
       },
       "sources": {
         "/usr/share/xr/debug/tools/dynamic_motion.py": "tools/dynamic_motion.py",
@@ -109,18 +114,20 @@
         "/usr/share/xr/debug/tools/replay-demonstration.py": "tools/replay-demonstration.py",
         "/usr/lib/systemd/user/xr-debug-console.service": "systemd/xr-debug-console.service",
         "/usr/lib/systemd/user/xr-agent-dsh@.service.d/60-workbench-private.conf": "systemd/workbench-private.conf",
-        "/usr/lib/systemd/user/xr-agxrui-bridge@.service.d/60-workbench-private.conf": "systemd/workbench-private.conf"
+        "/usr/lib/systemd/user/xr-agxrui-bridge@.service.d/60-workbench-private.conf": "systemd/workbench-private.conf",
+        "/usr/lib/systemd/user/xr-controller-haptic-.service.d/10-check.conf": "systemd/haptic-check.conf"
       },
-      "package_sha256": "5c824dc550b08a93d914fb8a553dee451dd8ffbec760ed92121879c6b5155084",
+      "package_sha256": "514a0c88d4919082b86e5630bfc3e2cc13cfc4e18519237aed43977cf42c4adc",
       "source_sha256": {
-        "/usr/share/xr/debug/tools/dynamic_motion.py": "f0aeeb1489ee8ede4e1782908acc98448fa016e2e9f3e61407d9e66e1286fdd1",
-        "/usr/share/xr/debug/tools/measure-dynamic-motion": "2fdaca03a953e94c08ccbd7b6b8894f244de33d29e55759758a8e648532f8cbf",
+        "/usr/share/xr/debug/tools/dynamic_motion.py": "78629d48b9d4c223211e131be09c5eb8a529d7b9dbb0adaa7c863bcde2bccd16",
+        "/usr/share/xr/debug/tools/measure-dynamic-motion": "3985f6bf58432473675e038ebea006b0cd6ecf14979373116e6c6b3032e407ae",
         "/usr/share/xr/debug/tools/replay-demonstration.py": "05ba7c656ed71aa1c6f28ad2f80eb810dbe8fdd2cb7dace9c6b172ec9a09c07b",
         "/usr/lib/systemd/user/xr-debug-console.service": "7b82a0a2c3fa0241d295648e0106be150d6f98b2559288b480e2d7b3a67d04c8",
         "/usr/lib/systemd/user/xr-agent-dsh@.service.d/60-workbench-private.conf": "bb1203e6e4f0a3b7d31c3ad54b289c73312da4ba5110c0b4a8ff707871411de7",
-        "/usr/lib/systemd/user/xr-agxrui-bridge@.service.d/60-workbench-private.conf": "bb1203e6e4f0a3b7d31c3ad54b289c73312da4ba5110c0b4a8ff707871411de7"
+        "/usr/lib/systemd/user/xr-agxrui-bridge@.service.d/60-workbench-private.conf": "bb1203e6e4f0a3b7d31c3ad54b289c73312da4ba5110c0b4a8ff707871411de7",
+        "/usr/lib/systemd/user/xr-controller-haptic-.service.d/10-check.conf": "20bd724e5a61f1540ad58b905b88d90ad75d86bba5e0a3cad30fed464ea64c54"
       },
-      "depends": "libc6 (>= 2.43), libgcc-s1, xr-debug-web (= 0.1.14+mix1)"
+      "depends": "libc6 (>= 2.43), libgcc-s1, xr-debug-web (= 0.1.16+mix1)"
     },
     "xr-spatial-style-ukui": {
       "component": "xr-spatial-kit",
@@ -137,55 +144,62 @@
     },
     "openkylin-xr-appliance-profile": {
       "component": "openkylin-xr-integration",
-      "commit": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba",
+      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3",
       "template_sha256": "b97c2272be95cefdd984262f6f3210f9e98a91f04d7b9afc2fa2d9a2678fcd62",
       "binaries": {},
       "sources": {
         "/usr/share/xr/lumen/mix/desktop.json": "devices/a081/lumen/desktop.json",
-        "/usr/lib/systemd/system/xr-lumen-session.service": "devices/a081/lumen/xr-lumen-session.service"
+        "/usr/lib/systemd/system/xr-lumen-session.service": "devices/a081/lumen/xr-lumen-session.service",
+        "/usr/lib/tmpfiles.d/xr-lumen-user-state.conf": "devices/a081/lumen/xr-lumen-user-state.conf"
       },
-      "package_sha256": "71616cef1b1338fe06c6ebe5b291ec0c8eac089c2019e1934130b2e947a69bd3",
+      "package_sha256": "8de268ff09bf797740b06fa2b4d3aa3d7313797f997c0eb632460766fae71e13",
       "source_sha256": {
-        "/usr/share/xr/lumen/mix/desktop.json": "3a5af74eac3c2a4fe984b6392adbcc1bc561e303d612dcf76d40fd3cd353105b",
-        "/usr/lib/systemd/system/xr-lumen-session.service": "0c4449a92c3f7e40d45ad5d27ea7be5e251b7bb25b50d9906a7ad6e3bfc43c05"
-      }
+        "/usr/share/xr/lumen/mix/desktop.json": "6f5c1c32cd1d2e8dc04a5a4a32713010f230cb36872520b769347f774b2b86e4",
+        "/usr/lib/systemd/system/xr-lumen-session.service": "32051b90694cebf4b46cc2a5d6d06231c1264b98ccf7b3d4a7ec9ca381108362",
+        "/usr/lib/tmpfiles.d/xr-lumen-user-state.conf": "696b67dfd9f3bebec410ccc4cf79adeab5c04df558e0bc1bd81035bf8bdd9def"
+      },
+      "postinst": "debian/openkylin-xr-appliance-profile.postinst",
+      "breaks": "xr-window-server (<< 0.1.17+lumen1+mix3)",
+      "depends": "python3, python3-dbus, python3-gi, gir1.2-glib-2.0, libpam-systemd, dbus-user-session, polkitd, xr-session-manager (>= 0.3.33+lumen1), shared-mime-info, ca-certificates"
     },
     "openkylin-xr-defaults": {
       "component": "openkylin-xr-integration",
-      "commit": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba",
+      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3",
       "template_sha256": "d8096c19a984ff74903d8ba002e7023a8372ba9b2a8b790542d78b0df9d9e5bd",
       "binaries": {},
       "sources": {
         "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/desktop.json": "devices/a081/lumen/desktop.json",
-        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/xr-lumen-session.service": "devices/a081/lumen/xr-lumen-session.service"
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/xr-lumen-session.service": "devices/a081/lumen/xr-lumen-session.service",
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/xr-lumen-user-state.conf": "devices/a081/lumen/xr-lumen-user-state.conf"
       },
-      "package_sha256": "9823cab91c72b7c5b0b3ddf81ac08615379a19e24a88aa09aff5d6fcd44cbd43",
+      "package_sha256": "07fea14134e40f0366cd719866c32f810f5cdcfe5a3c260550a23333cf816db4",
       "source_sha256": {
-        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/desktop.json": "3a5af74eac3c2a4fe984b6392adbcc1bc561e303d612dcf76d40fd3cd353105b",
-        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/xr-lumen-session.service": "0c4449a92c3f7e40d45ad5d27ea7be5e251b7bb25b50d9906a7ad6e3bfc43c05"
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/desktop.json": "6f5c1c32cd1d2e8dc04a5a4a32713010f230cb36872520b769347f774b2b86e4",
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/xr-lumen-session.service": "32051b90694cebf4b46cc2a5d6d06231c1264b98ccf7b3d4a7ec9ca381108362",
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/xr-lumen-user-state.conf": "696b67dfd9f3bebec410ccc4cf79adeab5c04df558e0bc1bd81035bf8bdd9def"
       }
     },
     "xr-monado-direct": {
       "component": "xr-monado",
       "binaries": {
-        "/usr/lib/aarch64-linux-gnu/libvultra-direct.so": "8e57fee19f064c03d0919f83e8d7cc575a58f71912fd4605c769d1ed6447c5f2"
+        "/usr/lib/aarch64-linux-gnu/libvultra-direct.so": "5a32c2171127de4f1bcc39180804bf83609bb2a525d5f185473f9ff4b4cb8c68"
       },
       "sources": {
         "/usr/include/xrt/vultra_direct.h": "src/xrt/include/xrt/vultra_direct.h"
       },
       "template_sha256": "4149ccdc7634f720968b539d27ae39d7920b4c18b8b525bdf632bf44d520ad3f",
       "source_sha256": {
-        "/usr/include/xrt/vultra_direct.h": "920e785f9f797554b00a391d9ae523147919e601da671ec832518c2bac5e9722"
+        "/usr/include/xrt/vultra_direct.h": "e9407d06b5e35827ff5704417a79f8e7d0cb27c9f2afc58e6536068c528709d1"
       },
-      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902",
-      "package_sha256": "0b308888ded25019364a73d473c0cc99c6ce8f9303d6256d4d5334b76322189a",
-      "breaks": "xr-shell-direct (<< 0.3.28+lumen9)"
+      "commit": "3179e66488ec0cc813f1cb24283231bac828dc44",
+      "package_sha256": "b914907d4385f67522e11613e263644c756a3db4cb74803b8db572fbff1acd5d",
+      "breaks": "xr-shell-direct (<< 0.3.28+lumen12+mix2)"
     },
     "xr-debug-web": {
       "component": "xr-debug-console",
       "template_sha256": "70037228270888fd19a1b67c9fd5900aeaa708e66991dc779fd2988514cc0e71",
       "binaries": {},
-      "commit": "a0bf745a5211d8f10ed53d1a75470c7588222604",
+      "commit": "7d8149fae72fc2d7f2950c6406afb8b206baaea2",
       "sources": {
         "/usr/share/xr/debug/app.js": "frontend/app.js",
         "/usr/share/xr/debug/cameras.js": "frontend/cameras.js",
@@ -206,24 +220,42 @@
         "/usr/share/xr/debug/cameras.js": "0a6ea4135ee444ab06d02cb0b10344679156f925b2aa54d88ac0861af3ebfc9b",
         "/usr/share/xr/debug/performance.js": "bb006137fd2260610eba6790749acc2d7042a0936c9fbbf184b8a6709c27b0be",
         "/usr/share/xr/debug/performance.css": "de37d45db7c4cc014bc2832a6fbd4e07b31c372502ef7bf7f047ec67f4784c20",
-        "/usr/share/xr/debug/workbench.html": "27d3653a73f6ca7b886758497ed8f975a49f7888553f58032c8aada36b68b330",
-        "/usr/share/xr/debug/replay.js": "6b92d41b6fc111d915531c04dd201e6a7584ad1786c2a60c407eb0c4f1fbfb10",
+        "/usr/share/xr/debug/workbench.html": "7700e9f00da8b9fd20c209710c1b2f967a0b28eb85982934cd5fb33ed163f589",
+        "/usr/share/xr/debug/replay.js": "8ef9bb76821fbab2eff22e782595445efc9cb3a28963b51e89639c9e13d9e954",
         "/usr/share/xr/debug/performance.html": "c046c2cb22eab761316279a7482ea7b500d2b4002f3270676b4e9bd6ddab57d8",
-        "/usr/share/xr/debug/workbench.js": "a5208eda2d78bbb7c1b1549c4023a3674dce45e6dc6b6f4b872aa00421157373",
+        "/usr/share/xr/debug/workbench.js": "ee5722107ce8f4d05ca8efa6a75ee2945797c4502b555610f3c5b25eb5e8133c",
         "/usr/share/xr/debug/phase-video.js": "464531c054f5d0e73dd2c66921c56f2f48bce024a07ea978ade36a0e4ad437f3",
-        "/usr/share/xr/debug/workbench.css": "a3f173f79f5804704294c2e28e319d6a34cbff3bd7bc310b645f22cbb97d185f",
+        "/usr/share/xr/debug/workbench.css": "f99ebee4b3ad491100208bc735d5aa4f09cbb16271b3004dfcbe9cbf84a5f9f6",
         "/usr/share/xr/debug/dashboard.js": "ad171fbad2d6356b76929fd0607699fd73434355ad616e80b4c91cae9ba39ddb",
         "/usr/share/xr/debug/style.css": "106285506da89da20cfcb5113a431c7e634612530c1ce2b84296a83a46546f20",
         "/usr/share/xr/debug/index.html": "71743df50e553256cd8c923949e9631f7644e8b50a04a757b858d1182d469111"
       },
-      "package_sha256": "c588f357083bd51e5c75004e1ffb5b4516105376dbf62395be0b0ded677cfdfe"
+      "package_sha256": "f7332836047e875a4d3ded98bc853c575fa6add8d451be2a1dbecaee351e31bd"
     },
     "xr-device-a081": {
       "component": "openkylin-xr-integration",
       "template_sha256": "23d2d7b39305aeee3634a8ceb9dee6d7b6e5dd608439b4e0e59298023144360e",
       "binaries": {},
-      "commit": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba",
-      "package_sha256": "a38ae9b276a9e6e1d2268f453ac2f12d16ee517d48b118e1441187ed37ec0da0"
+      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3",
+      "package_sha256": "4a71a8738ae1d1afbf5d7c66c456a396ee39387843f20d27d117aa0809a3af6b"
+    },
+    "xr-device-tools": {
+      "component": "xr-device-io",
+      "commit": "2372e6306702641f23be3d8a4af84fa426c2018f",
+      "template_sha256": "0d12a196f8f00260dc6da30e926064d2eb6d558df0496c192bb0f19167801559",
+      "binaries": {
+        "/usr/bin/xr-controller-haptic-check": "1a3b123840e9d182cf6537aa106faf18b334a48abf3a96bbe2ff94d1bb3c9a83"
+      },
+      "package_sha256": "f4e9d723c200f56ee0c971f69ef1264554bdb4c21ffaab38409672890b1e6d59"
+    },
+    "xr-agxrui-bridge": {
+      "component": "xr-agxrui-bridge",
+      "commit": "c6f394573ff15bbe70f5c7da753a5757988d0f21",
+      "template_sha256": "0876869da0490c76c5a19ea2e407c3dfdf16dcad0a30926a07b36240c0e454af",
+      "binaries": {
+        "/usr/bin/xr-agxrui-bridge": "2f3d9464286a4e31f10a0991e46377b11793523d92462c11c13be7a2bddb9619"
+      },
+      "package_sha256": "b7645d511caf4e2ddef91cfe483dffa18fdc4d81c504a295db0270891545d060"
     }
   },
   "diagnostics": {

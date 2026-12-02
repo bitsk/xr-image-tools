@@ -3,6 +3,36 @@
   "packages": [
     {
       "layer": "base",
+      "package": "alsa-ucm-conf",
+      "version": "1.2.15.3-ok1",
+      "architecture": "all",
+      "file": "alsa-ucm-conf_1.2.15.3-ok1_all.deb",
+      "sha256": "013433efd2ddf47d871f3dbbf999887e84b507c5704953bb78e4cbfb7f21fea9",
+      "bytes": 103140,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "alsa-utils",
+      "version": "1.2.15.2-ok1",
+      "architecture": "arm64",
+      "file": "alsa-utils_1.2.15.2-ok1_arm64.deb",
+      "sha256": "96913e01c8e703ede09ac057d760c55cd3de58431b95ae2661852fd3ec80f984",
+      "bytes": 1222572,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "at-spi2-core",
+      "version": "2.60.0-ok1",
+      "architecture": "arm64",
+      "file": "at-spi2-core_2.60.0-ok1_arm64.deb",
+      "sha256": "8a7c5442cb4e0a59e35ae112f0453440b67e52229ec139084470db78027cfe42",
+      "bytes": 58368,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
       "package": "brightnessctl",
       "version": "0.5.1-ok1",
       "architecture": "arm64",
@@ -19,6 +49,16 @@
       "file": "ffmpeg_8.0.1-ok4.1_arm64.deb",
       "sha256": "cfa75c105903ebf1664207252adfb56adc298b96b848bd7e81d013d7b6542fc3",
       "bytes": 2074942,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "firefox",
+      "version": "125.0.3+build1-ok7.1",
+      "architecture": "arm64",
+      "file": "firefox_125.0.3+build1-ok7.1_arm64.deb",
+      "sha256": "897e9d12a9256cf048673875cbb79ab9d753b5efbd12082eb0d217791bf828a8",
+      "bytes": 57251212,
       "upstream": "openKylin 3.0"
     },
     {
@@ -42,6 +82,116 @@
       "bytes": 9660640,
       "component": "xr-vendor-assets",
       "commit": "ec89d3abde457308f57acc1e51be6a59f82889fc"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-atk-1.0",
+      "version": "2.60.0-ok1",
+      "architecture": "arm64",
+      "file": "gir1.2-atk-1.0_2.60.0-ok1_arm64.deb",
+      "sha256": "38428713764feaf111c56ab5024720bdc8cdfa545fd556dcf28f7a01b2522ab3",
+      "bytes": 23144,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-atspi-2.0",
+      "version": "2.60.0-ok1",
+      "architecture": "arm64",
+      "file": "gir1.2-atspi-2.0_2.60.0-ok1_arm64.deb",
+      "sha256": "41ac62ebc7947298520d2dfab223e83532dd409dedee9e3f4644f35d2611e222",
+      "bytes": 22300,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-freedesktop",
+      "version": "1.86.0-ok3",
+      "architecture": "arm64",
+      "file": "gir1.2-freedesktop_1.86.0-ok3_arm64.deb",
+      "sha256": "cd6818bf2c16ef4d4c5585defb36c006db619006b9207c3a8b5b8201d0a239b8",
+      "bytes": 49528,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-gdkpixbuf-2.0",
+      "version": "2.44.5+dfsg-ok1",
+      "architecture": "arm64",
+      "file": "gir1.2-gdkpixbuf-2.0_2.44.5+dfsg-ok1_arm64.deb",
+      "sha256": "e70108b4511571240d0fdd7a8b60ed510e114efb4ea52226e66639a7858da5ae",
+      "bytes": 9302,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-gtk-3.0",
+      "version": "3.24.52-ok3",
+      "architecture": "arm64",
+      "file": "gir1.2-gtk-3.0_3.24.52-ok3_arm64.deb",
+      "sha256": "ae44e8860dc0dfca6901418fc9eb4386cfbfd566d9c7e1b08d66d32eaeb1bbef",
+      "bytes": 240512,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-gtksource-4",
+      "version": "4.8.4-ok4",
+      "architecture": "arm64",
+      "file": "gir1.2-gtksource-4_4.8.4-ok4_arm64.deb",
+      "sha256": "479e37c2abcb6d8eb71b0dd8f931de8dd247938f558b794bd2c18a61d74a3b46",
+      "bytes": 20238,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-harfbuzz-0.0",
+      "version": "12.3.2-ok1",
+      "architecture": "arm64",
+      "file": "gir1.2-harfbuzz-0.0_12.3.2-ok1_arm64.deb",
+      "sha256": "73e08b8fcd02ac49eca520d3bcba6017f1f40335d9c0e9caa0e37386b1239a2a",
+      "bytes": 44474,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-pango-1.0",
+      "version": "1.57.0-ok2",
+      "architecture": "arm64",
+      "file": "gir1.2-pango-1.0_1.57.0-ok2_arm64.deb",
+      "sha256": "cfaea6eb4a8e49bcea5bdc8c253b9d58c547bec138997d59e005f242608c4641",
+      "bytes": 34828,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-peas-1.0",
+      "version": "1.36.0-ok1",
+      "architecture": "arm64",
+      "file": "gir1.2-peas-1.0_1.36.0-ok1_arm64.deb",
+      "sha256": "a6212baf3352622f6eb6454f5433945ce115c7a3448e1055c6e3bf3e5d68afe3",
+      "bytes": 5804,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "gir1.2-pluma-1.0",
+      "version": "1.26.1-ok4.12",
+      "architecture": "arm64",
+      "file": "gir1.2-pluma-1.0_1.26.1-ok4.12_arm64.deb",
+      "sha256": "10cf51861b6a4d4be198dce62471dc7c82a5b2f0044a12ad114793432475eaba",
+      "bytes": 15860,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libatopology2t64",
+      "version": "1.2.15.3-ok1",
+      "architecture": "arm64",
+      "file": "libatopology2t64_1.2.15.3-ok1_arm64.deb",
+      "sha256": "2c86e3c3d2f776d3eb4d65f24c5497afacc4eeca405f65752e2d6791c1ef46a8",
+      "bytes": 42554,
+      "upstream": "openKylin 3.0"
     },
     {
       "layer": "base",
@@ -105,12 +255,152 @@
     },
     {
       "layer": "base",
+      "package": "libegl-mesa0",
+      "version": "26.0.3-ok4",
+      "architecture": "arm64",
+      "file": "libegl-mesa0_26.0.3-ok4_arm64.deb",
+      "sha256": "253defbf2e2a901a402812003117b8c4e13211321b81a5cfb7da983e21a99cb6",
+      "bytes": 136290,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libei1",
+      "version": "1.5.0-ok4",
+      "architecture": "arm64",
+      "file": "libei1_1.5.0-ok4_arm64.deb",
+      "sha256": "a088f8992177d533d8a8ef3a3b3526dcc2dd8cbd32f9ec92f6601f5c7bdf5e77",
+      "bytes": 44006,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libenchant1c2a",
+      "version": "1.6.0-ok2",
+      "architecture": "arm64",
+      "file": "libenchant1c2a_1.6.0-ok2_arm64.deb",
+      "sha256": "4597d9d894144a1b964f51988871a354cf25e37e1b788f3d146c4a7eae3a0771",
+      "bytes": 60216,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libgbm1",
+      "version": "26.0.3-ok4",
+      "architecture": "arm64",
+      "file": "libgbm1_26.0.3-ok4_arm64.deb",
+      "sha256": "fe3d34f1e990a8e4a47ee2720cfddfa91de7cdb95c506abf0ec5b67cb6390d28",
+      "bytes": 60332,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libgl1",
+      "version": "1.7.0-ok2update1",
+      "architecture": "arm64",
+      "file": "libgl1_1.7.0-ok2update1_arm64.deb",
+      "sha256": "949d11d12b948c881a6d0a113d27a44285cf485ee8e757c5e3d0fdc54e5edfc2",
+      "bytes": 89104,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libgl1-mesa-dri",
+      "version": "26.0.3-ok4",
+      "architecture": "arm64",
+      "file": "libgl1-mesa-dri_26.0.3-ok4_arm64.deb",
+      "sha256": "6ece8ace69bdd41c4689560dfe795a87fddeb9b47140bd801f77ec0551521252",
+      "bytes": 36852,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libglx-mesa0",
+      "version": "26.0.3-ok4",
+      "architecture": "arm64",
+      "file": "libglx-mesa0_26.0.3-ok4_arm64.deb",
+      "sha256": "9d163518ae9db9fb35622b7ff32e177f8d5059b589cbd88403db7cc7a088c6f4",
+      "bytes": 129468,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libglx0",
+      "version": "1.7.0-ok2update1",
+      "architecture": "arm64",
+      "file": "libglx0_1.7.0-ok2update1_arm64.deb",
+      "sha256": "dc8f9fa1659af93f2742d1630415f8cc22c63bad90f8010bed231d4c3970200c",
+      "bytes": 28088,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libgtksourceview-4-0",
+      "version": "4.8.4-ok4",
+      "architecture": "arm64",
+      "file": "libgtksourceview-4-0_4.8.4-ok4_arm64.deb",
+      "sha256": "c043cf9f528ca1877be7426114908e0906aa88b5773e24a2d18f7ba10012ee27",
+      "bytes": 207660,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libgtksourceview-4-common",
+      "version": "4.8.4-ok4",
+      "architecture": "all",
+      "file": "libgtksourceview-4-common_4.8.4-ok4_all.deb",
+      "sha256": "d91a15be3945e74d710a6165d21824c8b1543ec50dbd57385508ea331e33c36d",
+      "bytes": 580238,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libharfbuzz-gobject0",
+      "version": "12.3.2-ok1",
+      "architecture": "arm64",
+      "file": "libharfbuzz-gobject0_12.3.2-ok1_arm64.deb",
+      "sha256": "2b5e3e8b5f9ba382207c55411c9c42055ce3b03a11767870402b3c7f38de4bb2",
+      "bytes": 31672,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libice6",
+      "version": "2:1.1.1-ok1",
+      "architecture": "arm64",
+      "file": "libice6_1.1.1-ok1_arm64.deb",
+      "sha256": "11efec12599f275368e686d0979eeb3d489e54cd7a8f00480bd3f69bcc750626",
+      "bytes": 36696,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libicu78",
+      "version": "78.2-ok0.4",
+      "architecture": "arm64",
+      "file": "libicu78_78.2-ok0.4_arm64.deb",
+      "sha256": "8753134eb1a6f94f4dfa58921484adb97ff54357e67e1b32900ec2d8f40839f9",
+      "bytes": 11222636,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
       "package": "libjack-jackd2-0",
       "version": "1.9.22~dfsg-ok1",
       "architecture": "arm64",
       "file": "libjack-jackd2-0_1.9.22~dfsg-ok1_arm64.deb",
       "sha256": "635ed3f9a188f25a866e8ae444a1d68b68786268a8c3056b3952a14dfe31d1fa",
       "bytes": 290868,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "liboeffis1",
+      "version": "1.5.0-ok4",
+      "architecture": "arm64",
+      "file": "liboeffis1_1.5.0-ok4_arm64.deb",
+      "sha256": "046cae7abde8772b31014ab0a2bad14808613d0ec589d63a91b949aedf2a47a5",
+      "bytes": 12060,
       "upstream": "openKylin 3.0"
     },
     {
@@ -145,12 +435,113 @@
     },
     {
       "layer": "base",
+      "package": "libpangoxft-1.0-0",
+      "version": "1.57.0-ok2",
+      "architecture": "arm64",
+      "file": "libpangoxft-1.0-0_1.57.0-ok2_arm64.deb",
+      "sha256": "2520846219414799ea7206c9675695bccb3833b81c1920e4356512d93c649c08",
+      "bytes": 19914,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libpeas-1.0-0",
+      "version": "1.36.0-ok1",
+      "architecture": "arm64",
+      "file": "libpeas-1.0-0_1.36.0-ok1_arm64.deb",
+      "sha256": "980ef1b1cae89f8ff0ca094c74775fa5005fb92f3051e561044be33a7ac36697",
+      "bytes": 56424,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libpeas-common",
+      "version": "1.36.0-ok1",
+      "architecture": "all",
+      "file": "libpeas-common_1.36.0-ok1_all.deb",
+      "sha256": "683ebabfcbac168a6af929be9686201590a757bdf74fb2f2ffe9ace3ef6b6946",
+      "bytes": 46232,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libpulse0",
+      "version": "1:17.0+dfsg1-ok3",
+      "architecture": "arm64",
+      "file": "libpulse0_17.0+dfsg1-ok3_arm64.deb",
+      "sha256": "f4f21f1676e1c4a9e467900dbf86cc64cef0b737b5060471446aa6d440b72642",
+      "bytes": 252286,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libpulsedsp",
+      "version": "1:17.0+dfsg1-ok3",
+      "architecture": "arm64",
+      "file": "libpulsedsp_17.0+dfsg1-ok3_arm64.deb",
+      "sha256": "db16a2d1b02ec920aa4e9134558f9e2d5c8a9184ff9d12da3546613ed8efce75",
+      "bytes": 21246,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libpython3.12t64",
+      "version": "3.12.2-ok5",
+      "architecture": "arm64",
+      "file": "libpython3.12t64_3.12.2-ok5_arm64.deb",
+      "sha256": "737a34d3acc1386956d931e8d9d11b1c51b5b9213afe30361ab85867eb88d8b4",
+      "bytes": 2276446,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "librsvg2-common",
+      "version": "2.61.3+dfsg-ok2",
+      "architecture": "arm64",
+      "file": "librsvg2-common_2.61.3+dfsg-ok2_arm64.deb",
+      "sha256": "1a06f9859d156aa13884a13a3b8782d6de864eb33d742252f6bec0ecd3559dd5",
+      "bytes": 146496,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "core",
+      "package": "librust-xr-input-avatars-dev",
+      "version": "1.0.0~lumen2",
+      "architecture": "all",
+      "file": "librust-xr-input-avatars-dev_1.0.0~lumen2_all.deb",
+      "sha256": "2e4f9e5735ae868166731eb41631784aa49dc787d91e7ac6cdecd1f0251a6b61",
+      "bytes": 13668,
+      "component": "xr-input-avatars",
+      "commit": "73512f5c51c26e64b8b2aafb55d44bd5c8b31a43"
+    },
+    {
+      "layer": "base",
       "package": "libsdl2-2.0-0",
       "version": "2.30.0+dfsg-ok1",
       "architecture": "arm64",
       "file": "libsdl2-2.0-0_2.30.0+dfsg-ok1_arm64.deb",
       "sha256": "a0cc4fafab42b74070b9a2d49eb08104fdc199c0e9433f21ae9874dc039b19d6",
       "bytes": 551608,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libsimdutf31",
+      "version": "8.0.0-ok1",
+      "architecture": "arm64",
+      "file": "libsimdutf31_8.0.0-ok1_arm64.deb",
+      "sha256": "9a7703255afe45577bdfd9146ec7e31220f8c728c925cb86c9d95ea3c66312b2",
+      "bytes": 77286,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libsm6",
+      "version": "2:1.2.6-ok1",
+      "architecture": "arm64",
+      "file": "libsm6_1.2.6-ok1_arm64.deb",
+      "sha256": "f19320c2afec7afe751b747fedfc971671480052f673a891a6d311654883becb",
+      "bytes": 13920,
       "upstream": "openKylin 3.0"
     },
     {
@@ -165,12 +556,102 @@
     },
     {
       "layer": "base",
-      "package": "libxcb-shape0",
-      "version": "1.15-ok2",
+      "package": "libvte-2.91-0",
+      "version": "0.84.0-ok1",
       "architecture": "arm64",
-      "file": "libxcb-shape0_1.15-ok2_arm64.deb",
-      "sha256": "b1f6099023edb9e8c8b072a8d7c050a3a8fb413dd93761bb9593fec6fd2be4a9",
-      "bytes": 5928,
+      "file": "libvte-2.91-0_0.84.0-ok1_arm64.deb",
+      "sha256": "1a7f8cf00224a9c26b431915cd2f494bb05a66623d94508b6c2b2b732f6f0893",
+      "bytes": 411988,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libvte-2.91-common",
+      "version": "0.84.0-ok1",
+      "architecture": "arm64",
+      "file": "libvte-2.91-common_0.84.0-ok1_arm64.deb",
+      "sha256": "00e46539ccf8fd99d3f443e5644467efab04cd88eb97f856568d47f3aff92dfb",
+      "bytes": 58916,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxaw7",
+      "version": "2:1.0.16-ok1",
+      "architecture": "arm64",
+      "file": "libxaw7_1.0.16-ok1_arm64.deb",
+      "sha256": "df78d205515e1444a98d1d94339d7edd9728942a2087e95b150204ccc9796f48",
+      "bytes": 155182,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxcb-glx0",
+      "version": "1.17.0-ok1",
+      "architecture": "arm64",
+      "file": "libxcb-glx0_1.17.0-ok1_arm64.deb",
+      "sha256": "c20188d99854a1b1d42963d52fe8839dc06c17e093cd8135f7e5719e593989c3",
+      "bytes": 24078,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxcb-shape0",
+      "version": "1.17.0-ok1",
+      "architecture": "arm64",
+      "file": "libxcb-shape0_1.17.0-ok1_arm64.deb",
+      "sha256": "aa49a3d8dbe0268db3818ab903347fae8f810f193a98e5c19ae5861b14c686df",
+      "bytes": 6200,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxcvt0",
+      "version": "0.1.3-ok1",
+      "architecture": "arm64",
+      "file": "libxcvt0_0.1.3-ok1_arm64.deb",
+      "sha256": "4f15d6f2d21180de279a79a87d86856bde8a6bec4f25bc27f5e4f8449bb37c59",
+      "bytes": 5304,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxfont2",
+      "version": "1:2.0.6-ok1",
+      "architecture": "arm64",
+      "file": "libxfont2_2.0.6-ok1_arm64.deb",
+      "sha256": "b245bba851146f1ac8ab853927a93f9b91590385d51bb807c264c8bd09020f6c",
+      "bytes": 78624,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxft2",
+      "version": "2.3.6-ok1",
+      "architecture": "arm64",
+      "file": "libxft2_2.3.6-ok1_arm64.deb",
+      "sha256": "64f36056a9cb53e16b953ed558b84d2ea871bc826eee34ababc49bed45e5a488",
+      "bytes": 38272,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxmu6",
+      "version": "2:1.1.3-ok1",
+      "architecture": "arm64",
+      "file": "libxmu6_1.1.3-ok1_arm64.deb",
+      "sha256": "2cca9bd1c2c050555cd116b610aceb19c9c3a5a7c22de5dac855da8478ee4a55",
+      "bytes": 47572,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxpm4",
+      "version": "1:3.5.17-ok1",
+      "architecture": "arm64",
+      "file": "libxpm4_3.5.17-ok1_arm64.deb",
+      "sha256": "57a21210e5a9f6561351392ee03017a53c5bdbc512830f93b202d2471ac5b757",
+      "bytes": 29768,
       "upstream": "openKylin 3.0"
     },
     {
@@ -185,12 +666,32 @@
     },
     {
       "layer": "base",
+      "package": "libxt6t64",
+      "version": "1:1.2.1-ok1",
+      "architecture": "arm64",
+      "file": "libxt6t64_1.2.1-ok1_arm64.deb",
+      "sha256": "f9bebf5f6acb1ebec8e61c75eae7a8a4eeb601ac3322a9ef285e379d72d9ab0e",
+      "bytes": 145536,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
       "package": "libxv1",
       "version": "2:1.0.13-ok1",
       "architecture": "arm64",
       "file": "libxv1_1.0.13-ok1_arm64.deb",
       "sha256": "dba731455e5b77dc2ea53df037cff53033057a0f20381d085506318626162baf",
       "bytes": 8282,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libxxf86vm1",
+      "version": "1:1.1.4-ok1",
+      "architecture": "arm64",
+      "file": "libxxf86vm1_1.1.4-ok1_arm64.deb",
+      "sha256": "7b34a03f6db0b7652f3adb137002d4a3d6ca8747dd90002a2c87d47b788988d4",
+      "bytes": 9078,
       "upstream": "openKylin 3.0"
     },
     {
@@ -217,6 +718,56 @@
     },
     {
       "layer": "base",
+      "package": "lsb-release",
+      "version": "12.1-ok1",
+      "architecture": "all",
+      "file": "lsb-release_12.1-ok1_all.deb",
+      "sha256": "31abc016af2b2b5f1252790705198e6b30a901f1d066c59a3512707f521d5ea9",
+      "bytes": 6134,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "mate-desktop-common",
+      "version": "1.28.2-ok1",
+      "architecture": "all",
+      "file": "mate-desktop-common_1.28.2-ok1_all.deb",
+      "sha256": "039111a729d9675fe2714a0057a92109628c7951f1c6e1f6a3075b2317247c54",
+      "bytes": 552072,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "mate-terminal",
+      "version": "1.26.1-ok15",
+      "architecture": "arm64",
+      "file": "mate-terminal_1.26.1-ok15_arm64.deb",
+      "sha256": "d77616b11aa8e7da780946541212d1dca46cb57bfbbecc8d48f76feeee60ecf4",
+      "bytes": 142524,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "mate-terminal-common",
+      "version": "1.26.1-ok15",
+      "architecture": "all",
+      "file": "mate-terminal-common_1.26.1-ok15_all.deb",
+      "sha256": "9d66ecf2514790e650616b05d02047fabbb4768dd9b2f16d233b0f21003e991e",
+      "bytes": 1180442,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "mesa-libgallium",
+      "version": "26.0.3-ok4",
+      "architecture": "arm64",
+      "file": "mesa-libgallium_26.0.3-ok4_arm64.deb",
+      "sha256": "4ce293d0a04fc0c30fe045197badf4ffa99e8e699493e95a9e3633b1d594d6d2",
+      "bytes": 11798718,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
       "package": "nodejs",
       "version": "24.13.0-1nodesource1",
       "architecture": "arm64",
@@ -228,24 +779,44 @@
     {
       "layer": "board-mix",
       "package": "openkylin-xr-appliance-profile",
-      "version": "0.1.20+lumen8+mix1",
+      "version": "0.1.20+lumen9+mix2",
       "architecture": "all",
-      "file": "openkylin-xr-appliance-profile_0.1.20+lumen8+mix1_all.deb",
-      "sha256": "71616cef1b1338fe06c6ebe5b291ec0c8eac089c2019e1934130b2e947a69bd3",
-      "bytes": 13724,
+      "file": "openkylin-xr-appliance-profile_0.1.20+lumen9+mix2_all.deb",
+      "sha256": "8de268ff09bf797740b06fa2b4d3aa3d7313797f997c0eb632460766fae71e13",
+      "bytes": 14702,
       "component": "openkylin-xr-integration",
-      "commit": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba"
+      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3"
     },
     {
       "layer": "board-mix",
       "package": "openkylin-xr-defaults",
-      "version": "0.1.20+lumen8+mix1",
+      "version": "0.1.20+lumen9+mix2",
       "architecture": "all",
-      "file": "openkylin-xr-defaults_0.1.20+lumen8+mix1_all.deb",
-      "sha256": "9823cab91c72b7c5b0b3ddf81ac08615379a19e24a88aa09aff5d6fcd44cbd43",
-      "bytes": 90070,
+      "file": "openkylin-xr-defaults_0.1.20+lumen9+mix2_all.deb",
+      "sha256": "07fea14134e40f0366cd719866c32f810f5cdcfe5a3c260550a23333cf816db4",
+      "bytes": 90276,
       "component": "openkylin-xr-integration",
-      "commit": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba"
+      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3"
+    },
+    {
+      "layer": "base",
+      "package": "pluma",
+      "version": "1.26.1-ok4.12",
+      "architecture": "arm64",
+      "file": "pluma_1.26.1-ok4.12_arm64.deb",
+      "sha256": "5d343b48e8d9e023913cefc7aee289505afa151913df6e1f5328826e5e1ded7c",
+      "bytes": 372696,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "pluma-common",
+      "version": "1.26.1-ok4.12",
+      "architecture": "all",
+      "file": "pluma-common_1.26.1-ok4.12_all.deb",
+      "sha256": "94309f7ce4a6712bda5509de98732758d5d7c87dcbdae5161fb6723345e3b159",
+      "bytes": 2018272,
+      "upstream": "openKylin 3.0"
     },
     {
       "layer": "base",
@@ -259,6 +830,16 @@
     },
     {
       "layer": "base",
+      "package": "pulseaudio-utils",
+      "version": "1:17.0+dfsg1-ok3",
+      "architecture": "arm64",
+      "file": "pulseaudio-utils_17.0+dfsg1-ok3_arm64.deb",
+      "sha256": "2bb4c309f74e45f38b435ac6de6a82d3d7394af22b95fc584c8c173dc446d546",
+      "bytes": 68152,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
       "package": "python3-gpiod",
       "version": "2.2.4-0qiyu1",
       "architecture": "arm64",
@@ -268,37 +849,47 @@
       "upstream": "gpiod 2.2.4"
     },
     {
+      "layer": "base",
+      "package": "x11-xkb-utils",
+      "version": "7.7+8-ok1",
+      "architecture": "arm64",
+      "file": "x11-xkb-utils_7.7+8-ok1_arm64.deb",
+      "sha256": "594a6b2e4805c5ea86dc01cefed0a52ea3b50b971a6e8910bbae199919a4e33a",
+      "bytes": 143388,
+      "upstream": "openKylin 3.0"
+    },
+    {
       "layer": "core",
       "package": "xr-agent-dsh",
-      "version": "1.0.0~lumen1+mix1",
+      "version": "1.0.0~lumen2",
       "architecture": "all",
-      "file": "xr-agent-dsh_1.0.0~lumen1+mix1_all.deb",
-      "sha256": "8489c5067a34c6c225e7c785e519bcb7ff38e0b9a1a927c43e717a1c4d436d8c",
-      "bytes": 13242,
+      "file": "xr-agent-dsh_1.0.0~lumen2_all.deb",
+      "sha256": "92ea90eb7708fd34f608d524978b826d1c1cda4ba6f597cb4b32c8a980ef25f2",
+      "bytes": 18480,
       "component": "xr-agent-dsh",
-      "commit": "fac18b608882f46cef0d9fda75c28471ba9fa70e"
+      "commit": "77a8710cf2d4f5bf5de7d1191b4405a463b13ba2"
     },
     {
       "layer": "core",
       "package": "xr-agxrui-bridge",
-      "version": "1.0.0~lumen2",
+      "version": "1.0.0~lumen3",
       "architecture": "arm64",
-      "file": "xr-agxrui-bridge_1.0.0~lumen2_arm64.deb",
-      "sha256": "0876869da0490c76c5a19ea2e407c3dfdf16dcad0a30926a07b36240c0e454af",
-      "bytes": 430686,
+      "file": "xr-agxrui-bridge_1.0.0~lumen3_arm64.deb",
+      "sha256": "b7645d511caf4e2ddef91cfe483dffa18fdc4d81c504a295db0270891545d060",
+      "bytes": 495070,
       "component": "xr-agxrui-bridge",
-      "commit": "ec935d85beca0327c5601c621dbc5906a2e97907"
+      "commit": "c6f394573ff15bbe70f5c7da753a5757988d0f21"
     },
     {
       "layer": "board-mix",
       "package": "xr-cinema",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "architecture": "arm64",
-      "file": "xr-cinema_0.3.6_arm64.deb",
-      "sha256": "b0e58cac50a42c8286bbd1cc3a38cc47526584d00d443b9e73ca9644c7f35de8",
-      "bytes": 34821216,
+      "file": "xr-cinema_0.3.7_arm64.deb",
+      "sha256": "7bef9bd529dadf9c8b750cec8cb0bcf987b33f1423653c8b8d0fab8d101192e5",
+      "bytes": 34820712,
       "component": "xr-cinema",
-      "commit": "e0197dfaa88085655a622c686c4f4acf5cb04374"
+      "commit": "82c319fdae527a319323381b99d8fc537d302daf"
     },
     {
       "layer": "board-mix",
@@ -325,57 +916,57 @@
     {
       "layer": "board-mix",
       "package": "xr-debug-server",
-      "version": "0.1.14+mix1",
+      "version": "0.1.16+mix1",
       "architecture": "arm64",
-      "file": "xr-debug-server_0.1.14+mix1_arm64.deb",
-      "sha256": "5c824dc550b08a93d914fb8a553dee451dd8ffbec760ed92121879c6b5155084",
-      "bytes": 499794,
+      "file": "xr-debug-server_0.1.16+mix1_arm64.deb",
+      "sha256": "514a0c88d4919082b86e5630bfc3e2cc13cfc4e18519237aed43977cf42c4adc",
+      "bytes": 518166,
       "component": "xr-debug-console",
-      "commit": "a0bf745a5211d8f10ed53d1a75470c7588222604"
+      "commit": "7d8149fae72fc2d7f2950c6406afb8b206baaea2"
     },
     {
       "layer": "board-mix",
       "package": "xr-debug-web",
-      "version": "0.1.14+mix1",
+      "version": "0.1.16+mix1",
       "architecture": "all",
-      "file": "xr-debug-web_0.1.14+mix1_all.deb",
-      "sha256": "c588f357083bd51e5c75004e1ffb5b4516105376dbf62395be0b0ded677cfdfe",
-      "bytes": 82934,
+      "file": "xr-debug-web_0.1.16+mix1_all.deb",
+      "sha256": "f7332836047e875a4d3ded98bc853c575fa6add8d451be2a1dbecaee351e31bd",
+      "bytes": 97464,
       "component": "xr-debug-console",
-      "commit": "a0bf745a5211d8f10ed53d1a75470c7588222604"
+      "commit": "7d8149fae72fc2d7f2950c6406afb8b206baaea2"
     },
     {
       "layer": "board-mix",
       "package": "xr-device-a081",
-      "version": "0.1.20+lumen8+mix1",
+      "version": "0.1.20+lumen9+mix2",
       "architecture": "all",
-      "file": "xr-device-a081_0.1.20+lumen8+mix1_all.deb",
-      "sha256": "a38ae9b276a9e6e1d2268f453ac2f12d16ee517d48b118e1441187ed37ec0da0",
-      "bytes": 11906,
+      "file": "xr-device-a081_0.1.20+lumen9+mix2_all.deb",
+      "sha256": "4a71a8738ae1d1afbf5d7c66c456a396ee39387843f20d27d117aa0809a3af6b",
+      "bytes": 12002,
       "component": "openkylin-xr-integration",
-      "commit": "f632fc16d33cd22e8169a9f5aaa95686bbe949ba"
+      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3"
     },
     {
       "layer": "board-mix",
       "package": "xr-device-tools",
-      "version": "0.1.31",
+      "version": "0.1.32",
       "architecture": "arm64",
-      "file": "xr-device-tools_0.1.31_arm64.deb",
-      "sha256": "0d12a196f8f00260dc6da30e926064d2eb6d558df0496c192bb0f19167801559",
-      "bytes": 55298,
+      "file": "xr-device-tools_0.1.32_arm64.deb",
+      "sha256": "f4e9d723c200f56ee0c971f69ef1264554bdb4c21ffaab38409672890b1e6d59",
+      "bytes": 67324,
       "component": "xr-device-io",
-      "commit": "99e8bd09d324b1a0bb21b18bf5f048094a393e86"
+      "commit": "2372e6306702641f23be3d8a4af84fa426c2018f"
     },
     {
       "layer": "core",
       "package": "xr-dock",
-      "version": "0.2.13+lumen1+mix2",
+      "version": "0.2.13+lumen2",
       "architecture": "arm64",
-      "file": "xr-dock_0.2.13+lumen1+mix2_arm64.deb",
-      "sha256": "93eaa5d9559772f5b6bf292464f6fd7177315598bb8a14bfb5f9394fb374c367",
-      "bytes": 410996,
+      "file": "xr-dock_0.2.13+lumen2_arm64.deb",
+      "sha256": "2c55e958b9b4b7f033b56cc4845ef70311c29c709deef9c5380e16f6ffde39b9",
+      "bytes": 413576,
       "component": "xr-dock",
-      "commit": "5ddc78f826dc623070882f76da8e334cc9208c15"
+      "commit": "837d55e4507b68d24daf14d7e8dc0039d61b66cf"
     },
     {
       "layer": "board-mix",
@@ -479,35 +1070,46 @@
     {
       "layer": "board-mix",
       "package": "xr-mesa-vulkan-drivers",
-      "version": "26.3.0+xr6+mix1",
+      "version": "26.3.0+xr6+mix2",
       "architecture": "arm64",
-      "file": "xr-mesa-vulkan-drivers_26.3.0+xr6+mix1_arm64.deb",
-      "sha256": "8834016b2eb893423be8ee2eda1a6b9b4ee817e774ba431e0ec980fa2c454d96",
-      "bytes": 2644872,
+      "file": "xr-mesa-vulkan-drivers_26.3.0+xr6+mix2_arm64.deb",
+      "sha256": "24e1d99ea1349e76bf581b3b30933d824c372b30166c28b940c9580aad3b43c2",
+      "bytes": 3092554,
       "component": "xr-mesa",
-      "commit": "b82502dcce96c4dd51493f2094f140f0c143cae4"
+      "commit": "6f5fa8cce47e166fb2ad172941535fcdf2adff0e"
     },
     {
       "layer": "board-mix",
       "package": "xr-monado-direct",
-      "version": "25.0.0+xr32~lumen7+mix1",
+      "version": "25.0.0+xr32~lumen7+mix2",
       "architecture": "arm64",
-      "file": "xr-monado-direct_25.0.0+xr32~lumen7+mix1_arm64.deb",
-      "sha256": "0b308888ded25019364a73d473c0cc99c6ce8f9303d6256d4d5334b76322189a",
-      "bytes": 390224,
+      "file": "xr-monado-direct_25.0.0+xr32~lumen7+mix2_arm64.deb",
+      "sha256": "b914907d4385f67522e11613e263644c756a3db4cb74803b8db572fbff1acd5d",
+      "bytes": 393842,
       "component": "xr-monado",
-      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902"
+      "commit": "3179e66488ec0cc813f1cb24283231bac828dc44"
+    },
+    {
+      "layer": "board-mix",
+      "package": "xr-monado-native-runtime",
+      "version": "25.0.0+xr32~lumen7+mix2",
+      "architecture": "arm64",
+      "file": "xr-monado-native-runtime_25.0.0+xr32~lumen7+mix2_arm64.deb",
+      "sha256": "cd0b9a66eabec69987ab23f1f62473793979c6ae6da517051a0d9064a5452918",
+      "bytes": 418922,
+      "component": "xr-monado",
+      "commit": "3179e66488ec0cc813f1cb24283231bac828dc44"
     },
     {
       "layer": "board-mix",
       "package": "xr-runtime-passthrough",
-      "version": "25.0.0+xr32~lumen7+mix1",
+      "version": "25.0.0+xr32~lumen7+mix2",
       "architecture": "arm64",
-      "file": "xr-runtime-passthrough_25.0.0+xr32~lumen7+mix1_arm64.deb",
-      "sha256": "c2eed00624c2642dd12d78b2647458804d948deeba49f4f441903a852af191c8",
+      "file": "xr-runtime-passthrough_25.0.0+xr32~lumen7+mix2_arm64.deb",
+      "sha256": "b239ddb4145874ac324662c1f4c0540b986359b104f4ad634d05d92ce2810f5c",
       "bytes": 692410,
       "component": "xr-monado",
-      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902"
+      "commit": "3179e66488ec0cc813f1cb24283231bac828dc44"
     },
     {
       "layer": "board-mix",
@@ -523,35 +1125,35 @@
     {
       "layer": "core",
       "package": "xr-settings",
-      "version": "1.0.1+mix1",
+      "version": "1.0.2+mix1",
       "architecture": "arm64",
-      "file": "xr-settings_1.0.1+mix1_arm64.deb",
-      "sha256": "55bb870fdb7a0d93a57787285e7954e06bbdc46eaedfa9f7d5a0756ad6bc5ff0",
-      "bytes": 289518,
+      "file": "xr-settings_1.0.2+mix1_arm64.deb",
+      "sha256": "88373e14c3debf1da13f14d153db1cd97e29f58c32c9ff154e456c533ce6a6fb",
+      "bytes": 290570,
       "component": "xr-settings",
-      "commit": "79b015229795247d83826b7b7e9bcabd5815a199"
+      "commit": "168c1b31f14ad317ac005b2941ed8ff22ec7a9c6"
     },
     {
       "layer": "core",
       "package": "xr-shell",
-      "version": "0.3.28+lumen12+mix1",
+      "version": "0.3.28+lumen12+mix4",
       "architecture": "arm64",
-      "file": "xr-shell_0.3.28+lumen12+mix1_arm64.deb",
-      "sha256": "898986600ad9e9e3975f2341a501620ec8ffc2e720b53217ebf15bc30d4da8ee",
-      "bytes": 3511768,
+      "file": "xr-shell_0.3.28+lumen12+mix4_arm64.deb",
+      "sha256": "4eeb2605649cd8deeabf8f274858bb3b04e2b7d186f534937f3cc2f93601cbae",
+      "bytes": 3525478,
       "component": "vultra-compositor",
-      "commit": "d70b320cdf001e19d9773ca5f56e5797e2146608"
+      "commit": "4b2e5d69121260ef1a8dc1bdf5f1692ff11b6f6d"
     },
     {
       "layer": "board-mix",
       "package": "xr-shell-direct",
-      "version": "0.3.28+lumen12+mix1",
+      "version": "0.3.28+lumen12+mix4",
       "architecture": "arm64",
-      "file": "xr-shell-direct_0.3.28+lumen12+mix1_arm64.deb",
-      "sha256": "d9abaa88ada4c0b1c17138fc0ea584df914c24bb3b90c52878c49ba611905037",
-      "bytes": 3624450,
+      "file": "xr-shell-direct_0.3.28+lumen12+mix4_arm64.deb",
+      "sha256": "b19bc4577a4a81ce9b9022f971a59b6313b524585661328c3947fcefcfcfe842",
+      "bytes": 3644360,
       "component": "vultra-compositor",
-      "commit": "d70b320cdf001e19d9773ca5f56e5797e2146608"
+      "commit": "4b2e5d69121260ef1a8dc1bdf5f1692ff11b6f6d"
     },
     {
       "layer": "core",
@@ -611,13 +1213,33 @@
     {
       "layer": "core",
       "package": "xr-window-server",
-      "version": "0.1.17+lumen1+mix1",
+      "version": "0.1.17+lumen1+mix3",
       "architecture": "arm64",
-      "file": "xr-window-server_0.1.17+lumen1+mix1_arm64.deb",
-      "sha256": "44b685617c6dad260f04100bbd44b9aab6bbed5515bdeb243cf5c504513e3511",
-      "bytes": 1848042,
+      "file": "xr-window-server_0.1.17+lumen1+mix3_arm64.deb",
+      "sha256": "b3b59751fe15f30604c98d4ec89cf46d05333057920965ea108b2333f794739c",
+      "bytes": 1496168,
       "component": "xr-wayland",
-      "commit": "e4f48c4745d0a10afde58de854e983758b5e191b"
+      "commit": "ca48d673e9f5cd295841946252e597fa6491eab1"
+    },
+    {
+      "layer": "base",
+      "package": "xserver-common",
+      "version": "2:21.1.21-ok1",
+      "architecture": "all",
+      "file": "xserver-common_21.1.21-ok1_all.deb",
+      "sha256": "5dc96d25eba20c486ec9706c0d7ad901f1ae75c3176491335c6061a943caa3c8",
+      "bytes": 26816,
+      "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "xwayland",
+      "version": "2:24.1.12-1ok1",
+      "architecture": "arm64",
+      "file": "xwayland_24.1.12-1ok1_arm64.deb",
+      "sha256": "38db2313b616989b0a6b17fa1353e3afd4a43d9af46b5954938e38073f499cca",
+      "bytes": 782140,
+      "upstream": "openKylin 3.0"
     }
   ]
 }

@@ -94,6 +94,14 @@ def install(base, base_sha256, archives, stage, runtime, extra):
            '-o', 'Dir::Etc::sourceparts=-', '-o', 'APT::Sandbox::User=root',
            '-o', 'Acquire::Languages=none', '-o', 'Dpkg::Use-Pty=0']
     guest = ['chroot', '/target', '/usr/bin/env', 'DEBIAN_FRONTEND=noninteractive', 'LC_ALL=C']
+    # Previously assembled compact roots carry mawk's selected alternative
+    # without its public link. Package maintainer scripts call awk during unpack.
+    container(stage, runtime, [*guest, 'sh', '-eu', '-c', '''
+        if ! command -v awk >/dev/null; then
+            test -x /etc/alternatives/awk
+            ln -s /etc/alternatives/awk /usr/bin/awk
+        fi
+    '''], devices)
     container(stage, runtime, [*guest, *apt, 'update'], mounts + devices)
     container(stage, runtime, [*guest, *apt, '-y', '--no-install-recommends', 'install', *packages],
               mounts + devices)

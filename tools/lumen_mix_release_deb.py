@@ -71,6 +71,17 @@ def assemble(package, template, repo, recipe, entry, bins, out):
             executable = subprocess.check_output(
                 ['git', '-C', repo, 'ls-tree', revision, '--', member]).startswith(b'100755 ')
             path.chmod(0o755 if executable else 0o644)
+        if 'postinst' in recipe:
+            path = d / 'DEBIAN/postinst'
+            generated = path.read_bytes()
+            marker = b'# Automatically added by dh_'
+            # Keep the template's debhelper actions when adding the source hook.
+            offset = generated.index(marker)
+            script = source(repo, revision, recipe['postinst'])
+            if script.count(b'#DEBHELPER#') != 1:
+                raise ValueError('Expected one debhelper insertion point')
+            path.write_bytes(script.replace(b'#DEBHELPER#', generated[offset:].rstrip()))
+            path.chmod(0o755)
         for destination, f in bins.items():
             f = Path(f)
             if digest(f) != recipe['binaries'][destination]:
