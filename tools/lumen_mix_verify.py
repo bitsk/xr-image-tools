@@ -127,6 +127,9 @@ assert p('/usr/libexec/at-spi-bus-launcher').is_file()
 assert Atspi.Role.PUSH_BUTTON
 turnip = ctypes.CDLL('/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so')
 getattr(turnip, 'vk_icdGetInstanceProcAddr')
+direct = ctypes.CDLL('libvultra-direct.so')
+for symbol in ('vultra_direct_read_home', 'vultra_direct_recenter'):
+    getattr(direct, symbol)
 qsp = ctypes.CDLL('libxros-passthrough.so')
 for symbol in ['xros_qsp1_create','xros_qsp1_visible','xros_qsp1_prepare','xros_qsp1_destroy']:
     getattr(qsp, symbol)
@@ -183,7 +186,7 @@ def main():
     part.replace(target)
     receipt.update(rootfs={'file':target.name,'sha256':digest(target),'bytes':target.stat().st_size},
                    checks={'arm64_offline_apt':True,'dpkg_audit':True,'systemd_system':True,
-                           'elf_dependency_closure':14,'qsp1_loader_symbols':4,
+                           'elf_dependency_closure':14,'qsp1_loader_symbols':4,'direct_home_loader_symbols':2,
                            'node':'24.13.0','dsh':'0.2.2-rc.3','managed_plugins':5,
                            'ffmpeg_encoders':['h264_v4l2m2m','libx264'],
                            'private_tracking_and_calibration_required':True})

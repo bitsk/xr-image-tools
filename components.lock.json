@@ -53,7 +53,7 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "3179e66488ec0cc813f1cb24283231bac828dc44"
+      "commit": "c3a0a86516cd62c7e21538e9acfe35a2c17ad95a"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
@@ -146,7 +146,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "4b2e5d69121260ef1a8dc1bdf5f1692ff11b6f6d"
+      "commit": "88523252da71f80735853cce2cf78f8b4d4ef6b3"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
