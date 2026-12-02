@@ -3,22 +3,23 @@
   "packages": {
     "xr-dock": {
       "component": "xr-dock",
-      "commit": "837d55e4507b68d24daf14d7e8dc0039d61b66cf",
-      "template_sha256": "93eaa5d9559772f5b6bf292464f6fd7177315598bb8a14bfb5f9394fb374c367",
+      "commit": "0aacff0e57fa22c030d775bd70f3f59e7347e519",
+      "template_sha256": "2c55e958b9b4b7f033b56cc4845ef70311c29c709deef9c5380e16f6ffde39b9",
       "binaries": {
-        "/usr/bin/xr-dock": "0c361ade5197516f513baf9f4e3a763912affe5e0fb877ac217ea6e1d7117179"
+        "/usr/bin/xr-dock": "6c690c4de8df9d07fd92c9f3bcb8ba00d26fa6fb2d04aa294c39ee6186bbb0c6"
       },
-      "package_sha256": "2c55e958b9b4b7f033b56cc4845ef70311c29c709deef9c5380e16f6ffde39b9"
+      "package_sha256": "72c2c4c51c5b30112adbce473db1fbf84b4a15518ec6a84e8ee00e85330c29f3",
+      "depends": "libc6 (>= 2.43), libgcc-s1, xr-desktop-protocol-2, xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)"
     },
     "xr-system-ui": {
       "component": "xr-system-ui",
-      "commit": "c84c597ee861f81a6e8542969b20d4eed1ad0dbb",
-      "template_sha256": "846ed938b26b62ed20de67a07187cd7181bf20334ece6912abf573231d1eab9a",
+      "commit": "b2c62164364630ed69909325fdc0a881817b65f8",
+      "template_sha256": "1e4cac66cf7523428212064f6ea8cad9bcfb1446515005d634bdb9ed0ca06f68",
       "binaries": {
-        "/usr/bin/xr-system-ui": "d5ee30b8cd75aedb9bd9c1128dd671ee18a16ec274d845c0b31be5b250632b48"
+        "/usr/bin/xr-system-ui": "6d3e01785ee8f827b27295e63f45ee03b338c8e36d101b1b34d6362234161f44"
       },
-      "depends": "libc6 (>= 2.43), libgcc-s1, coreutils, xr-desktop-protocol-2, libglib2.0-bin, gsettings-desktop-schemas",
-      "package_sha256": "1e4cac66cf7523428212064f6ea8cad9bcfb1446515005d634bdb9ed0ca06f68",
+      "depends": "libc6 (>= 2.43), libgcc-s1, coreutils, xr-desktop-protocol-2, libglib2.0-bin, gsettings-desktop-schemas, xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)",
+      "package_sha256": "90dc9c22ce783840598b46cd368498b431c532da3b1618f587edda6ebc2b2a83",
       "sources": {
         "/usr/share/themes/XROS-Adwaita-dark/gtk-3.0/gtk.css": "portal/XROS-Adwaita-dark/gtk-3.0/gtk.css"
       },
@@ -47,22 +48,23 @@
     "xr-shell": {
       "component": "vultra-compositor",
       "commit": "88523252da71f80735853cce2cf78f8b4d4ef6b3",
-      "template_sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
+      "template_sha256": "9a685a65020e0022f9960fc59599f6810ad8c6b5fb75774b733682ff6b2500f0",
       "binaries": {
-        "/usr/bin/xr-shell": "4e3a25fd26717f2dcee3ad43d25247e9cd8a2c216cac747d081f5a45ccc12a98",
-        "/usr/bin/xr-shellctl": "0667096be645eb0a3b45c9927549263fe26215259c5e5c92dec2735841145bd1"
+        "/usr/bin/xr-shell": "60991803b1b1aa8edd22240756d6e1fdf65db40d81b64f9b4a77efd2a160ce40",
+        "/usr/bin/xr-shellctl": "fd96f709e711440c8a30a98a3a12316ece96e832d6625c46a498dacf75544f30"
       },
-      "package_sha256": "9a685a65020e0022f9960fc59599f6810ad8c6b5fb75774b733682ff6b2500f0"
+      "package_sha256": "03efc84d16f07db3ede6981f5def8c68b0522c9d5f1f3374e708571969d813f5",
+      "depends": "libc6 (>= 2.43), libgcc-s1, libvulkan1, libopenxr-loader1, xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)"
     },
     "xr-shell-direct": {
       "component": "vultra-compositor",
       "commit": "88523252da71f80735853cce2cf78f8b4d4ef6b3",
-      "template_sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
+      "template_sha256": "5a6b976a2f5d4a7cb2d21c9d6aa3bf3301235c041100a56b79260c74a1cf4953",
       "binaries": {
-        "/usr/bin/xr-shell-direct": "15246dceacb32e349a2e4efd9a866c052c66868c150edbd7cdb3bdaaa63f4817"
+        "/usr/bin/xr-shell-direct": "01e8f71cb50ecaf5fbf0b8bcc9923e11d1213afe3cb9cd82c1ec0b95bebf1bb0"
       },
-      "package_sha256": "5a6b976a2f5d4a7cb2d21c9d6aa3bf3301235c041100a56b79260c74a1cf4953",
-      "depends": "libc6, libgcc-s1, libvulkan1, xr-monado-direct (>= 25.0.0+xr32~lumen7+mix3)",
+      "package_sha256": "f46b3d2897748949e958db4dbd906c44d8df0ec873de18653cc24303490dff4e",
+      "depends": "libc6, libgcc-s1, libvulkan1, xr-monado-direct (>= 25.0.0+xr32~lumen7+mix3), xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)",
       "breaks": "xr-runtime-passthrough (<< 25.0.0+xr32~lumen4+mix2)"
     },
     "xr-runtime-passthrough": {
@@ -131,15 +133,35 @@
     },
     "xr-spatial-style-ukui": {
       "component": "xr-spatial-kit",
-      "commit": "64bd0e8f12f47ebbcea9f92c2f1b3641003d8d1a",
-      "template_sha256": "ebc7af7f954081da1298d766ef2c6f99441ab4e9baf27e3d52947b5449ea78a1",
+      "commit": "24e9d9178add06aa536f982fa940d5de2762c49e",
+      "template_sha256": "e59ba38aa05c1c670e158ff0152392b835929e24c4b38660d1faf4fde49320d9",
       "binaries": {},
       "sources": {
-        "/usr/share/xr/styles/ukui.json": "styles/ukui.json"
+        "/usr/share/xr/styles/ukui.json": "styles/ukui.json",
+        "/usr/share/icons/hicolor/scalable/apps/xr-app-slot-symbolic.svg": "art/controls/xr-app-slot-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-bluetooth-symbolic.svg": "art/controls/xr-bluetooth-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-clipboard-symbolic.svg": "art/controls/xr-clipboard-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-controllers-symbolic.svg": "art/controls/xr-controllers-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-cover-frame-symbolic.svg": "art/controls/xr-cover-frame-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-follow-symbolic.svg": "art/controls/xr-follow-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-keyboard-symbolic.svg": "art/controls/xr-keyboard-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-notifications-symbolic.svg": "art/controls/xr-notifications-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-passthrough-symbolic.svg": "art/controls/xr-passthrough-symbolic.svg",
+        "/usr/share/icons/hicolor/scalable/apps/xr-zhiwei-crystal-symbolic.svg": "art/controls/xr-zhiwei-crystal-symbolic.svg"
       },
-      "package_sha256": "e59ba38aa05c1c670e158ff0152392b835929e24c4b38660d1faf4fde49320d9",
+      "package_sha256": "63b08e942754b5730a073b573286f44a384d46c0074c5eb9d2ff588247e81a0c",
       "source_sha256": {
-        "/usr/share/xr/styles/ukui.json": "ff53a995708de7a63773bef936f6be5116286cbe52471a370822cd330eaaed95"
+        "/usr/share/xr/styles/ukui.json": "13c417545ebca5dd9a7a310d5d8e82d4b58e0af42be0b41a8090a3663ee9ca25",
+        "/usr/share/icons/hicolor/scalable/apps/xr-app-slot-symbolic.svg": "f73d29e1a5430331249b64e533ac0103d1f03a2d6a0f93324090c5008df7de8c",
+        "/usr/share/icons/hicolor/scalable/apps/xr-bluetooth-symbolic.svg": "4ece7ad6ffc84a4d84d8d7a1710e8417a412849dc6eb8305f85fa0d362839bb4",
+        "/usr/share/icons/hicolor/scalable/apps/xr-clipboard-symbolic.svg": "476108265d99b01ea8828704d12e9a5b809c8c411b90ae8b543c7b484662e3cf",
+        "/usr/share/icons/hicolor/scalable/apps/xr-controllers-symbolic.svg": "5fd52f5f2bff597132906e9dac199bd0b8157d921a89533baef5d3e4804ba39e",
+        "/usr/share/icons/hicolor/scalable/apps/xr-cover-frame-symbolic.svg": "2fb64499782703813bbd5d708c27a171ffd108b360d5c4ced2eab2d8fd428c32",
+        "/usr/share/icons/hicolor/scalable/apps/xr-follow-symbolic.svg": "d3ffeb94522980a262f110e5391bf4c975a40e1e550d84a578e68371a077a2e9",
+        "/usr/share/icons/hicolor/scalable/apps/xr-keyboard-symbolic.svg": "e24b3110187bd5691bbb40dfc43306d3210baa5c8d5305a1eae7e5d3b78eeda5",
+        "/usr/share/icons/hicolor/scalable/apps/xr-notifications-symbolic.svg": "9dd52e3b87cffd1ee10a7a9f71dbfc74cd4f1c7226c8e867be297534c8bd7238",
+        "/usr/share/icons/hicolor/scalable/apps/xr-passthrough-symbolic.svg": "b76a5ff321c3fc5643bd881b2c38374db7da7ba3e992780c94236cb33e3cf34c",
+        "/usr/share/icons/hicolor/scalable/apps/xr-zhiwei-crystal-symbolic.svg": "e1e4babe3ffbee0aa5ee20156ad5f943ada1fecb92d1a1c35977e5a5a70b2478"
       }
     },
     "openkylin-xr-appliance-profile": {
