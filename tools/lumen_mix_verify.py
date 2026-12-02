@@ -45,6 +45,8 @@ test "$(systemctl --root=/ get-default)" = multi-user.target
 test "$(systemctl --root=/ is-enabled xr-lumen-session.service)" = enabled
 test "$(systemctl --root=/ is-enabled display-manager.service)" = masked
 test -z "$(dpkg --audit)"
+verification=$(dpkg --verify xr-environment-aether xr-environment-qingkong)
+test -z "$verification"
 mkdir -p /tmp/empty-apt-parts
 : > /tmp/empty.list
 apt-get -o Dir::Etc::sourcelist=/tmp/empty.list -o Dir::Etc::sourceparts=/tmp/empty-apt-parts check

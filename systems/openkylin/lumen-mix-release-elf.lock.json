@@ -113,33 +113,6 @@
         "/usr/share/xr/debug/tools/replay-demonstration.py": "05ba7c656ed71aa1c6f28ad2f80eb810dbe8fdd2cb7dace9c6b172ec9a09c07b"
       }
     },
-    "xr-environment-aether": {
-      "component": "xr-environments",
-      "commit": "9b1fa84905e0a739c08b7352c0872ec54957a645",
-      "template_sha256": "da56962c08c886b86ad651b2008d7ccdc8553a743029c21eb842bd25715a1c84",
-      "binaries": {},
-      "sources": {
-        "/usr/share/xr/environments/xingye/cover.png": "environments/xingye/cover.png",
-        "/usr/share/xr/environments/xingye/environment.json": "environments/xingye/environment.json",
-        "/usr/share/xr/environments/xingye/theme.json": "environments/xingye/theme.json",
-        "/usr/share/xr/environments/xingye/xingye-360.png": "environments/xingye/xingye-360.png",
-        "/usr/share/xr/environments/liuxia/cover.png": "environments/liuxia/cover.png",
-        "/usr/share/xr/environments/liuxia/environment.json": "environments/liuxia/environment.json",
-        "/usr/share/xr/environments/liuxia/theme.json": "environments/liuxia/theme.json",
-        "/usr/share/xr/environments/liuxia/liuxia-360.png": "environments/liuxia/liuxia-360.png"
-      },
-      "package_sha256": "3eb7d926deccf7db14cd9230104199de5c5ecfd0102aa308f72efe46535736d0",
-      "source_sha256": {
-        "/usr/share/xr/environments/xingye/cover.png": "ceddf24d55e26bb5758c64239fb133866b211e9130ea00904ae330833dadcb68",
-        "/usr/share/xr/environments/xingye/environment.json": "b0de57cf3cbf355ff2675f871c3b4c77cf4c3a95a06cd2ed6b539883e31d5dae",
-        "/usr/share/xr/environments/xingye/theme.json": "e25bdf9be116de7bf7494cb8847717c7ad88cb0dcdefd7916e7d122b747b0214",
-        "/usr/share/xr/environments/xingye/xingye-360.png": "c2bbbf47a32b08e899519ba88e44bf98952770e5b8067460d8cfb73f0473e852",
-        "/usr/share/xr/environments/liuxia/cover.png": "4d54ab47dbd3c2d1cff1a78320c5fa606381d52c13b02a7c87e96cd32477649c",
-        "/usr/share/xr/environments/liuxia/environment.json": "da85125cc54291227f5c47cfd533c6f6f9c4d431e0a5546741ac1d3031391b32",
-        "/usr/share/xr/environments/liuxia/theme.json": "3f52cf4f221276befddee97887e4fa3a1d34db889c351a61a89a3badd7977e63",
-        "/usr/share/xr/environments/liuxia/liuxia-360.png": "57bff056a7c82600c719dabef9fea6b068b557689c46fd67ed4e5b5a4741de60"
-      }
-    },
     "xr-spatial-style-ukui": {
       "component": "xr-spatial-kit",
       "commit": "bc3d9b5c093230a5cc344a35b284c1d783e192da",
