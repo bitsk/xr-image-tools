@@ -60,7 +60,7 @@
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
-      "commit": "a64cff6cd47332874b829bbe5487650b6c51ca54"
+      "commit": "6b5650dcc312b4d827dc663a10fce830229e2548"
     },
     "xr-mesa": {
       "repository": "https://github.com/bitsk/xr-mesa",
@@ -72,7 +72,7 @@
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "e39fd16116826dd2a5371f6777806d56c2e6758d"
+      "commit": "75ab7fa33cf78abf12f1e78b01a5cfe41e7feb49"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
@@ -89,11 +89,11 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "f0c9e3073c8df0a2c825a5bfd0a15e062bc30a39"
+      "commit": "c84c597ee861f81a6e8542969b20d4eed1ad0dbb"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
-      "commit": "bc3d9b5c093230a5cc344a35b284c1d783e192da"
+      "commit": "64bd0e8f12f47ebbcea9f92c2f1b3641003d8d1a"
     },
     "xr-dock": {
       "repository": "https://github.com/bitsk/xr-dock",
@@ -121,7 +121,7 @@
     },
     "xr-protocols": {
       "repository": "https://github.com/bitsk/xr-protocols",
-      "commit": "b3623832cf5f2457b7320989fa0b9787c30aac21"
+      "commit": "a9f3ec030e147de3e88bb22d0eaf9caf8d5637a6"
     },
     "xr-input-avatars": {
       "repository": "https://github.com/bitsk/xr-input-avatars",
@@ -133,7 +133,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "a3b3f91cf80afacb62e9a816b05abbc997384918"
+      "commit": "acf350a55866a895078b1791b659ba5bc818925d"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
@@ -145,7 +145,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "04041de6bc89caf28259478c5807f35e00ebd696"
+      "commit": "035a33dfac9109e7fb87745004932546bea112be"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
@@ -153,7 +153,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "31f4b8c35f2e37b13b03e295ddde22673360a5d8"
+      "commit": "79b015229795247d83826b7b7e9bcabd5815a199"
     }
   }
 }
