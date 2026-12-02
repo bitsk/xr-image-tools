@@ -101,7 +101,7 @@
     },
     "xr-environments": {
       "repository": "https://github.com/bitsk/xr-environments",
-      "commit": "7ac764ac1f80a86108bbb5134b343718e48037e6"
+      "commit": "657bc6452ee061d076c721edbb849b3135bd9eec"
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
