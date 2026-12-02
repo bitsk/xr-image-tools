@@ -391,24 +391,24 @@
     {
       "layer": "core",
       "package": "xr-environment-aether",
-      "version": "1.0.2~lumen1",
+      "version": "1.0.3~lumen1",
       "architecture": "all",
-      "file": "xr-environment-aether_1.0.2~lumen1_all.deb",
-      "sha256": "810e89db772ee59c3a83ec5de82edd2cdb5ecb9d0dca28b033107618aea306a8",
-      "bytes": 8976202,
+      "file": "xr-environment-aether_1.0.3~lumen1_all.deb",
+      "sha256": "09481a0fbedf691407ace3a86cc44f6b8aa67c06dacab1e4dff3ef7dc7e2d1d3",
+      "bytes": 14636164,
       "component": "xr-environments",
-      "commit": "9eeecd0aa3f56f421578fbe234a84f448e5d5c64"
+      "commit": "b389818b2ed779e26efe109b9317f2c134bc7d7a"
     },
     {
       "layer": "core",
       "package": "xr-environment-qingkong",
-      "version": "1.0.2~lumen1",
+      "version": "1.0.3~lumen1",
       "architecture": "all",
-      "file": "xr-environment-qingkong_1.0.2~lumen1_all.deb",
-      "sha256": "6082ffada16e9e7549b64cc82b8d06fe8daacd98379760d8846bb3c31c691ebe",
-      "bytes": 8836116,
+      "file": "xr-environment-qingkong_1.0.3~lumen1_all.deb",
+      "sha256": "dc03b65d99702381c1177765db6b5b04386687ab764633b76bd344512a1341c7",
+      "bytes": 8836200,
       "component": "xr-environments",
-      "commit": "9eeecd0aa3f56f421578fbe234a84f448e5d5c64"
+      "commit": "b389818b2ed779e26efe109b9317f2c134bc7d7a"
     },
     {
       "layer": "board-mix",
