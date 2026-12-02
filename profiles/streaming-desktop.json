@@ -3,7 +3,12 @@
   "id": "streaming-desktop",
   "components": [
     "xr-spatial-kit",
-    "xr-shell",
+    "xr-protocols",
+    "xr-input-avatars",
+    "xr-agent-avatar",
+    "hyperspace-wm",
+    "xr-agxrui-bridge",
+    "vultra-compositor",
     "xr-environments",
     "xr-dock",
     "xr-system-ui",

@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import shlex
 import subprocess
+import tempfile
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -240,10 +241,30 @@ def main():
         if config.get('architecture'):
             component_env.setdefault('XR_CARGO_TARGET', 'aarch64-unknown-linux-gnu')
             component_env.setdefault('CARGO_BUILD_TARGET', 'aarch64-unknown-linux-gnu')
-        component_env['XR_CARGO_TARGET_DIR'] = str(out / 'cargo-target' / name)
+        if 'LUMEN_BUILD_ROOT' in component_env:
+            target = str(Path(component_env['LUMEN_BUILD_ROOT']).resolve() / 'target')
+            component_env.update(XR_CARGO_TARGET_DIR=target, CARGO_TARGET_DIR=target)
+        else:
+            component_env['XR_CARGO_TARGET_DIR'] = str(out / 'cargo-target' / name)
         repo = sources / name
         try:
             with (logs / (name + '.log')).open('w') as log:
+                if name == 'xr-wayland' and args.profile == 'streaming-desktop':
+                    # The component's preparer checks the upstream crate digest and
+                    # applies the patches from this exact source checkout.
+                    smithay = sources / 'smithay-0.7.0'
+                    if not smithay.exists():
+                        archive = component_env.get('SMITHAY_CRATE')
+                        if not archive:
+                            cache = Path(component_env.get('CARGO_HOME', Path.home() / '.cargo'))
+                            archive = next(cache.glob('registry/cache/*/smithay-0.7.0.crate'), None)
+                        if not archive:
+                            raise ValueError('Supply the locked upstream crate with SMITHAY_CRATE')
+                        with tempfile.TemporaryDirectory(dir=sources) as temporary:
+                            prepared = Path(temporary) / smithay.name
+                            command([repo / 'tools/prepare-smithay', archive, prepared],
+                                    stdout=log, stderr=subprocess.STDOUT)
+                            prepared.rename(smithay)
                 cargo_manifest = repo / recipe.get('cargo_manifest', 'Cargo.toml')
                 if config.get('cargo_fetch', False) and cargo_manifest.is_file():
                     command(['cargo', 'fetch', '--locked', '--manifest-path', cargo_manifest],
