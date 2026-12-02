@@ -36,6 +36,10 @@ def install(archive, expected, slot):
                             '--same-owner', '--same-permissions', '--acls', '--xattrs',
                             '--xattrs-include=*', '--delay-directory-restore', '-C', root,
                             '-f', '-'], stdin=stream, check=True)
+            # The archive's "." may carry the UID and mode of the build directory.
+            # Keep the installed root outside session-user control (OpenSSH StrictModes).
+            os.chown(root, 0, 0)
+            root.chmod(0o755)
             shell = root / 'usr/bin/xr-shell-direct'
             status = (root / 'var/lib/dpkg/status').read_text()
             if not os.access(shell, os.X_OK) or 'Architecture: arm64\n' not in status:

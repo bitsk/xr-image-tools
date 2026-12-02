@@ -1,5 +1,5 @@
 #!/bin/sh
-# PID 1: Debian fallback, explicit one-shot override, optional persistent default.
+# PID 1: select a validated osstore root and hand off to systemd.
 export PATH=/bin
 mount -t devtmpfs devtmpfs /dev
 mount -t proc proc /proc
@@ -54,15 +54,24 @@ steamos_root=/osstore/systems/steamos/rootfs
 openkylin_root=/osstore/systems/openkylin/rootfs
 selector=/osstore/boot/next-system
 default_selector=/osstore/boot/default-system
-selected=debian
-requested=debian
+# An installed native Lumen desktop can boot independently of legacy systems.
+if [ "$(cat "$openkylin_root/etc/a081-rootfs-id" 2>/dev/null)" = a081-openkylin-3.0-arm64 ] &&
+   [ -x "$openkylin_root/sbin/init" ] && [ -x "$openkylin_root/usr/bin/xr-shell-direct" ] &&
+   [ -f "$openkylin_root/usr/share/xr/lumen/mix/desktop.json" ]; then
+    fallback=openkylin
+    fallback_root=$openkylin_root
+elif [ "$(cat "$debian_root/etc/a081-rootfs-id" 2>/dev/null)" = a081-debian-trixie-arm64 ] &&
+     [ -x "$debian_root/sbin/init" ]; then
+    fallback=debian
+    fallback_root=$debian_root
+else
+    fail 'No usable default installation'
+fi
+selected=$fallback
+requested=$fallback
 selection_source=default
 reason=default
-root="$debian_root"
-
-# The verified Debian fallback must exist even for a requested optional root.
-[ "$(cat "$debian_root/etc/a081-rootfs-id" 2>/dev/null)" = a081-debian-trixie-arm64 ] || fail 'Debian fallback marker missing'
-[ -x "$debian_root/sbin/init" ] || fail 'Debian fallback systemd missing'
+root=$fallback_root
 if [ -e "$selector" ] || [ -L "$selector" ]; then
     selection_source=one-shot
     requested=invalid
@@ -70,12 +79,12 @@ if [ -e "$selector" ] || [ -L "$selector" ]; then
         requested=$(cat "$selector")
     fi
     # A one-shot always wins, including an invalid request. Consume it before
-    # checking the requested root; a failed override must go directly to Debian.
+    # checking the requested root; a failed override must use the validated fallback.
     if ! { rm -f "$selector" && sync; }; then
         selection_source=failed-one-shot
-        requested=debian
+        requested=$fallback
         reason=selector-consume-failed
-        echo 'A081: cannot consume next-system; using Debian' > /dev/kmsg
+        echo "A081: cannot consume next-system; using $fallback" > /dev/kmsg
     fi
 elif [ -e "$default_selector" ] || [ -L "$default_selector" ]; then
     selection_source=persistent-default
@@ -86,8 +95,11 @@ elif [ -e "$default_selector" ] || [ -L "$default_selector" ]; then
 fi
 if [ "$selection_source" != failed-one-shot ]; then
     case "$requested" in
-        steamos|openkylin)
-            if [ "$requested" = steamos ]; then
+        debian|steamos|openkylin)
+            if [ "$requested" = debian ]; then
+                candidate_root="$debian_root"
+                candidate_marker=a081-debian-trixie-arm64
+            elif [ "$requested" = steamos ]; then
                 candidate_root="$steamos_root"
                 candidate_marker=a081-steamos-arm64
             else
@@ -99,16 +111,11 @@ if [ "$selection_source" != failed-one-shot ]; then
                 selected="$requested"
                 root="$candidate_root"
                 reason="$selection_source"
+                if [ "$requested:$selection_source" = debian:one-shot ]; then reason=explicit-debian; fi
             else
                 reason="invalid-$requested-root"
-                echo "A081: $requested installation unavailable; using Debian" > /dev/kmsg
+                echo "A081: $requested installation unavailable; using $fallback" > /dev/kmsg
             fi
-            ;;
-        debian)
-            case "$selection_source" in
-                one-shot) reason=explicit-debian ;;
-                persistent-default) reason=persistent-default ;;
-            esac
             ;;
         *)
             if [ "$selection_source" = persistent-default ]; then
@@ -120,11 +127,11 @@ if [ "$selection_source" != failed-one-shot ]; then
     esac
 fi
 if ! mount --bind "$root" /newroot; then
-    [ "$selected" != debian ] || fail 'Debian root bind failed'
+    [ "$selected" != "$fallback" ] || fail 'Default root bind failed'
     reason="$selected-bind-failed"
-    selected=debian
-    root="$debian_root"
-    mount --bind "$root" /newroot || fail 'Debian fallback root bind failed'
+    selected=$fallback
+    root=$fallback_root
+    mount --bind "$root" /newroot || fail 'Fallback root bind failed'
 fi
 mkdir -p /newroot/osstore /newroot/run /newroot/dev /newroot/proc /newroot/sys
 mount --move /osstore /newroot/osstore || fail 'store move failed'
