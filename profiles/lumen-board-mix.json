@@ -43,7 +43,17 @@
     "xr-controller-worker-bionic",
     "xr-runtime-passthrough",
     "xr-debug-server",
-    "xr-debug-web"
+    "xr-debug-web",
+    "ffmpeg",
+    "brightnessctl",
+    "power-profiles-daemon",
+    "fcitx5",
+    "fcitx5-chinese-addons",
+    "xdg-desktop-portal",
+    "wireplumber",
+    "network-manager",
+    "bluez",
+    "upower"
   ],
   "vendor_bundles": []
 }

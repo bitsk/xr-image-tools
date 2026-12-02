@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "packages": {
+    "xr-dock": {
+      "component": "xr-dock",
+      "commit": "1babefbf85503a8eb819dc3abcc52d50b4012067",
+      "package_sha256": "d1df32780d660060b15fcc7e69568c91c37af3f4ad1e77d0eafc953c4efcbbe3",
+      "binaries": {
+        "/usr/bin/xr-dock": "995964a16971b8bd8818dcfa8a5fc45c9c29ed31156fd1e895d880bd3392d1dd"
+      },
+      "template_sha256": "2111bfc9e1b5cace93f5fd3929eccca5e474c4623bab0921b3a74d0c2f8613df"
+    },
+    "xr-system-ui": {
+      "component": "xr-system-ui",
+      "commit": "9ad18c6132cc3cfd26ccc6b83a77019aa8fc8492",
+      "package_sha256": "846ed938b26b62ed20de67a07187cd7181bf20334ece6912abf573231d1eab9a",
+      "binaries": {
+        "/usr/bin/xr-system-ui": "a599ddb9190622e093a0e9332a7e43cd04f888f306b93c561437f0375a76c4ce"
+      },
+      "template_sha256": "5229342dcc00fb4dafd50fa937c0f469790ec3f8ab1686cb79715319404d5f7a"
+    },
+    "xr-settings": {
+      "component": "xr-settings",
+      "commit": "bb9221fc7f7a140115f673dece5bb98190880bc3",
+      "package_sha256": "07bd2929dcd772e6d96de2534ab78163d0cbd1ffafbc2356026bb0e5abedd941",
+      "binaries": {
+        "/usr/bin/xr-settings": "2a8fe2a053bc8c00a6c3e209ab346598bda514db2e649f457e923aff20cb8688"
+      },
+      "template_sha256": "aa5bf26cc501be1a693ad63d1e8f80a403998c943b15c48663524d077b2f7793"
+    },
+    "xr-window-server": {
+      "component": "xr-wayland",
+      "commit": "e4f48c4745d0a10afde58de854e983758b5e191b",
+      "package_sha256": "44b685617c6dad260f04100bbd44b9aab6bbed5515bdeb243cf5c504513e3511",
+      "binaries": {
+        "/usr/bin/xr-window-server": "cd4a9fbfbe0eb17b51d8df95783dcb3f075e03f8aff66e45dd4da2e0b648b1de"
+      },
+      "template_sha256": "2fb8cf515b0580d9ebdef65c9d8ad1a933234b1b71368d09349988618252d833"
+    },
+    "xr-shell": {
+      "component": "vultra-compositor",
+      "commit": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359",
+      "package_sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
+      "binaries": {
+        "/usr/bin/xr-shell": "496ae41d497960eddc10afbcc5f283bdda62f81aad100b80ca737a54f67e5061",
+        "/usr/bin/xr-shellctl": "ed63ad6890b520e5ada750c10a41efd48cedb21811b9bda6a74d54255690b693"
+      },
+      "template_sha256": "ef085bfccdf1e01886bd3a09297f9f989cdf9af0aa27556397b98d6a7d025678"
+    },
+    "xr-shell-direct": {
+      "component": "vultra-compositor",
+      "commit": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359",
+      "package_sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
+      "binaries": {
+        "/usr/bin/xr-shell-direct": "ea11744e6bfd0ef758c21309a84d85d8e814e386931a56d76902654452c225d7"
+      },
+      "template_sha256": "e0c725856577c4394a2a45020a87fbaf90dc46956814ec183eb8b8a3381627d7"
+    },
+    "xr-runtime-passthrough": {
+      "component": "xr-monado",
+      "commit": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598",
+      "package_sha256": "31f900ef0abe1ed26dd7ea4dba5847f8a334e5cc04b4da6905c0127369585488",
+      "binaries": {
+        "/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so": "b9ab13618a2040f1af64be4b16d0e51ed4832a2736108109d7d7e314797068b4"
+      },
+      "template_sha256": "781d5bc5c50a4dd149b09fba9e25da1ae789c1d1a88e154d7470a2ccea0d5a29"
+    },
+    "xr-mesa-vulkan-drivers": {
+      "component": "xr-mesa",
+      "commit": "b82502dcce96c4dd51493f2094f140f0c143cae4",
+      "package_sha256": "8834016b2eb893423be8ee2eda1a6b9b4ee817e774ba431e0ec980fa2c454d96",
+      "binaries": {
+        "/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so": "bd5f9327371932dd6b717423f81e414b7129a48db8ab032e2a4fa49644b5f53c"
+      },
+      "template_sha256": "40d14a0c1edf85337b4e3243471c249375404a1a35d5613dd727fdc2e8a22e5f"
+    }
+  },
+  "diagnostics": {
+    "mesa": {
+      "input_sha256": "4f125efa9e023f8b598fc0734215ddfe8d4339cd73491ff36484f58e102a1d29",
+      "output_sha256": "bd5f9327371932dd6b717423f81e414b7129a48db8ab032e2a4fa49644b5f53c",
+      "old_build_id": "3120e7be93598cac5ffea39f7a10f0f65bc927cf",
+      "build_id": "7a8427f59f21dee5d85d6bed9f69c97db90334de",
+      "diagnostic_names": 22,
+      "preserved_sections": {
+        ".dynsym": "2d247eaa77270c9de95f7549ece5dde46581fd9f9f17c23582ab682d61122a84",
+        ".dynstr": "0b7f0304ba0dee48efd1c37988868079f3d79c09c18671c57eb567e8812a378f",
+        ".gnu.version": "34a0eb830df6890fa34a2b5fe339b560e4745aa608cf2241c7003e4264b407cf",
+        ".gnu.version_r": "68988645ae77e94b892420909a8c6be23340a0c9416f06b974a4a99ab2e40c2a",
+        ".rela.dyn": "42f33ee0a191a85af18d8ca9bfc0c8ab4df72f13db6315067f719034d178c3eb",
+        ".rela.plt": "0bd7656ea4c89f7f6945f4313840be5bfe796c680017a8d3894b6e6980ca7890",
+        ".plt": "911f42b21f584fa9593033ea268fe8e78d05ae0ddc17a25952dc19cdb6aa4b70",
+        ".text": "3c3c46bb178b062eaca2f9fa843f78a4c388f672ef8af19b451b40227a5f0970",
+        ".dynamic": "f86cd69b421b0fada6282c129751ade6556772e2dc0d16bafdf79548f36cbc7d",
+        ".got": "4fc77740052a43b4ee80040aad17a34faee3b862fc8377805ec4ac028e2775dd"
+      }
+    },
+    "qsp1": {
+      "input_sha256": "b12313087f861f00eeda30fff477391b5e30b2545e0374c42d470fe88782f056",
+      "output_sha256": "b9ab13618a2040f1af64be4b16d0e51ed4832a2736108109d7d7e314797068b4",
+      "old_build_id": "00bd556bf64f74f65731578bdc2bfac79819ee44",
+      "build_id": "964bfb56aa0c337334e22904a69bb188e35878f0",
+      "diagnostic_names": 8,
+      "preserved_sections": {
+        ".dynsym": "7552991c012bc6bce708444eb73a49206e463d043a6aaaf76439f4c6490dfb17",
+        ".dynstr": "578e128e325cb9605cca6878ef527b6de5fb7c12f8559c0042ba805b9c169cae",
+        ".gnu.version": "f424a698b974c75ab70694ed93c52c2474a421bb09e9bf126062a45b088f5c95",
+        ".gnu.version_r": "819df36fcd1942a1e17e00973cec4c6b6824bb44eaae9eb3bde28ed93840ea0b",
+        ".rela.dyn": "f7cb2bcd14d6d969859e370ba2029e007601b85702e21db18d49449587d276ca",
+        ".rela.plt": "686acf597fd93e5be65072894fa4811ad4d902c224c3f3bf857e2000e3d015f4",
+        ".plt": "a03f78e10a0ebc243342bb09ac548731197a4bfc4fa93d3cd6c1b78cb23e3e39",
+        ".text": "9bb5a42e75f571154ec16c611fb47dece6db144108e4ebafe87bc552a46878a8",
+        ".dynamic": "77e5054533ea0eaf7b5cbb1617b0588096a06371e01946e96c5cef49f05b8270",
+        ".got": "c1bc57753a88af361cc9a962e6843709a2b351de54a99d8e807f4c33a4a8c582"
+      }
+    }
+  }
+}

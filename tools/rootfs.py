@@ -18,7 +18,10 @@ def key(s):
  return s
 integration_default=r.parent/'openkylin-xr-integration'
 if not integration_default.is_dir():integration_default=Path('/usr/lib/xr/openkylin-xr-integration')
-p=argparse.ArgumentParser();p.add_argument('--integration-root',type=Path,default=integration_default);p.add_argument('command',choices=['plan','prepare','assemble']);p.add_argument('--system',required=True,type=key);p.add_argument('--device',type=key);p.add_argument('--architecture',choices=['amd64','arm64','riscv64']);p.add_argument('--profile',type=key);p.add_argument('--source',help='prepare: mirror URL or existing source archive');p.add_argument('--base-archive',type=Path);p.add_argument('--artifacts',type=Path,help='JSON list of {source, destination, sha256} local artifacts');p.add_argument('--package-manifest',type=Path,help='Exact Git/deb manifest produced by xr-build-components');p.add_argument('--vendor-cache',type=Path,help='Verified cache downloaded with tools/vendor.py');p.add_argument('--output',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--integration-root',type=Path,default=integration_default);p.add_argument('command',choices=['plan','prepare','assemble']);p.add_argument('--system',required=True,type=key);p.add_argument('--device',type=key);p.add_argument('--architecture',choices=['amd64','arm64','riscv64']);p.add_argument('--profile',type=key);p.add_argument('--source',help='prepare: mirror URL or existing source archive');p.add_argument('--base-archive',type=Path);p.add_argument('--artifacts',type=Path,help='JSON list of {source, destination, sha256} local artifacts');p.add_argument('--package-manifest',type=Path,help='Exact Git/deb manifest produced by xr-build-components');p.add_argument('--vendor-cache',type=Path,help='Verified cache downloaded with tools/vendor.py');p.add_argument('--output',type=Path)
+p.add_argument('--apt-archives', type=Path, help='MIX: verified keys, release digests and layers of signed local APT sources')
+p.add_argument('--base-sha256', help='MIX: expected digest of the prepared ARM64 system base')
+a=p.parse_args()
 adapter_path=r/'systems'/a.system
 adapter=load(adapter_path/'adapter.json')
 profile = resolve_profile(r/'profiles', a.profile)[0] if a.profile else None
@@ -50,6 +53,13 @@ manifest['profile_sha256']=profile_hash
 if virtual:manifest['vendor_requirements']={'bundles':[]}
 if a.command=='plan':print(json.dumps(manifest,indent=2,ensure_ascii=False));sys.exit(0)
 if a.output is None or a.output.exists() or a.output.is_symlink():p.error('Choose a new output directory')
+if a.apt_archives:
+ if a.command != 'assemble' or profile_id != 'lumen-board-mix' or not a.base_archive or not a.base_sha256:
+  p.error('Use signed APT assembly with the MIX profile, prepared base and base SHA-256')
+ subprocess.run([sys.executable, r/'tools/lumen_mix_image.py', '--base', a.base_archive,
+                 '--base-sha256', a.base_sha256, '--archives', a.apt_archives,
+                 '--stage', a.output], check=True)
+ sys.exit(0)
 if a.command=='prepare':
  if not a.source:p.error('prepare requires --source')
  substitutions={'output':str(a.output.resolve()),'source':a.source}

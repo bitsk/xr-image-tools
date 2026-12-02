@@ -164,7 +164,8 @@
         "openkylin-xr-steamvr",
         "openkylin-xr-hands",
         "openkylin-xr-native",
-        "rvvr-saberv"
+        "rvvr-saberv",
+        "openkylin-xr-appliance-profile"
       ],
       "local_path": "openkylin-xr-integration"
     },

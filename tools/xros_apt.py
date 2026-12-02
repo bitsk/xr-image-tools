@@ -98,6 +98,10 @@ def populate(root, lock, manifests, signer, base_packages):
             packages[key] = dict(info, file=str(rel), layer='base', upstream=pin['upstream'])
     if not packages:
         raise ValueError('No selected packages in these receipts')
+    publish(root, lock, packages, signer, source_hash, recipe_hash)
+
+
+def publish(root, lock, packages, signer, source_hash, recipe_hash):
     dist = root / 'dists' / lock['suite']
     for layer in lock['layers']:
         pool = Path('pool') / layer
@@ -132,9 +136,42 @@ def populate(root, lock, manifests, signer, base_packages):
                         '--output', root / 'repo.lock.json.asc', lock_file], check=True)
 
 
+def mix_snapshot(root, paths, signer):
+    lock = read(ROOT / 'repo.lock.json')
+    lock['architectures'] = ['arm64']
+    lock['layers'] = {k: dict(v, architectures=['arm64']) for k,v in lock['layers'].items()
+                      if k in ('core', 'board-mix', 'base')}
+    lock['external_base_packages'] = []
+    components = read(ROOT / 'components.lock.json')['components']
+    packages = {}
+    for row in read(ROOT / 'systems/openkylin/lumen-mix-packages.lock.json')['packages']:
+        name = row['package']
+        src = Path(paths[name])
+        filename = row['file']
+        if src.is_symlink() or not src.is_file() or Path(filename).name != filename:
+            raise ValueError('Invalid locked package input: ' + name)
+        fields = ('package', 'version', 'architecture', 'file', 'sha256', 'bytes')
+        if package_info(src) != {field: row[field] for field in fields}:
+            raise ValueError('Package differs from the MIX snapshot: ' + name)
+        component = row.get('component')
+        if component and components[component]['commit'] != row['commit']:
+            raise ValueError('Producer revision differs from the image lock: ' + name)
+        rel = Path('pool') / row['layer'] / filename
+        if row['layer'] not in lock['layers'] or row['architecture'] not in ('arm64','all'):
+            raise ValueError('Package is outside the MIX matrix: ' + name)
+        dest = root / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+        packages[(row['layer'], name, row['version'], row['architecture'])] = dict(row, file=str(rel))
+    publish(root, lock, packages, signer, digest(ROOT/'components.lock.json'), digest(ROOT/'build-recipes.json'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest', required=True, action='append', type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--manifest', action='append', type=Path)
+    inputs.add_argument('--mix-packages', type=Path,
+                        help='Per-package local paths for the pinned ARM64 MIX appliance')
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--base-packages', type=Path, help='Directory containing the pinned external base packages')
     parser.add_argument('--signing-key', help='GPG identity for InRelease')
@@ -145,7 +182,12 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         stage = Path(temp) / 'archive'
         stage.mkdir()
-        populate(stage, read(ROOT / 'repo.lock.json'), args.manifest, args.signing_key, args.base_packages)
+        if args.mix_packages:
+            if not args.signing_key:
+                parser.error('The cold-boot MIX appliance requires a signed archive')
+            mix_snapshot(stage, read(args.mix_packages), args.signing_key)
+        else:
+            populate(stage, read(ROOT / 'repo.lock.json'), args.manifest, args.signing_key, args.base_packages)
         stage.rename(args.output)
 
 

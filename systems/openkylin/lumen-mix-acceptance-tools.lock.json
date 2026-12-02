@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "component": "xr-debug-console",
+  "packaged_commit": "e538494c0e19f5d2073ed071074ee3878838c240",
+  "demonstration_commit": "17ce9b61126b9036d3d98a934a5c074e6feece4d",
+  "demonstration_path": "tools/replay-demonstration.py",
+  "sha256": "a77ce8fd7743e82559cd9804eb86d5461dcbf1ec468927c6f0c92a2bb90783cd",
+  "installed_in_release_packages": false,
+  "changed_paths_since_package_build": [
+    "tools/replay-demonstration.py"
+  ]
+}
