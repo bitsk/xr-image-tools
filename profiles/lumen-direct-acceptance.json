@@ -8,6 +8,7 @@
     "xr-agent-avatar",
     "hyperspace-wm",
     "xr-agxrui-bridge",
+    "xr-synapse",
     "xr-agent-dsh",
     "vultra-compositor",
     "xr-environments",
@@ -24,7 +25,8 @@
     "xr-environment-aether",
     "xr-environment-qingkong",
     "xr-agxrui-bridge",
-    "xr-agent-dsh"
+    "xr-agent-dsh",
+    "xr-synapse"
   ],
   "automatic_service_enable": false,
   "automatic_device_install": false,

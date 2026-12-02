@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Build distribution packages from exact, independently owned Git snapshots."""
 import argparse
+from email.parser import Parser
 import gzip
+import fcntl
+import time
 import hashlib
 import json
 import os
@@ -75,9 +78,41 @@ def audit_project_headers(repo, sources, prefix, lock, required=()):
     return observed
 
 
+def clean_output(out, days, apply):
+    receipt_file = out / 'build-manifest.json'
+    receipt = read(receipt_file)
+    if days < 0 or not receipt.get('components') or not receipt.get('recipes_sha256'):
+        raise ValueError('Expected a component build manifest and a nonnegative age')
+    if (out / '.xr-keep').exists() or time.time() - receipt_file.stat().st_mtime < days * 86400:
+        return
+    sources = out / 'sources'
+    for name in ('sources', 'sysroot', 'component-build', 'cargo-target', 'cmake', 'vendor-packages', 'logs'):
+        path = out / name
+        if not path.is_dir() or path.is_symlink() or any(path.rglob('.xr-keep')):
+            continue
+        if name != 'sources' and any(path.rglob('.git')):
+            continue
+        if name == 'sources':
+            dirty = False
+            for repo in sources.iterdir():
+                if not (repo / '.git').exists():
+                    continue
+                head = subprocess.check_output(['git', '-C', repo, 'rev-parse', 'HEAD'], text=True).strip()
+                state = subprocess.check_output(['git', '-C', repo, 'status', '--porcelain'], text=True)
+                if head != receipt['components'].get(repo.name, {}).get('commit') or state:
+                    dirty = True
+                    break
+            if dirty:
+                print('Keeping sources with local changes')
+                continue
+        print(('Removing ' if apply else 'Would remove ') + name)
+        if apply:
+            shutil.rmtree(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index'])
+    parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index', 'cleanup'])
     parser.add_argument('--profile', default='vr-hands')
     parser.add_argument('--architecture', choices=['amd64', 'arm64', 'riscv64'])
     parser.add_argument('--output', type=Path, required=True)
@@ -89,7 +124,19 @@ def main():
     parser.add_argument('--builder-commit', help='Exact builder source commit when running an installed tool')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--keep-going', action='store_true', help='Collect independent package build failures')
+    parser.add_argument('--older-than-days', type=int, default=0)
+    parser.add_argument('--apply', action='store_true')
     args = parser.parse_args()
+    if args.command == 'cleanup':
+        if args.output.is_symlink():
+            parser.error('Expected a build directory')
+        fd = os.open(args.output, os.O_DIRECTORY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            clean_output(args.output, args.older_than_days, args.apply)
+        finally:
+            os.close(fd)
+        return
     if not args.profile or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in args.profile):
         parser.error('Invalid profile identifier')
     lock = read(ROOT / 'components.lock.json')
@@ -133,6 +180,9 @@ def main():
     if args.command != 'index' and out.exists() and not args.resume:
         parser.error('Choose a new output directory, or explicitly resume the same locked build')
     out.mkdir(parents=True, exist_ok=True)
+    if args.command != 'index':
+        lock_fd = os.open(out, os.O_DIRECTORY)
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     receipt = dict(schema=1, profile=args.profile,
                    profile_sha256=profile_hash, architecture=arch,
                    component_lock_sha256=digest(ROOT / 'components.lock.json'),
@@ -365,15 +415,27 @@ def main():
                                 argv += ['--upstream-repo', component_env['XR_MESA_UPSTREAM_CACHE']]
                             command(argv, env=component_env, stdout=log, stderr=subprocess.STDOUT)
                     builds = [source / p for p in recipe.get('directories', ['.'])]
-                    for work in builds:
-                        argv = ['dpkg-buildpackage', '-b', '-us', '-uc']
+                    for step, work in enumerate(builds):
+                        changes = logs / (name + '-' + str(step) + '.changes')
+                        argv = ['dpkg-buildpackage', '-b', '-us', '-uc', '--changes-file=' + str(changes)]
                         if config.get('architecture'):
                             argv.append('-a' + config['architecture'])
                         if config.get('external_dependency_check') == 'explicit-cross-sysroot':
                             argv.append('-d')
                         command(argv, cwd=work, env=component_env, stdout=log, stderr=subprocess.STDOUT)
-                        for item in work.parent.glob('*.deb'):
+                        uploads = Parser().parsestr(changes.read_text())['Checksums-Sha256']
+                        for row in uploads.splitlines():
+                            if not row.strip():
+                                continue
+                            checksum, size, filename = row.split()
+                            if not filename.endswith('.deb'):
+                                continue
+                            if Path(filename).name != filename:
+                                raise ValueError('Invalid package path in changes file')
+                            item = work.parent / filename
                             info = package_info(item)
+                            if info['sha256'] != checksum or info['bytes'] != int(size):
+                                raise ValueError('Build output differs from changes file: ' + filename)
                             destination = packages / item.name
                             if destination.exists() and digest(destination) != info['sha256']:
                                 raise ValueError('Conflicting package payload: ' + item.name)

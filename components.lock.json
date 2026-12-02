@@ -52,11 +52,11 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "eff3a08df21a9fc15ab86370f979851f886ce3ed"
+      "commit": "c9d603e7b7f81cde29992232a8367f0fa1df7a20"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "c984c3ae89f0d5fbc1a705aa577cb94d324a6fd0"
+      "commit": "91045268f7b3bda34355a9ad40e3b961a9156c81"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -121,7 +121,7 @@
     },
     "xr-protocols": {
       "repository": "https://github.com/bitsk/xr-protocols",
-      "commit": "f0ff4e04d5715b57d20dbdc61ab043e91aa1fa7c"
+      "commit": "e81e42bdbdcb5c8058bf4913256d49815ab025c9"
     },
     "xr-input-avatars": {
       "repository": "https://github.com/bitsk/xr-input-avatars",
@@ -133,23 +133,23 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "95347564b58dc518cd717dce674520bb43956cde"
+      "commit": "c7aac01c1b4f6a30ec573101b1500bed945861a5"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
-      "commit": "118320ca125e4ba92289e6f2fde77a8b344e513c"
+      "commit": "b125c9a3a571a3cf9ed3e5ded388c12b49243cf4"
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "c0b7f0d09eff8366d7574bea646cc16ea02c0c62"
+      "commit": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "b94144e09facee86b7de12c21164614ca6e6ccfe"
+      "commit": "97c3d4f1767c8cd26c585d4cfe346e295f3b935c"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
-      "commit": "1ae4a2850c014cf2c9e7896c70bc085757182065"
+      "commit": "8f12462cf1177d521762c9c2d2ad48312c0995b7"
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
