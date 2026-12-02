@@ -540,7 +540,7 @@
       "sha256": "bd4bbc7b7a884ee7e375b978d54e7b48d256549fa0724877f733aaa72222aa92",
       "bytes": 3494936,
       "component": "vultra-compositor",
-      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e"
+      "commit": "c1586d9bea4523a6c6e62237820987115d5b65a2"
     },
     {
       "layer": "board-mix",
@@ -548,10 +548,10 @@
       "version": "0.3.28+lumen7+mix2",
       "architecture": "arm64",
       "file": "xr-shell-direct_0.3.28+lumen7+mix2_arm64.deb",
-      "sha256": "448a28332edf680db7b610f6ff6c4623cc50e103c0e209dcfd57ee429b5f8b3f",
-      "bytes": 3560364,
+      "sha256": "1a05e05cecd7be131c58cb8c63ef9e362b83f82304f6e35f59e56d12b9a775ce",
+      "bytes": 3563734,
       "component": "vultra-compositor",
-      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e"
+      "commit": "c1586d9bea4523a6c6e62237820987115d5b65a2"
     },
     {
       "layer": "core",

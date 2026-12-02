@@ -145,7 +145,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e"
+      "commit": "c1586d9bea4523a6c6e62237820987115d5b65a2"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
