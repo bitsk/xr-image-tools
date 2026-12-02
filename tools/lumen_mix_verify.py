@@ -98,6 +98,29 @@ qsp = ctypes.CDLL('libxros-passthrough.so')
 for symbol in ['xros_qsp1_create','xros_qsp1_visible','xros_qsp1_prepare','xros_qsp1_destroy']:
     getattr(qsp, symbol)
 files=[p('/usr/bin')/s for s in ('xr-shell-direct','xr-shell','xr-shellctl','xr-window-server',
+# GTK asks GIO for MIME information before loading icons from the configured theme.
+import gi
+gi.require_version('GdkPixbuf', '2.0')
+gi.require_version('Atspi', '2.0')
+from gi.repository import Atspi, GdkPixbuf, Gio
+svg = '/usr/share/icons/Adwaita/scalable/status/image-missing.svg'
+assert Gio.content_type_guess(svg, None)[0] == 'image/svg+xml'
+assert 'svg' in {f.get_name() for f in GdkPixbuf.Pixbuf.get_formats()}
+# The default GdkPixbuf decoder launches a nested glycin/bwrap sandbox on
+# the headset. The image-builder container can check the actual SVG contents
+# and installed rendering library without spawning that nested sandbox.
+rsvg = ctypes.CDLL('librsvg-2.so.2')
+rsvg.rsvg_handle_new_from_file.argtypes = [ctypes.c_char_p, ctypes.c_void_p]
+rsvg.rsvg_handle_new_from_file.restype = ctypes.c_void_p
+rsvg.rsvg_handle_get_pixbuf.argtypes = [ctypes.c_void_p]
+rsvg.rsvg_handle_get_pixbuf.restype = ctypes.c_void_p
+handle = rsvg.rsvg_handle_new_from_file(svg.encode(), None)
+assert handle and rsvg.rsvg_handle_get_pixbuf(handle)
+schemas = Gio.SettingsSchemaSource.get_default()
+assert schemas.lookup('org.mate.pluma', True) is not None
+assert p('/usr/share/dbus-1/services/org.a11y.Bus.service').is_file()
+assert p('/usr/libexec/at-spi-bus-launcher').is_file()
+assert Atspi.Role.PUSH_BUTTON
        'xr-system-ui','xr-dock','xr-agxrui-bridge','xr-synapse','xr-settings','xr-files','xr-cinema','xr-debug-server')]
 files.extend([p('/usr/lib/aarch64-linux-gnu/libvultra-direct.so'),
               p('/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so')])
