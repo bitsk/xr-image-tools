@@ -61,7 +61,7 @@
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
-      "commit": "7d8149fae72fc2d7f2950c6406afb8b206baaea2"
+      "commit": "8c76b3bb14716be5b07d78f3eb355dcc0c2b44b0"
     },
     "xr-mesa": {
       "repository": "https://github.com/bitsk/xr-mesa",

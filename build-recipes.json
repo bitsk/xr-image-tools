@@ -145,6 +145,16 @@
     }
   },
   "profile_recipes": {
+    "lumen-board-mix": {
+      "xr-debug-console": {
+        "kind": "debian",
+        "cargo_manifest": "backend/Cargo.toml",
+        "required_compiler_headers": [
+          "xr/device/passthrough-capture.hpp",
+          "xr/device/camera-preview.hpp"
+        ]
+      }
+    },
     "vr700-simulated": {
       "xr-monado": {
         "kind": "cmake-runtime",

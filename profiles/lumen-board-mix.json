@@ -45,6 +45,7 @@
     "xr-runtime-passthrough",
     "xr-debug-server",
     "xr-debug-web",
+    "xr-debug-video",
     "ffmpeg",
     "brightnessctl",
     "power-profiles-daemon",
