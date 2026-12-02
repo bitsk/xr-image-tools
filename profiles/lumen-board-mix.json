@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "lumen-board-mix",
+  "extends": "lumen-core-generic",
+  "device": "a081",
+  "architectures": [
+    "arm64"
+  ],
+  "components": [
+    "xr-kernel",
+    "xr-mesa",
+    "xr-vendor-assets",
+    "xr-hexagonrpc",
+    "xr-device-io",
+    "xr-head-tracking",
+    "xr-controller-tracking",
+    "xr-monado",
+    "openkylin-xr-integration"
+  ],
+  "packages": [
+    "xr-shell-direct",
+    "xr-session-manager",
+    "linux-image-xr-arm64",
+    "openkylin-xr-defaults",
+    "xr-monado-direct",
+    "xr-mesa-vulkan-drivers",
+    "xr-device-tools",
+    "xr-head-tracking",
+    "xr-head-tracking-tools",
+    "xr-controller-tools",
+    "xr-hexagonrpc-daemon",
+    "firmware-xr-a081",
+    "firmware-xr-a081-tracking",
+    "xr-vendor-a081-controller",
+    "xr-vendor-a081-dsp-host"
+  ],
+  "vendor_bundles": []
+}

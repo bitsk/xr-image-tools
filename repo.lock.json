@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "suite": "lumen",
+  "architectures": ["amd64", "arm64", "riscv64"],
+  "layers": {
+    "core": {"profile": "lumen-core-generic", "architectures": ["amd64", "arm64", "riscv64"]},
+    "board-mix": {"profile": "lumen-board-mix", "architectures": ["arm64"]},
+    "board-vr700": {"profile": "lumen-board-vr700", "architectures": ["arm64"]},
+    "dev-qemu": {"profile": "lumen-dev-qemu", "architectures": ["amd64", "arm64", "riscv64"]}
+  },
+  "packages": []
+}

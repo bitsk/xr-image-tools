@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Prepare a pinned openKylin ARM64 base without accessing a device."""
+"""Prepare a pinned openKylin base without accessing a device."""
 import argparse
 import hashlib
 import json
@@ -20,7 +20,7 @@ def digest(path):
     return h.hexdigest()
 
 
-def identity(archive):
+def identity(archive, architecture="arm64"):
     with tarfile.open(archive) as tf:
         members = {m.name.removeprefix('./'): m for m in tf}
         release = members.get('usr/lib/os-release') or members.get('etc/os-release')
@@ -35,8 +35,8 @@ def identity(archive):
             raise ValueError('Base archive lacks dpkg status')
         packages = tf.extractfile(status).read().decode()
         core = [s for s in packages.split('\n\n') if s.startswith('Package: libc6\n')]
-        if not any('\nArchitecture: arm64\n' in s for s in core):
-            raise ValueError('Expected native arm64 libc6')
+        if not any(('Architecture: ' + architecture) in s.splitlines() and 'Status: install ok installed' in s.splitlines() for s in core):
+            raise ValueError('Expected installed ' + architecture + ' libc6')
         return fields
 
 
@@ -86,6 +86,7 @@ def main():
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--source', required=True, type=Path)
     p.add_argument('--sha256')
+    p.add_argument('--architecture', choices=['amd64','arm64','riscv64'], default='arm64')
     a = p.parse_args()
     a.output = a.output.resolve()
     a.source = a.source.resolve()
@@ -111,8 +112,8 @@ def main():
                             str(a.output / 'filesystem.squashfs')], stdout=target, check=True)
     else:
         shutil.copyfile(a.source, archive)
-    release = identity(archive)
-    result = {'system': 'openkylin', 'version': '3.0', 'architecture': 'arm64',
+    release = identity(archive, a.architecture)
+    result = {'system': 'openkylin', 'version': '3.0', 'architecture': a.architecture,
               'source_format': 'iso9660' if iso else 'tar', 'source_sha256': expected.lower(),
               'base_sha256': digest(archive), 'os_release': release,
               'stage': 'official live filesystem; board configuration required',

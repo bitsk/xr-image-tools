@@ -10,7 +10,7 @@ Vcs-Browser: https://github.com/bitsk/xr-image-tools
 
 Package: xr-image-builder
 Architecture: all
-Depends: ${misc:Depends}, python3, dpkg-dev, git, debootstrap, xz-utils, zstd, tar, squashfs-tools-ng, xorriso, openkylin-xr-defaults
+Depends: ${misc:Depends}, python3, dpkg-dev, apt-utils, gpg, git, debootstrap, xz-utils, zstd, tar, squashfs-tools-ng, xorriso, openkylin-xr-defaults
 Description: XR multi-system image preparation and composition tools
  Independently maintained XR component for openKylin integration.
 
@@ -23,3 +23,9 @@ Replaces: xr-image-builder (<= 0.1.12)
 Description: Native OpenXR scene session and private desktop components
  Runs Rust XR Shell in an already selected native runtime, with isolated
  Wayland and input-method components and ordered scene resource cleanup.
+
+Package: xros-qemu-guest
+Architecture: all
+Depends: ${misc:Depends}, mesa-vulkan-drivers, libopenxr-loader1, qemu-guest-agent
+Description: virtual GPU and guest tools for the Lumen QEMU profile
+ Selects guest userspace graphics drivers and the QEMU management agent.

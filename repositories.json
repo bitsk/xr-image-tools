@@ -38,7 +38,11 @@
       ],
       "binary_packages": [
         "xr-monado-steamvr-driver",
-        "xr-native-interop"
+        "xr-native-interop",
+        "xr-runtime-passthrough",
+        "xr-monado-native-runtime",
+        "xr-monado-native-service",
+        "xr-monado-direct"
       ],
       "local_path": "xr-monado"
     },
@@ -105,7 +109,9 @@
         "xr-session-manager"
       ],
       "binary_packages": [
-        "xr-session-manager"
+        "xr-session-manager",
+        "xr-diagnostic-tools",
+        "xr-lumen-session"
       ],
       "local_path": "xr-session-manager"
     },
@@ -171,7 +177,8 @@
       ],
       "binary_packages": [
         "xr-image-builder",
-        "xr-shell-session"
+        "xr-shell-session",
+        "xros-qemu-guest"
       ],
       "local_path": "xr-image-tools"
     },
@@ -318,40 +325,62 @@
       "repository": "xr-input-avatars",
       "url": "https://github.com/bitsk/xr-input-avatars",
       "maintenance": "component",
-      "source_packages": [],
-      "binary_packages": [],
+      "source_packages": [
+        "xr-input-avatars"
+      ],
+      "binary_packages": [
+        "librust-xr-input-avatars-dev"
+      ],
       "local_path": "xr-input-avatars"
     },
     {
       "repository": "xr-agent-avatar",
       "url": "https://github.com/bitsk/xr-agent-avatar",
       "maintenance": "component",
-      "source_packages": [],
-      "binary_packages": [],
+      "source_packages": [
+        "xr-agent-avatar"
+      ],
+      "binary_packages": [
+        "librust-xr-agent-avatar-dev"
+      ],
       "local_path": "xr-agent-avatar"
     },
     {
       "repository": "hyperspace-wm",
       "url": "https://github.com/bitsk/hyperspace-wm",
       "maintenance": "component",
-      "source_packages": [],
-      "binary_packages": [],
+      "source_packages": [
+        "hyperspace-wm"
+      ],
+      "binary_packages": [
+        "librust-hyperspace-scene-dev",
+        "librust-xr-shell-raster-dev",
+        "librust-hyperspace-wm-dev"
+      ],
       "local_path": "hyperspace-wm"
     },
     {
       "repository": "xr-agxrui-bridge",
       "url": "https://github.com/bitsk/xr-agxrui-bridge",
       "maintenance": "component",
-      "source_packages": [],
-      "binary_packages": [],
+      "source_packages": [
+        "xr-agxrui-bridge"
+      ],
+      "binary_packages": [
+        "xr-agxrui-bridge"
+      ],
       "local_path": "xr-agxrui-bridge"
     },
     {
       "repository": "xr-agent-dsh",
       "url": "https://github.com/bitsk/xr-agent-dsh",
       "maintenance": "component",
-      "source_packages": [],
-      "binary_packages": [],
+      "source_packages": [
+        "xr-agent-dsh"
+      ],
+      "binary_packages": [
+        "xr-agent-dsh"
+      ],
       "local_path": "xr-agent-dsh"
     },
     {
@@ -363,9 +392,34 @@
       ],
       "binary_packages": [
         "xr-shell",
-        "xr-shell-direct"
+        "xr-shell-direct",
+        "librust-vultra-gpu-dev"
       ],
       "local_path": "vultra-compositor"
+    },
+    {
+      "repository": "xr-synapse",
+      "url": "https://github.com/bitsk/xr-synapse",
+      "maintenance": "component",
+      "local_path": "xr-synapse",
+      "source_packages": [
+        "xr-synapse"
+      ],
+      "binary_packages": [
+        "xr-synapse"
+      ]
+    },
+    {
+      "repository": "xr-settings",
+      "url": "https://github.com/bitsk/xr-settings",
+      "maintenance": "component",
+      "local_path": "xr-settings",
+      "source_packages": [
+        "xr-settings"
+      ],
+      "binary_packages": [
+        "xr-settings"
+      ]
     }
   ]
 }

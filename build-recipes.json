@@ -16,6 +16,7 @@
     "xr-agent-avatar",
     "hyperspace-wm",
     "xr-agxrui-bridge",
+    "xr-synapse",
     "xr-agent-dsh",
     "vultra-compositor",
     "xr-shell",
@@ -23,6 +24,7 @@
     "xr-dock",
     "xr-system-ui",
     "xr-wayland",
+    "xr-settings",
     "xr-session-manager",
     "xr-debug-console",
     "xr-image-tools",
@@ -117,21 +119,27 @@
       "kind": "debian"
     },
     "xr-input-avatars": {
-      "kind": "source"
+      "kind": "debian"
     },
     "xr-agent-avatar": {
-      "kind": "source"
+      "kind": "debian"
     },
     "hyperspace-wm": {
-      "kind": "source"
+      "kind": "debian"
     },
     "xr-agxrui-bridge": {
-      "kind": "source"
+      "kind": "debian"
     },
     "xr-agent-dsh": {
-      "kind": "source"
+      "kind": "debian"
     },
     "vultra-compositor": {
+      "kind": "debian"
+    },
+    "xr-synapse": {
+      "kind": "debian"
+    },
+    "xr-settings": {
       "kind": "debian"
     }
   },
@@ -246,6 +254,16 @@
     },
     "files": {
       "xr-shell": {
+        "kind": "source"
+      }
+    },
+    "lumen-board-vr700": {
+      "xr-kernel": {
+        "kind": "kernel-device",
+        "device": "vr700",
+        "version": "7.3.0+xr.vr700.2"
+      },
+      "xr-vendor-assets": {
         "kind": "source"
       }
     }

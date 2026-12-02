@@ -1,3 +1,9 @@
+xr-image-tools (0.2.10+lumen1) unstable; urgency=medium
+
+  * Resolve Lumen distribution profiles and index offline APT layers.
+
+ -- openKylin XR SIG <xr@lists.openkylin.top>  Wed, 02 Dec 2026 11:59:40 +0800
+
 xr-image-tools (0.2.10) unstable; urgency=medium
 
   * Pass the foreground recenter mailbox and native audio endpoint to XR applications.

@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 import sys
 
+from lumen_profiles import resolve as resolve_profile
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -77,6 +79,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index'])
     parser.add_argument('--profile', default='vr-hands')
+    parser.add_argument('--architecture', choices=['amd64', 'arm64', 'riscv64'])
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--source-cache', type=Path,
                         help='Optional canonical Git object cache; dirty files are never read')
@@ -90,7 +93,17 @@ def main():
     if not args.profile or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in args.profile):
         parser.error('Invalid profile identifier')
     lock = read(ROOT / 'components.lock.json')
-    profile = read(ROOT / 'profiles' / (args.profile + '.json'))
+    profile, profile_hash = resolve_profile(ROOT / 'profiles', args.profile)
+    config = read(args.environment) if args.environment else {}
+    if args.architecture and config.get('architecture') not in (None, args.architecture):
+        parser.error('Requested architecture conflicts with the toolchain')
+    if args.architecture:
+        config['architecture'] = args.architecture
+    if args.command == 'index':
+        config['architecture'] = read(args.output / 'build-manifest.json').get('architecture')
+    arch = config.get('architecture') or subprocess.check_output(['dpkg', '--print-architecture'], text=True).strip()
+    if profile.get('architectures') and arch not in profile['architectures']:
+        parser.error('Unsupported architecture for ' + args.profile + ': ' + arch)
     recipes = read(ROOT / 'build-recipes.json')
     selected = list(profile['components'])
     registry = {r['repository']: r['url'] for r in read(ROOT / 'repositories.json')['repositories']}
@@ -121,7 +134,7 @@ def main():
         parser.error('Choose a new output directory, or explicitly resume the same locked build')
     out.mkdir(parents=True, exist_ok=True)
     receipt = dict(schema=1, profile=args.profile,
-                   profile_sha256=digest(ROOT / 'profiles' / (args.profile + '.json')),
+                   profile_sha256=profile_hash, architecture=arch,
                    component_lock_sha256=digest(ROOT / 'components.lock.json'),
                    recipes_sha256=digest(ROOT / 'build-recipes.json'),
                    components={name: lock['components'][name] for name in selected},
@@ -132,6 +145,8 @@ def main():
         before = read(receipt_path)
         if before.get('profile_sha256') not in (None, receipt['profile_sha256']):
             parser.error('Resume would mix different profile inputs')
+        if before.get('architecture', arch) != arch:
+            parser.error('Resume would mix architectures')
         for field in ['component_lock_sha256', 'recipes_sha256', 'profile', 'components']:
             if before[field] != receipt[field]:
                 parser.error('Resume would mix different build inputs: ' + field)
@@ -179,7 +194,6 @@ def main():
                 raise ValueError('Public interface digest mismatch: ' + name + '/' + file)
     if args.command == 'checkout':
         return
-    config = read(args.environment) if args.environment else {}
     if args.environment:
         if (receipt.get('environment_sha256') is not None and
                 receipt['environment_sha256'] != digest(args.environment)):
@@ -239,8 +253,17 @@ def main():
             component_env[key] = env[key]
         component_env['CMAKE_PREFIX_PATH'] = str(prefix) + ':' + component_env.get('CMAKE_PREFIX_PATH', '')
         if config.get('architecture'):
-            component_env.setdefault('XR_CARGO_TARGET', 'aarch64-unknown-linux-gnu')
-            component_env.setdefault('CARGO_BUILD_TARGET', 'aarch64-unknown-linux-gnu')
+            rust_target = {'arm64': 'aarch64-unknown-linux-gnu', 'amd64': 'x86_64-unknown-linux-gnu',
+                           'riscv64': 'riscv64gc-unknown-linux-gnu'}[arch]
+            component_env.setdefault('XR_CARGO_TARGET', rust_target)
+            component_env.setdefault('CARGO_BUILD_TARGET', rust_target)
+        component_env.setdefault('SDK_DIR', str(prefix / 'share/cargo/registry'))
+        for variable, crate in [('XR_COMPONENT_IPC_DIR', 'xr-component-ipc-1.0.0'),
+                                ('XR_PROTOCOLS_DIR', 'xr-protocols-1.0.0'),
+                                ('XR_SPATIAL_KIT_DIR', 'xr-spatial-kit-0.2.6')]:
+            sdk = prefix / 'share/cargo/registry' / crate
+            if sdk.is_dir():
+                component_env.setdefault(variable, str(sdk))
         if 'LUMEN_BUILD_ROOT' in component_env:
             target = str(Path(component_env['LUMEN_BUILD_ROOT']).resolve() / 'target')
             component_env.update(XR_CARGO_TARGET_DIR=target, CARGO_TARGET_DIR=target)
@@ -249,7 +272,7 @@ def main():
         repo = sources / name
         try:
             with (logs / (name + '.log')).open('w') as log:
-                if name == 'xr-wayland' and args.profile == 'streaming-desktop':
+                if name == 'xr-wayland':
                     # The component's preparer checks the upstream crate digest and
                     # applies the patches from this exact source checkout.
                     smithay = sources / 'smithay-0.7.0'
@@ -362,7 +385,7 @@ def main():
                         raise ValueError('Provide the verified XR_VENDOR_CACHE for OEM package inputs')
                     work = out / 'vendor-packages'
                     command([sys.executable, repo / 'tools/build-debs.py', '--cache', cache,
-                             '--lock', sources / 'openkylin-xr-integration/devices/a081/vendor.lock.json',
+                             '--lock', sources / 'openkylin-xr-integration/devices' / profile.get('device', 'a081') / 'vendor.lock.json',
                              '--output', work], env=component_env, stdout=log, stderr=subprocess.STDOUT)
                     for item in work.glob('*.deb'):
                         shutil.copy2(item, packages / item.name)

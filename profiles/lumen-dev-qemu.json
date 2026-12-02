@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "lumen-dev-qemu",
+  "extends": "lumen-core-generic",
+  "device": "qemu",
+  "architectures": [
+    "amd64",
+    "arm64",
+    "riscv64"
+  ],
+  "components": [],
+  "packages": [
+    "xros-qemu-guest"
+  ],
+  "guest_packages": [
+    "mesa-vulkan-drivers",
+    "libopenxr-loader1"
+  ],
+  "machine": {
+    "amd64": "q35",
+    "arm64": "virt",
+    "riscv64": "virt"
+  },
+  "disk_mode": "snapshot"
+}
