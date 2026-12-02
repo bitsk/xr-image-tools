@@ -1,12 +1,15 @@
 {
   "schema": 1,
   "component": "xr-debug-console",
-  "packaged_commit": "e538494c0e19f5d2073ed071074ee3878838c240",
-  "demonstration_commit": "17ce9b61126b9036d3d98a934a5c074e6feece4d",
+  "packaged_commit": "a64cff6cd47332874b829bbe5487650b6c51ca54",
+  "demonstration_commit": "a64cff6cd47332874b829bbe5487650b6c51ca54",
   "demonstration_path": "tools/replay-demonstration.py",
-  "sha256": "a77ce8fd7743e82559cd9804eb86d5461dcbf1ec468927c6f0c92a2bb90783cd",
-  "installed_in_release_packages": false,
-  "changed_paths_since_package_build": [
-    "tools/replay-demonstration.py"
-  ]
+  "sha256": "05ba7c656ed71aa1c6f28ad2f80eb810dbe8fdd2cb7dace9c6b172ec9a09c07b",
+  "installed_in_release_packages": true,
+  "changed_paths_since_package_build": [],
+  "tool_sha256": {
+    "tools/dynamic_motion.py": "f0aeeb1489ee8ede4e1782908acc98448fa016e2e9f3e61407d9e66e1286fdd1",
+    "tools/measure-dynamic-motion": "2fdaca03a953e94c08ccbd7b6b8894f244de33d29e55759758a8e648532f8cbf",
+    "tools/replay-demonstration.py": "05ba7c656ed71aa1c6f28ad2f80eb810dbe8fdd2cb7dace9c6b172ec9a09c07b"
+  }
 }

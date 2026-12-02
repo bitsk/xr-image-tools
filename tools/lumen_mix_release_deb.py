@@ -39,30 +39,47 @@ def main():
     bins = json.loads(args.inputs.read_text())
     if bins.keys() != recipe['binaries'].keys():
         parser.error('Supply all of the locked package binaries')
-    repo, revision = args.repository, recipe['commit']
+    target = assemble(args.package, args.template, args.repository, recipe, entry, bins, out)
+    if digest(target) != entry['sha256']:
+        raise ValueError('Rebuilt archive differs from the locked package')
+
+
+def assemble(package, template, repo, recipe, entry, bins, out):
+    """Assemble a release from one template and the specified producer revision."""
+    revision = recipe['commit']
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         d = Path(tmp)
-        subprocess.run(['dpkg-deb', '-R', args.template, d], check=True)
+        subprocess.run(['dpkg-deb', '-R', template, d], check=True)
         control = d/'DEBIAN/control'
         control.write_text(re.sub(r'^Version: .+$', 'Version: ' + entry['version'], control.read_text(), flags=re.M))
+        if 'depends' in recipe:
+            control.write_text(re.sub(r'^Depends: .+$', 'Depends: ' + recipe['depends'],
+                                      control.read_text(), flags=re.M))
+        for destination, member in recipe.get('sources', {}).items():
+            path = d / destination.lstrip('/')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(source(repo, revision, member))
+            executable = subprocess.check_output(
+                ['git', '-C', repo, 'ls-tree', revision, '--', member]).startswith(b'100755 ')
+            path.chmod(0o755 if executable else 0o644)
         for destination, f in bins.items():
             f = Path(f)
             if digest(f) != recipe['binaries'][destination]:
-                parser.error('Release ELF digest differs: ' + destination)
+                raise ValueError('Release ELF digest differs: ' + destination)
             dest = d / destination.lstrip('/')
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
             dest.chmod(0o755)
-        if args.package == 'xr-window-server':
+        if package == 'xr-window-server':
             (d/'usr/lib/xr/wayland/application-service.py').write_bytes(
                 source(repo, revision, 'tools/application-service.py'))
-        if args.package == 'xr-runtime-passthrough':
+        if package == 'xr-runtime-passthrough':
             where = 'usr/lib/aarch64-linux-gnu/xr/passthrough'
             text = source(repo,revision,'compat/passthrough/layer.json.in').decode()
             layer = json.loads(text.replace('@XROS_LAYER_LIBRARY@', '/' + where + '/libxros-passthrough.so'))
             (d/where/'explicit.d/layer.json').write_text(json.dumps(layer,indent=2)+'\n')
-        docs = d/'usr/share/doc'/args.package
+        docs = d/'usr/share/doc'/package
         docs.mkdir(parents=True,exist_ok=True)
         (docs/'copyright').write_bytes(source(repo,revision,'debian/copyright'))
         (docs/'changelog.Debian.gz').write_bytes(gzip.compress(source(repo,revision,'debian/changelog'),mtime=0))
@@ -74,8 +91,7 @@ def main():
         target = out/entry['file']
         subprocess.run(['dpkg-deb','--root-owner-group','-Zzstd','-z5','--build',d,target],
                        env={**os.environ,'SOURCE_DATE_EPOCH':'0'},check=True)
-        if digest(target) != entry['sha256']:
-            raise ValueError('Rebuilt archive differs from the locked package')
+        return target
 
 
 if __name__ == '__main__':

@@ -3,30 +3,37 @@
   "packages": {
     "xr-dock": {
       "component": "xr-dock",
-      "commit": "1babefbf85503a8eb819dc3abcc52d50b4012067",
-      "package_sha256": "d1df32780d660060b15fcc7e69568c91c37af3f4ad1e77d0eafc953c4efcbbe3",
+      "commit": "5ddc78f826dc623070882f76da8e334cc9208c15",
+      "template_sha256": "d1df32780d660060b15fcc7e69568c91c37af3f4ad1e77d0eafc953c4efcbbe3",
       "binaries": {
-        "/usr/bin/xr-dock": "995964a16971b8bd8818dcfa8a5fc45c9c29ed31156fd1e895d880bd3392d1dd"
+        "/usr/bin/xr-dock": "d9b61705837e5263196c8a4eac0f4b6b15379a8b050d514d1743b67b0e1db53c"
       },
-      "template_sha256": "2111bfc9e1b5cace93f5fd3929eccca5e474c4623bab0921b3a74d0c2f8613df"
+      "package_sha256": "93eaa5d9559772f5b6bf292464f6fd7177315598bb8a14bfb5f9394fb374c367"
     },
     "xr-system-ui": {
       "component": "xr-system-ui",
-      "commit": "9ad18c6132cc3cfd26ccc6b83a77019aa8fc8492",
-      "package_sha256": "846ed938b26b62ed20de67a07187cd7181bf20334ece6912abf573231d1eab9a",
+      "commit": "f0c9e3073c8df0a2c825a5bfd0a15e062bc30a39",
+      "template_sha256": "846ed938b26b62ed20de67a07187cd7181bf20334ece6912abf573231d1eab9a",
       "binaries": {
-        "/usr/bin/xr-system-ui": "a599ddb9190622e093a0e9332a7e43cd04f888f306b93c561437f0375a76c4ce"
+        "/usr/bin/xr-system-ui": "c8ce747f8e718351487a01a9192fad3a0cc6c8d7f41dd9e3c092e501d1787fdd"
       },
-      "template_sha256": "5229342dcc00fb4dafd50fa937c0f469790ec3f8ab1686cb79715319404d5f7a"
+      "depends": "libc6 (>= 2.43), libgcc-s1, coreutils, xr-desktop-protocol-2, libglib2.0-bin, gsettings-desktop-schemas",
+      "package_sha256": "2ac29ba574581b5c78b68505ebd22199a6996c77658e446f6e2d86449262c5d5",
+      "sources": {
+        "/usr/share/themes/XROS-Adwaita-dark/gtk-3.0/gtk.css": "portal/XROS-Adwaita-dark/gtk-3.0/gtk.css"
+      },
+      "source_sha256": {
+        "/usr/share/themes/XROS-Adwaita-dark/gtk-3.0/gtk.css": "fcd1949128f1e2883b2242a8361879088edfa059ad2f4b5c61e3084634fefc3f"
+      }
     },
     "xr-settings": {
       "component": "xr-settings",
-      "commit": "bb9221fc7f7a140115f673dece5bb98190880bc3",
-      "package_sha256": "07bd2929dcd772e6d96de2534ab78163d0cbd1ffafbc2356026bb0e5abedd941",
+      "commit": "31f4b8c35f2e37b13b03e295ddde22673360a5d8",
+      "template_sha256": "07bd2929dcd772e6d96de2534ab78163d0cbd1ffafbc2356026bb0e5abedd941",
       "binaries": {
-        "/usr/bin/xr-settings": "2a8fe2a053bc8c00a6c3e209ab346598bda514db2e649f457e923aff20cb8688"
+        "/usr/bin/xr-settings": "b592165c0857948802a76ebe28cac991a6188092557dd539f1558a07af890af9"
       },
-      "template_sha256": "aa5bf26cc501be1a693ad63d1e8f80a403998c943b15c48663524d077b2f7793"
+      "package_sha256": "e7acca82bf1ad62273ed8690ee28af8af0fb03a99f532e24dd87e1c3f1d83a3e"
     },
     "xr-window-server": {
       "component": "xr-wayland",
@@ -39,31 +46,31 @@
     },
     "xr-shell": {
       "component": "vultra-compositor",
-      "commit": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359",
-      "package_sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
+      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e",
+      "template_sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
       "binaries": {
-        "/usr/bin/xr-shell": "496ae41d497960eddc10afbcc5f283bdda62f81aad100b80ca737a54f67e5061",
-        "/usr/bin/xr-shellctl": "ed63ad6890b520e5ada750c10a41efd48cedb21811b9bda6a74d54255690b693"
+        "/usr/bin/xr-shell": "9a6da0d1ad1bc6ffc7b13e80de095a36fb5414d03f2cada676a23cb5f8cb5742",
+        "/usr/bin/xr-shellctl": "09045042070d40b79b637652ecfad369aef6301c090ca72ed8e5df8a2a2874c7"
       },
-      "template_sha256": "ef085bfccdf1e01886bd3a09297f9f989cdf9af0aa27556397b98d6a7d025678"
+      "package_sha256": "bd4bbc7b7a884ee7e375b978d54e7b48d256549fa0724877f733aaa72222aa92"
     },
     "xr-shell-direct": {
       "component": "vultra-compositor",
-      "commit": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359",
-      "package_sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
+      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e",
+      "template_sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
       "binaries": {
-        "/usr/bin/xr-shell-direct": "ea11744e6bfd0ef758c21309a84d85d8e814e386931a56d76902654452c225d7"
+        "/usr/bin/xr-shell-direct": "025d44f7b85d0ac2274318f6f10dce2d4cba83e298c4b7504d6494e17218d2c6"
       },
-      "template_sha256": "e0c725856577c4394a2a45020a87fbaf90dc46956814ec183eb8b8a3381627d7"
+      "package_sha256": "448a28332edf680db7b610f6ff6c4623cc50e103c0e209dcfd57ee429b5f8b3f"
     },
     "xr-runtime-passthrough": {
       "component": "xr-monado",
-      "commit": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598",
-      "package_sha256": "31f900ef0abe1ed26dd7ea4dba5847f8a334e5cc04b4da6905c0127369585488",
+      "commit": "543fc83773a4ca76d8ffdd7626fb4ce82d45f0e0",
+      "template_sha256": "31f900ef0abe1ed26dd7ea4dba5847f8a334e5cc04b4da6905c0127369585488",
       "binaries": {
-        "/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so": "b9ab13618a2040f1af64be4b16d0e51ed4832a2736108109d7d7e314797068b4"
+        "/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so": "32c8a28bd4bbfe35919471c71935e4fbef6984a582d59f12774befed95c484cb"
       },
-      "template_sha256": "781d5bc5c50a4dd149b09fba9e25da1ae789c1d1a88e154d7470a2ccea0d5a29"
+      "package_sha256": "3f655dd8cab639473bffe6f52b873405961da0a9464af66b50aed7bedc3cf2cd"
     },
     "xr-mesa-vulkan-drivers": {
       "component": "xr-mesa",
@@ -73,6 +80,104 @@
         "/usr/lib/aarch64-linux-gnu/xr-mesa/libvulkan_freedreno.so": "bd5f9327371932dd6b717423f81e414b7129a48db8ab032e2a4fa49644b5f53c"
       },
       "template_sha256": "40d14a0c1edf85337b4e3243471c249375404a1a35d5613dd727fdc2e8a22e5f"
+    },
+    "xr-agent-dsh": {
+      "component": "xr-agent-dsh",
+      "commit": "fac18b608882f46cef0d9fda75c28471ba9fa70e",
+      "template_sha256": "06699552c722bceabf567da9bcd854bc1c102b10134e2931aa1e96af48c77a1a",
+      "binaries": {},
+      "sources": {
+        "/usr/share/xr-agent-dsh/packages/dsh-plugin-vultra-scene/index.js": "packages/dsh-plugin-vultra-scene/index.js"
+      },
+      "package_sha256": "8489c5067a34c6c225e7c785e519bcb7ff38e0b9a1a927c43e717a1c4d436d8c",
+      "source_sha256": {
+        "/usr/share/xr-agent-dsh/packages/dsh-plugin-vultra-scene/index.js": "dbf784a5318b3a3968ff1b582cade0a2f923c9cf55f2eb54ba6f6d5fbb3edb0d"
+      }
+    },
+    "xr-debug-server": {
+      "component": "xr-debug-console",
+      "commit": "a64cff6cd47332874b829bbe5487650b6c51ca54",
+      "template_sha256": "a07852c18aeed5f32009de1b48a149b7c1fab3334afea1432fb58426e3e31753",
+      "binaries": {
+        "/usr/bin/xr-debug-server": "82557ce4738edf4cea6086b4aff5a0e0caa3e7840d085850a7f07062f0c36dd3"
+      },
+      "sources": {
+        "/usr/share/xr/debug/tools/dynamic_motion.py": "tools/dynamic_motion.py",
+        "/usr/share/xr/debug/tools/measure-dynamic-motion": "tools/measure-dynamic-motion",
+        "/usr/share/xr/debug/tools/replay-demonstration.py": "tools/replay-demonstration.py"
+      },
+      "package_sha256": "a905b8261b4d2c6e76fec56230fb117b7bffceb7e6e353b43fb472d2b5cab3eb",
+      "source_sha256": {
+        "/usr/share/xr/debug/tools/dynamic_motion.py": "f0aeeb1489ee8ede4e1782908acc98448fa016e2e9f3e61407d9e66e1286fdd1",
+        "/usr/share/xr/debug/tools/measure-dynamic-motion": "2fdaca03a953e94c08ccbd7b6b8894f244de33d29e55759758a8e648532f8cbf",
+        "/usr/share/xr/debug/tools/replay-demonstration.py": "05ba7c656ed71aa1c6f28ad2f80eb810dbe8fdd2cb7dace9c6b172ec9a09c07b"
+      }
+    },
+    "xr-environment-aether": {
+      "component": "xr-environments",
+      "commit": "9b1fa84905e0a739c08b7352c0872ec54957a645",
+      "template_sha256": "da56962c08c886b86ad651b2008d7ccdc8553a743029c21eb842bd25715a1c84",
+      "binaries": {},
+      "sources": {
+        "/usr/share/xr/environments/xingye/cover.png": "environments/xingye/cover.png",
+        "/usr/share/xr/environments/xingye/environment.json": "environments/xingye/environment.json",
+        "/usr/share/xr/environments/xingye/theme.json": "environments/xingye/theme.json",
+        "/usr/share/xr/environments/xingye/xingye-360.png": "environments/xingye/xingye-360.png",
+        "/usr/share/xr/environments/liuxia/cover.png": "environments/liuxia/cover.png",
+        "/usr/share/xr/environments/liuxia/environment.json": "environments/liuxia/environment.json",
+        "/usr/share/xr/environments/liuxia/theme.json": "environments/liuxia/theme.json",
+        "/usr/share/xr/environments/liuxia/liuxia-360.png": "environments/liuxia/liuxia-360.png"
+      },
+      "package_sha256": "3eb7d926deccf7db14cd9230104199de5c5ecfd0102aa308f72efe46535736d0",
+      "source_sha256": {
+        "/usr/share/xr/environments/xingye/cover.png": "ceddf24d55e26bb5758c64239fb133866b211e9130ea00904ae330833dadcb68",
+        "/usr/share/xr/environments/xingye/environment.json": "b0de57cf3cbf355ff2675f871c3b4c77cf4c3a95a06cd2ed6b539883e31d5dae",
+        "/usr/share/xr/environments/xingye/theme.json": "e25bdf9be116de7bf7494cb8847717c7ad88cb0dcdefd7916e7d122b747b0214",
+        "/usr/share/xr/environments/xingye/xingye-360.png": "c2bbbf47a32b08e899519ba88e44bf98952770e5b8067460d8cfb73f0473e852",
+        "/usr/share/xr/environments/liuxia/cover.png": "4d54ab47dbd3c2d1cff1a78320c5fa606381d52c13b02a7c87e96cd32477649c",
+        "/usr/share/xr/environments/liuxia/environment.json": "da85125cc54291227f5c47cfd533c6f6f9c4d431e0a5546741ac1d3031391b32",
+        "/usr/share/xr/environments/liuxia/theme.json": "3f52cf4f221276befddee97887e4fa3a1d34db889c351a61a89a3badd7977e63",
+        "/usr/share/xr/environments/liuxia/liuxia-360.png": "57bff056a7c82600c719dabef9fea6b068b557689c46fd67ed4e5b5a4741de60"
+      }
+    },
+    "xr-spatial-style-ukui": {
+      "component": "xr-spatial-kit",
+      "commit": "bc3d9b5c093230a5cc344a35b284c1d783e192da",
+      "template_sha256": "ebc7af7f954081da1298d766ef2c6f99441ab4e9baf27e3d52947b5449ea78a1",
+      "binaries": {},
+      "sources": {
+        "/usr/share/xr/styles/ukui.json": "styles/ukui.json"
+      },
+      "package_sha256": "6b9af2464b579cab44092a9d751cddc0a8ab85d66c8261c9b56de16db8a99822",
+      "source_sha256": {
+        "/usr/share/xr/styles/ukui.json": "340459c262f78c4789f935ebcc984185df36dd4ade9fdd73069653488d7a092b"
+      }
+    },
+    "openkylin-xr-appliance-profile": {
+      "component": "openkylin-xr-integration",
+      "commit": "63dd403dd138d0a14da076830f515167706ad163",
+      "template_sha256": "b97c2272be95cefdd984262f6f3210f9e98a91f04d7b9afc2fa2d9a2678fcd62",
+      "binaries": {},
+      "sources": {
+        "/usr/share/xr/lumen/mix/desktop.json": "devices/a081/lumen/desktop.json"
+      },
+      "package_sha256": "5bbdf2e26232b4186acd2eae8bebe864dd71c74567171900c44960e28bc7221b",
+      "source_sha256": {
+        "/usr/share/xr/lumen/mix/desktop.json": "472045d289fe0d3e69d6a73165666c956e18f0575226e699965d5ab4f92721a3"
+      }
+    },
+    "openkylin-xr-defaults": {
+      "component": "openkylin-xr-integration",
+      "commit": "63dd403dd138d0a14da076830f515167706ad163",
+      "template_sha256": "d8096c19a984ff74903d8ba002e7023a8372ba9b2a8b790542d78b0df9d9e5bd",
+      "binaries": {},
+      "sources": {
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/desktop.json": "devices/a081/lumen/desktop.json"
+      },
+      "package_sha256": "1cbefe0a91a5a068339256804790322784901b26e576905086077d778d4edbe2",
+      "source_sha256": {
+        "/usr/lib/xr/openkylin-xr-integration/devices/a081/lumen/desktop.json": "472045d289fe0d3e69d6a73165666c956e18f0575226e699965d5ab4f92721a3"
+      }
     }
   },
   "diagnostics": {
@@ -93,25 +198,6 @@
         ".text": "3c3c46bb178b062eaca2f9fa843f78a4c388f672ef8af19b451b40227a5f0970",
         ".dynamic": "f86cd69b421b0fada6282c129751ade6556772e2dc0d16bafdf79548f36cbc7d",
         ".got": "4fc77740052a43b4ee80040aad17a34faee3b862fc8377805ec4ac028e2775dd"
-      }
-    },
-    "qsp1": {
-      "input_sha256": "b12313087f861f00eeda30fff477391b5e30b2545e0374c42d470fe88782f056",
-      "output_sha256": "b9ab13618a2040f1af64be4b16d0e51ed4832a2736108109d7d7e314797068b4",
-      "old_build_id": "00bd556bf64f74f65731578bdc2bfac79819ee44",
-      "build_id": "964bfb56aa0c337334e22904a69bb188e35878f0",
-      "diagnostic_names": 8,
-      "preserved_sections": {
-        ".dynsym": "7552991c012bc6bce708444eb73a49206e463d043a6aaaf76439f4c6490dfb17",
-        ".dynstr": "578e128e325cb9605cca6878ef527b6de5fb7c12f8559c0042ba805b9c169cae",
-        ".gnu.version": "f424a698b974c75ab70694ed93c52c2474a421bb09e9bf126062a45b088f5c95",
-        ".gnu.version_r": "819df36fcd1942a1e17e00973cec4c6b6824bb44eaae9eb3bde28ed93840ea0b",
-        ".rela.dyn": "f7cb2bcd14d6d969859e370ba2029e007601b85702e21db18d49449587d276ca",
-        ".rela.plt": "686acf597fd93e5be65072894fa4811ad4d902c224c3f3bf857e2000e3d015f4",
-        ".plt": "a03f78e10a0ebc243342bb09ac548731197a4bfc4fa93d3cd6c1b78cb23e3e39",
-        ".text": "9bb5a42e75f571154ec16c611fb47dece6db144108e4ebafe87bc552a46878a8",
-        ".dynamic": "77e5054533ea0eaf7b5cbb1617b0588096a06371e01946e96c5cef49f05b8270",
-        ".got": "c1bc57753a88af361cc9a962e6843709a2b351de54a99d8e807f4c33a4a8c582"
       }
     }
   }

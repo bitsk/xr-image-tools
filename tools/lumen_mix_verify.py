@@ -122,9 +122,9 @@ def main():
         parser.error('Installation receipt does not match the active component lock')
     releases = json.loads((ROOT/'systems/openkylin/lumen-mix-release-elf.lock.json').read_text())
     for recipe in releases['packages'].values():
-        for installed, expected in recipe['binaries'].items():
+        for installed, expected in {**recipe['binaries'], **recipe.get('source_sha256', {})}.items():
             if digest(stage / installed.lstrip('/')) != expected:
-                parser.error('Installed release ELF differs: ' + installed)
+                parser.error('Installed release file differs: ' + installed)
     if digest(stage/'usr/share/keyrings/xros-appliance.gpg') != receipt['archives'][0]['keyring_sha256']:
         parser.error('Installed offline keyring differs from the release')
     container(stage, args.runtime, ['chroot', '/target', 'sh', '-c', CLEAN])

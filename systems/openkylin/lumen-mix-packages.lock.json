@@ -228,24 +228,24 @@
     {
       "layer": "board-mix",
       "package": "openkylin-xr-appliance-profile",
-      "version": "0.1.20+lumen4",
+      "version": "0.1.20+lumen4+mix1",
       "architecture": "all",
-      "file": "openkylin-xr-appliance-profile_0.1.20+lumen4_all.deb",
-      "sha256": "b97c2272be95cefdd984262f6f3210f9e98a91f04d7b9afc2fa2d9a2678fcd62",
-      "bytes": 11554,
+      "file": "openkylin-xr-appliance-profile_0.1.20+lumen4+mix1_all.deb",
+      "sha256": "5bbdf2e26232b4186acd2eae8bebe864dd71c74567171900c44960e28bc7221b",
+      "bytes": 12068,
       "component": "openkylin-xr-integration",
-      "commit": "d5d1c0ce3ebb8f8c6ca701cbcf499c6d780fec6c"
+      "commit": "63dd403dd138d0a14da076830f515167706ad163"
     },
     {
       "layer": "board-mix",
       "package": "openkylin-xr-defaults",
-      "version": "0.1.20+lumen4",
+      "version": "0.1.20+lumen4+mix1",
       "architecture": "all",
-      "file": "openkylin-xr-defaults_0.1.20+lumen4_all.deb",
-      "sha256": "d8096c19a984ff74903d8ba002e7023a8372ba9b2a8b790542d78b0df9d9e5bd",
-      "bytes": 81076,
+      "file": "openkylin-xr-defaults_0.1.20+lumen4+mix1_all.deb",
+      "sha256": "1cbefe0a91a5a068339256804790322784901b26e576905086077d778d4edbe2",
+      "bytes": 88242,
       "component": "openkylin-xr-integration",
-      "commit": "d5d1c0ce3ebb8f8c6ca701cbcf499c6d780fec6c"
+      "commit": "63dd403dd138d0a14da076830f515167706ad163"
     },
     {
       "layer": "base",
@@ -270,13 +270,13 @@
     {
       "layer": "core",
       "package": "xr-agent-dsh",
-      "version": "1.0.0~lumen1",
+      "version": "1.0.0~lumen1+mix1",
       "architecture": "all",
-      "file": "xr-agent-dsh_1.0.0~lumen1_all.deb",
-      "sha256": "06699552c722bceabf567da9bcd854bc1c102b10134e2931aa1e96af48c77a1a",
-      "bytes": 12262,
+      "file": "xr-agent-dsh_1.0.0~lumen1+mix1_all.deb",
+      "sha256": "8489c5067a34c6c225e7c785e519bcb7ff38e0b9a1a927c43e717a1c4d436d8c",
+      "bytes": 13242,
       "component": "xr-agent-dsh",
-      "commit": "880246a90aa6e0ad9ed85b35617a783ddf00c0ae"
+      "commit": "fac18b608882f46cef0d9fda75c28471ba9fa70e"
     },
     {
       "layer": "core",
@@ -325,13 +325,13 @@
     {
       "layer": "board-mix",
       "package": "xr-debug-server",
-      "version": "0.1.11",
+      "version": "0.1.11+mix1",
       "architecture": "arm64",
-      "file": "xr-debug-server_0.1.11_arm64.deb",
-      "sha256": "a07852c18aeed5f32009de1b48a149b7c1fab3334afea1432fb58426e3e31753",
-      "bytes": 416598,
+      "file": "xr-debug-server_0.1.11+mix1_arm64.deb",
+      "sha256": "a905b8261b4d2c6e76fec56230fb117b7bffceb7e6e353b43fb472d2b5cab3eb",
+      "bytes": 482380,
       "component": "xr-debug-console",
-      "commit": "e538494c0e19f5d2073ed071074ee3878838c240"
+      "commit": "a64cff6cd47332874b829bbe5487650b6c51ca54"
     },
     {
       "layer": "board-mix",
@@ -342,7 +342,7 @@
       "sha256": "70037228270888fd19a1b67c9fd5900aeaa708e66991dc779fd2988514cc0e71",
       "bytes": 71900,
       "component": "xr-debug-console",
-      "commit": "e538494c0e19f5d2073ed071074ee3878838c240"
+      "commit": "a64cff6cd47332874b829bbe5487650b6c51ca54"
     },
     {
       "layer": "board-mix",
@@ -353,7 +353,7 @@
       "sha256": "23d2d7b39305aeee3634a8ceb9dee6d7b6e5dd608439b4e0e59298023144360e",
       "bytes": 9878,
       "component": "openkylin-xr-integration",
-      "commit": "d5d1c0ce3ebb8f8c6ca701cbcf499c6d780fec6c"
+      "commit": "63dd403dd138d0a14da076830f515167706ad163"
     },
     {
       "layer": "board-mix",
@@ -369,13 +369,13 @@
     {
       "layer": "core",
       "package": "xr-dock",
-      "version": "0.2.13+lumen1+mix1",
+      "version": "0.2.13+lumen1+mix2",
       "architecture": "arm64",
-      "file": "xr-dock_0.2.13+lumen1+mix1_arm64.deb",
-      "sha256": "d1df32780d660060b15fcc7e69568c91c37af3f4ad1e77d0eafc953c4efcbbe3",
-      "bytes": 488818,
+      "file": "xr-dock_0.2.13+lumen1+mix2_arm64.deb",
+      "sha256": "93eaa5d9559772f5b6bf292464f6fd7177315598bb8a14bfb5f9394fb374c367",
+      "bytes": 410996,
       "component": "xr-dock",
-      "commit": "1babefbf85503a8eb819dc3abcc52d50b4012067"
+      "commit": "5ddc78f826dc623070882f76da8e334cc9208c15"
     },
     {
       "layer": "board-mix",
@@ -391,13 +391,13 @@
     {
       "layer": "core",
       "package": "xr-environment-aether",
-      "version": "1.0.0~lumen2",
+      "version": "1.0.0~lumen2+mix1",
       "architecture": "all",
-      "file": "xr-environment-aether_1.0.0~lumen2_all.deb",
-      "sha256": "da56962c08c886b86ad651b2008d7ccdc8553a743029c21eb842bd25715a1c84",
-      "bytes": 2300342,
+      "file": "xr-environment-aether_1.0.0~lumen2+mix1_all.deb",
+      "sha256": "3eb7d926deccf7db14cd9230104199de5c5ecfd0102aa308f72efe46535736d0",
+      "bytes": 4100456,
       "component": "xr-environments",
-      "commit": "657bc6452ee061d076c721edbb849b3135bd9eec"
+      "commit": "9b1fa84905e0a739c08b7352c0872ec54957a645"
     },
     {
       "layer": "core",
@@ -408,7 +408,7 @@
       "sha256": "d517a6355d4f48916e50a64515b601081e32f23d71604d97d3f81e4eed1c2aae",
       "bytes": 8836026,
       "component": "xr-environments",
-      "commit": "657bc6452ee061d076c721edbb849b3135bd9eec"
+      "commit": "9b1fa84905e0a739c08b7352c0872ec54957a645"
     },
     {
       "layer": "board-mix",
@@ -496,18 +496,18 @@
       "sha256": "4149ccdc7634f720968b539d27ae39d7920b4c18b8b525bdf632bf44d520ad3f",
       "bytes": 426678,
       "component": "xr-monado",
-      "commit": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598"
+      "commit": "543fc83773a4ca76d8ffdd7626fb4ce82d45f0e0"
     },
     {
       "layer": "board-mix",
       "package": "xr-runtime-passthrough",
-      "version": "25.0.0+xr32~lumen4+mix1",
+      "version": "25.0.0+xr32~lumen4+mix2",
       "architecture": "arm64",
-      "file": "xr-runtime-passthrough_25.0.0+xr32~lumen4+mix1_arm64.deb",
-      "sha256": "31f900ef0abe1ed26dd7ea4dba5847f8a334e5cc04b4da6905c0127369585488",
-      "bytes": 408968,
+      "file": "xr-runtime-passthrough_25.0.0+xr32~lumen4+mix2_arm64.deb",
+      "sha256": "3f655dd8cab639473bffe6f52b873405961da0a9464af66b50aed7bedc3cf2cd",
+      "bytes": 692280,
       "component": "xr-monado",
-      "commit": "451f183c3bf8aa7170bab1d2d4dfbb23d4247598"
+      "commit": "543fc83773a4ca76d8ffdd7626fb4ce82d45f0e0"
     },
     {
       "layer": "board-mix",
@@ -523,46 +523,46 @@
     {
       "layer": "core",
       "package": "xr-settings",
-      "version": "1.0.0+mix1",
+      "version": "1.0.0+mix2",
       "architecture": "arm64",
-      "file": "xr-settings_1.0.0+mix1_arm64.deb",
-      "sha256": "07bd2929dcd772e6d96de2534ab78163d0cbd1ffafbc2356026bb0e5abedd941",
-      "bytes": 343598,
+      "file": "xr-settings_1.0.0+mix2_arm64.deb",
+      "sha256": "e7acca82bf1ad62273ed8690ee28af8af0fb03a99f532e24dd87e1c3f1d83a3e",
+      "bytes": 289250,
       "component": "xr-settings",
-      "commit": "bb9221fc7f7a140115f673dece5bb98190880bc3"
+      "commit": "31f4b8c35f2e37b13b03e295ddde22673360a5d8"
     },
     {
       "layer": "core",
       "package": "xr-shell",
-      "version": "0.3.28+lumen7+mix1",
+      "version": "0.3.28+lumen7+mix2",
       "architecture": "arm64",
-      "file": "xr-shell_0.3.28+lumen7+mix1_arm64.deb",
-      "sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
-      "bytes": 4139522,
+      "file": "xr-shell_0.3.28+lumen7+mix2_arm64.deb",
+      "sha256": "bd4bbc7b7a884ee7e375b978d54e7b48d256549fa0724877f733aaa72222aa92",
+      "bytes": 3494936,
       "component": "vultra-compositor",
-      "commit": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359"
+      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e"
     },
     {
       "layer": "board-mix",
       "package": "xr-shell-direct",
-      "version": "0.3.28+lumen7+mix1",
+      "version": "0.3.28+lumen7+mix2",
       "architecture": "arm64",
-      "file": "xr-shell-direct_0.3.28+lumen7+mix1_arm64.deb",
-      "sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
-      "bytes": 4097226,
+      "file": "xr-shell-direct_0.3.28+lumen7+mix2_arm64.deb",
+      "sha256": "448a28332edf680db7b610f6ff6c4623cc50e103c0e209dcfd57ee429b5f8b3f",
+      "bytes": 3560364,
       "component": "vultra-compositor",
-      "commit": "a2b8391c5bfb65283a4ba88412b5b3fac9fed359"
+      "commit": "83496a37183b20f2fe14b1611f72554c79a5a20e"
     },
     {
       "layer": "core",
       "package": "xr-spatial-style-ukui",
-      "version": "0.2.6+xr2+lumen1",
+      "version": "0.2.6+xr2+lumen1+mix1",
       "architecture": "all",
-      "file": "xr-spatial-style-ukui_0.2.6+xr2+lumen1_all.deb",
-      "sha256": "ebc7af7f954081da1298d766ef2c6f99441ab4e9baf27e3d52947b5449ea78a1",
-      "bytes": 3803590,
+      "file": "xr-spatial-style-ukui_0.2.6+xr2+lumen1+mix1_all.deb",
+      "sha256": "6b9af2464b579cab44092a9d751cddc0a8ab85d66c8261c9b56de16db8a99822",
+      "bytes": 3893210,
       "component": "xr-spatial-kit",
-      "commit": "9908910f1255e6fecbf8025906ce02627892ce5c"
+      "commit": "bc3d9b5c093230a5cc344a35b284c1d783e192da"
     },
     {
       "layer": "core",
@@ -578,13 +578,13 @@
     {
       "layer": "core",
       "package": "xr-system-ui",
-      "version": "0.3.8+lumen2+mix1",
+      "version": "0.3.8+lumen2+mix2",
       "architecture": "arm64",
-      "file": "xr-system-ui_0.3.8+lumen2+mix1_arm64.deb",
-      "sha256": "846ed938b26b62ed20de67a07187cd7181bf20334ece6912abf573231d1eab9a",
-      "bytes": 2043602,
+      "file": "xr-system-ui_0.3.8+lumen2+mix2_arm64.deb",
+      "sha256": "2ac29ba574581b5c78b68505ebd22199a6996c77658e446f6e2d86449262c5d5",
+      "bytes": 1708760,
       "component": "xr-system-ui",
-      "commit": "9ad18c6132cc3cfd26ccc6b83a77019aa8fc8492"
+      "commit": "f0c9e3073c8df0a2c825a5bfd0a15e062bc30a39"
     },
     {
       "layer": "board-mix",
