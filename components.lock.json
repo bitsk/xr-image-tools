@@ -56,7 +56,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "91045268f7b3bda34355a9ad40e3b961a9156c81"
+      "commit": "f209effccf6a6625f5274fecc4bb675a6b55ed82"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -113,7 +113,7 @@
     },
     "xr-cinema": {
       "repository": "https://github.com/bitsk/xr-cinema",
-      "commit": "a06d584c9ddb8778fcac0a85a1a9110fdc148549"
+      "commit": "890e8ba422b7a87491c38bc5a0cfc87e27b99d3f"
     },
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
