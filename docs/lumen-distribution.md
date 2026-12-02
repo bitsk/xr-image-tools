@@ -44,3 +44,15 @@ URI and `Signed-By` pointing to its previously installed public keyring.
 Use `core` alone on generic systems. The repository's lock lists the exact
 packages present, including partial builds. The OS base supplies distro
 libraries. Indexing a receipt does not imply an installable or booted image.
+
+### MIX release root staging
+
+Use the SHA-256 in the release receipt and a preallocated independent test slot. The slot is a directory directly under the mounted osstore’s `systems` directory. Keep the current system selector and recovery baseline in place. As root, run the following once with the archive and reserved slot supplied locally.
+
+```sh
+tools/xr-stage-lumen-root "$ROOTFS_ARCHIVE" "$PUBLISHED_SHA256" "$TEST_SLOT"
+```
+
+The command checks the archive, extracts numeric ownership and extended attributes, verifies the ARM64 package database and enabled Lumen service, then publishes the new `rootfs` directory atomically. An occupied destination causes an error. Staging leaves the production selector untouched, so the existing system remains the next boot target. After an interrupted extraction, the partial tree is confined to a hidden staging directory inside the reserved slot.
+
+For the subsequent controlled boot, make the board’s private tracking profile and calibration available at the paths asserted by `xr-lumen-session.service`, and verify that the installed recovery supports the reserved selector before activating it. Record the previous selector and recovery readback digest first. Return to that selector after the trial and verify the production desktop, a fresh pose packet, and the recovery digest. Hardware acceptance is recorded separately from staging.
