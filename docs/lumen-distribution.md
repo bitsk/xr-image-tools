@@ -26,7 +26,11 @@ managed profile. Its credentials are supplied at runtime.
 The source `repo.lock.json` declares layers and architectures. The exported
 lock records the component commits, package checksums and Release digest.
 An unsigned archive supports inspection. Supply the offline signer's GPG
-fingerprint to generate `InRelease` for APT clients. Publish or mount the
+fingerprint to sign both `InRelease` and `repo.lock.json`. The output includes
+`archive-keyring.gpg`. `--base-packages DIRECTORY` imports only the exact
+upstream Debian packages pinned in the source lock. Enabling the optional
+`base` component supplies the ARM64 Node runtime and amd64 OpenXR loader.
+The upstream DSH CLI and its Cordis dependency tree remain separate inputs. Publish or mount the
 finished directory at the location used in the client's source configuration.
 
 ```sh

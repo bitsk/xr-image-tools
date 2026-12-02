@@ -46,6 +46,7 @@ def export(manifest_path, output, selected, lock_digest, requested, expected_bui
                 raise ValueError('Required compiler-read contract not verified: ' + contract)
     repository = output / 'packages'
     repository.mkdir()
+    architecture = manifest.get('architecture', 'arm64')
     payload_owners = {}
     packages = {}
     dependencies = {}
@@ -56,8 +57,13 @@ def export(manifest_path, output, selected, lock_digest, requested, expected_bui
         source = manifest_path.parent / 'packages' / name
         if not source.is_file() or source.is_symlink() or digest(source) != item['sha256']:
             raise ValueError('Package payload digest mismatch: ' + name)
-        if item['architecture'] not in ('all', 'arm64'):
-            raise ValueError('Foreign package in ARM64 composition: ' + name)
+        identity = subprocess.check_output(
+            ['dpkg-deb', '--show', '--showformat=${Package}\n${Version}\n${Architecture}\n', source],
+            text=True).splitlines()
+        if identity != [item['package'], item['version'], item['architecture']]:
+            raise ValueError('Package control fields differ from receipt: ' + name)
+        if item['architecture'] not in ('all', architecture):
+            raise ValueError('Foreign package in ' + architecture + ' composition: ' + name)
         package = item['package']
         if package in packages:
             raise ValueError('Multiple versions of a selected package: ' + package)

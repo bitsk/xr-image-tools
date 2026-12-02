@@ -19,7 +19,7 @@ def records(raw):
             for record in raw.strip().split('\n\n') if record]
 
 
-def populate(root, lock, manifests, signer):
+def populate(root, lock, manifests, signer, base_packages):
     locks = read(ROOT / 'components.lock.json')['components']
     source_hash = digest(ROOT / 'components.lock.json')
     recipe_hash = digest(ROOT / 'build-recipes.json')
@@ -80,6 +80,22 @@ def populate(root, lock, manifests, signer):
             elif digest(dest) != row['sha256']:
                 raise ValueError('Package filename collision: ' + filename)
             packages[key] = row
+    if base_packages:
+        for pin in lock['external_base_packages']:
+            filename = pin['file']
+            if Path(filename).name != filename:
+                raise ValueError('Invalid base package filename')
+            src = base_packages / filename
+            if not src.is_file() or src.is_symlink():
+                raise ValueError('Missing locked base package: ' + filename)
+            info = package_info(src)
+            if any(info[key] != pin[key] for key in ('package', 'version', 'architecture', 'sha256')):
+                raise ValueError('Base package differs from release lock: ' + filename)
+            rel = Path('pool/base') / filename
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, root / rel)
+            key = ('base', info['package'], info['version'], info['architecture'])
+            packages[key] = dict(info, file=str(rel), layer='base', upstream=pin['upstream'])
     if not packages:
         raise ValueError('No selected packages in these receipts')
     dist = root / 'dists' / lock['suite']
@@ -105,15 +121,22 @@ def populate(root, lock, manifests, signer):
     release.write_bytes(subprocess.check_output(args + ['release', '.'], cwd=dist))
     if signer:
         subprocess.run(['gpg', '--batch', '--local-user', signer, '--clearsign', '--output', dist / 'InRelease', release], check=True)
-    write(root / 'repo.lock.json', dict(lock, component_lock_sha256=source_hash, recipes_sha256=recipe_hash,
+    lock_file = root / 'repo.lock.json'
+    write(lock_file, dict(lock, component_lock_sha256=source_hash, recipes_sha256=recipe_hash,
                                        release_sha256=digest(release), signed=bool(signer),
                                        packages=[packages[key] for key in sorted(packages)]))
+    if signer:
+        keyring = root / 'archive-keyring.gpg'
+        keyring.write_bytes(subprocess.check_output(['gpg', '--batch', '--export', signer]))
+        subprocess.run(['gpg', '--batch', '--local-user', signer, '--armor', '--detach-sign',
+                        '--output', root / 'repo.lock.json.asc', lock_file], check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', required=True, action='append', type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--base-packages', type=Path, help='Directory containing the pinned external base packages')
     parser.add_argument('--signing-key', help='GPG identity for InRelease')
     args = parser.parse_args()
     if args.output.exists() or args.output.is_symlink():
@@ -122,7 +145,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
         stage = Path(temp) / 'archive'
         stage.mkdir()
-        populate(stage, read(ROOT / 'repo.lock.json'), args.manifest, args.signing_key)
+        populate(stage, read(ROOT / 'repo.lock.json'), args.manifest, args.signing_key, args.base_packages)
         stage.rename(args.output)
 
 
