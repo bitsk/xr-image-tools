@@ -17,7 +17,8 @@
     "xr-monado",
     "openkylin-xr-integration",
     "xr-files",
-    "xr-cinema"
+    "xr-cinema",
+    "xr-debug-console"
   ],
   "packages": [
     "xr-shell-direct",
@@ -39,7 +40,10 @@
     "xr-device-a081",
     "xr-files",
     "xr-cinema",
-    "xr-controller-worker-bionic"
+    "xr-controller-worker-bionic",
+    "xr-runtime-passthrough",
+    "xr-debug-server",
+    "xr-debug-web"
   ],
   "vendor_bundles": []
 }
