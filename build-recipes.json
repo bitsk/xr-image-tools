@@ -16,6 +16,7 @@
     "xr-agent-avatar",
     "hyperspace-wm",
     "xr-agxrui-bridge",
+    "xr-agent-dsh",
     "vultra-compositor",
     "xr-shell",
     "xr-environments",
@@ -125,6 +126,9 @@
       "kind": "source"
     },
     "xr-agxrui-bridge": {
+      "kind": "source"
+    },
+    "xr-agent-dsh": {
       "kind": "source"
     },
     "vultra-compositor": {

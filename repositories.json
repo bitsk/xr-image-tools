@@ -347,6 +347,14 @@
       "local_path": "xr-agxrui-bridge"
     },
     {
+      "repository": "xr-agent-dsh",
+      "url": "https://github.com/bitsk/xr-agent-dsh",
+      "maintenance": "component",
+      "source_packages": [],
+      "binary_packages": [],
+      "local_path": "xr-agent-dsh"
+    },
+    {
       "repository": "vultra-compositor",
       "url": "https://github.com/bitsk/vultra-compositor",
       "maintenance": "component",
