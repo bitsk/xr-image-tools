@@ -56,6 +56,14 @@ def assemble(package, template, repo, recipe, entry, bins, out):
         if 'depends' in recipe:
             control.write_text(re.sub(r'^Depends: .+$', 'Depends: ' + recipe['depends'],
                                       control.read_text(), flags=re.M))
+        if 'breaks' in recipe:
+            text = control.read_text()
+            field = 'Breaks: ' + recipe['breaks']
+            if re.search(r'^Breaks:', text, re.M):
+                text = re.sub(r'^Breaks: .+$', field, text, flags=re.M)
+            else:
+                text = text.replace('Description:', field + '\nDescription:', 1)
+            control.write_text(text)
         for destination, member in recipe.get('sources', {}).items():
             path = d / destination.lstrip('/')
             path.parent.mkdir(parents=True, exist_ok=True)
