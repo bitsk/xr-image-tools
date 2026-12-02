@@ -133,7 +133,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "d9be5eff5f37636d518eccd4593923cb3659b23e"
+      "commit": "4970f391b28941b7ecc63eca3461433974ebde7b"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
@@ -141,11 +141,11 @@
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "99e8f9e7edb1661745a002bced8a9d18429c532a"
+      "commit": "80fa8a80e3a4d24435fc97ef4ac78828cd9d340b"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "2c1f6bdf2c16be9f0d3bbc7aff061673d7a2742f"
+      "commit": "a501f7bb654a2755961a7fcbec3eafa6613740cd"
     }
   }
 }
