@@ -202,7 +202,7 @@
       "sha256": "977b66a15ff25d7e165133e31453bb252e54d34fccc53c7576d93657a0b1aa49",
       "bytes": 10108174,
       "component": "xr-kernel",
-      "commit": "1da97d203262053619a2997454582c784d2292b6"
+      "commit": "8fb5a62d943c81839c3584346efcd7a2286afd9a"
     },
     {
       "layer": "board-mix",
@@ -213,7 +213,7 @@
       "sha256": "c36e53c6012753199bd5221007380500a13afe2c1cce1e0c1c15348866661652",
       "bytes": 550,
       "component": "xr-kernel",
-      "commit": "1da97d203262053619a2997454582c784d2292b6"
+      "commit": "8fb5a62d943c81839c3584346efcd7a2286afd9a"
     },
     {
       "layer": "base",

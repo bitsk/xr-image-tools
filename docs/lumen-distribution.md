@@ -102,6 +102,14 @@ profile path and a new private asset capsule. The Lumen desktop expects
 expects the per-headset QSP1 descriptor at
 `/opt/qiyu-passthrough-motion/private-calibration.json`. Keep the configured
 reader group outside the ordinary session user's supplementary groups.
+When a MIX boots a generic recovery DTB, provision its verified factory WLAN
+address in a root-owned, mode 0600 NetworkManager drop-in at
+`/etc/NetworkManager/conf.d/90-a081-wireless-identity.conf`. Use a
+`[connection-a081-radio]` section with `match-device=interface-name:wlan0`
+and set `wifi.cloned-mac-address` to the address from that unit's private
+radio inventory. Clear an imported profile's explicit `permanent` setting
+so the connection inherits this device default. Preserve the drop-in with
+the unit's private network configuration across root replacements.
 Use the separately documented empty-slot staging procedure for an authorized
 cold-boot trial. The assembly and verification commands operate on directories.
 

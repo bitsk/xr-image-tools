@@ -12,7 +12,7 @@ Run `import-runtime UPSTREAM_ROOTFS_TAR_ZST STAGED_ROOT` from an isolated root-c
 
 Run `make-root-image SEALED_ARM64_ROOT NEW_IMAGE` as root in an isolated build environment. Use e2fsprogs with extended attribute support. Put the raw image and its recovery into the same payload directory. The raw ext4 file must remain unchanged after generating the release checksums.
 
-Build the ramdisk with `ramdisk.py --help`. Use the locked vendor firmware cache and the kernel's `gen_init_cpio`. Package it with the matching kernel Image, source DTB and the A081 transport template using `xr-kernel/packaging/build-recovery.py`. Verify the packer's readback receipt and publish the full partition-sized recovery.
+Build the ramdisk with `ramdisk.py --help`. Use the locked vendor firmware cache and the kernel's `gen_init_cpio`. Package it with the matching kernel Image, source DTB and the A081 transport template using `xr-kernel/packaging/build-recovery.py --wlan-identity generic`. Verify the packer's readback receipt and publish the full partition-sized recovery.
 
 Name the payload directory `openKylin-3.0-Spatial-Alpha-MIX`. Run `pack-release PAYLOAD_DIRECTORY OUTPUT_DIRECTORY`. The XZ-compressed GNU sparse tar contains exactly two files at its root, the main image and the recovery image. Publish the archive digest, the image checksum list (`SHA256SUMS`), the installer, both Chinese guides, `PACKAGES.tsv` and `release-manifest.json` alongside the archive. Extract it into an empty directory and verify both images with the external checksum list. Keep per-device calibration and Android backups private.
 

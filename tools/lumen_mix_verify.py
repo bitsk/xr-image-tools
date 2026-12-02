@@ -24,6 +24,7 @@ sed -i '/^mix:/s/^\\([^:]*:[^:]*:\\)[0-9]*:/\\11:/' /etc/shadow
 rm -f /etc/shadow- /etc/gshadow- /etc/passwd- /etc/group-
 test ! -s /etc/machine-id
 test ! -e /etc/xr/lumen/tracking.json
+test ! -e /etc/NetworkManager/conf.d/90-a081-wireless-identity.conf
 test ! -e /opt/qiyu-passthrough-motion/private-calibration.json
 test ! -e /etc/credstore/deepseek.key
 test ! -e /etc/credstore.encrypted/deepseek.key
