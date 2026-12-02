@@ -137,11 +137,11 @@
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
-      "commit": "2fdf6ad1abc0ae01aec18dd0dfa4b3d2018a6dd1"
+      "commit": "8a824164ee3682ea1fcfaeb4f80c841a6f237763"
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "80fa8a80e3a4d24435fc97ef4ac78828cd9d340b"
+      "commit": "65fb83e7424e3ba4ee67139fd904365c2b529634"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
