@@ -46,33 +46,33 @@
     },
     "xr-shell": {
       "component": "vultra-compositor",
-      "commit": "18909623aa62c03d7eab1bf349cc30aa3d2e4ca7",
+      "commit": "04041de6bc89caf28259478c5807f35e00ebd696",
       "template_sha256": "2c8429069b74590d39ca2882dc9c9e80eb635e89e425a609958da5105a819d19",
       "binaries": {
-        "/usr/bin/xr-shell": "e70cd68e9fda19e8b597362533d7019fd0fe0d752c318007b4c3ff103a3871cd",
-        "/usr/bin/xr-shellctl": "3827a7792460020990aaf3b1d678d626e004bd504ce4db1628c17878d3c34b29"
+        "/usr/bin/xr-shell": "a6930ce957860b1c6d5c3e91239247065345338326af75758b85f9c3ef70ad70",
+        "/usr/bin/xr-shellctl": "0667096be645eb0a3b45c9927549263fe26215259c5e5c92dec2735841145bd1"
       },
-      "package_sha256": "ebcc5c6c191d53142cf76d7184860fa79c9171392b451c5d211213e14fc634f4"
+      "package_sha256": "509e82062a6806fe603c50628f386d2fa7631193b7460aadee95ef598b651b63"
     },
     "xr-shell-direct": {
       "component": "vultra-compositor",
-      "commit": "18909623aa62c03d7eab1bf349cc30aa3d2e4ca7",
+      "commit": "04041de6bc89caf28259478c5807f35e00ebd696",
       "template_sha256": "763456c4d82e33ca1e08e4aa216718bcd715bc64aca237114d616eadf3633f4b",
       "binaries": {
-        "/usr/bin/xr-shell-direct": "ff0287e89cce5321f9b17e1d8f5019eb65ac08ec7e61a5742fea8eb51b0cbd21"
+        "/usr/bin/xr-shell-direct": "389ed51ec1e5fbf42cf086a1cf05438a5706be90a5801f27a6316ee6b4809fc0"
       },
-      "package_sha256": "c89203e39b44d827f640886106584c1b0f82fc82e17ebed27e92d3b83807780b",
-      "depends": "libc6, libgcc-s1, libvulkan1, xr-monado-direct (>= 25.0.0+xr32~lumen5)",
+      "package_sha256": "bf0fedc57e8dc61fc0687db8e119aafbde4ba66589f88b6c94ab3bdaff4c186e",
+      "depends": "libc6, libgcc-s1, libvulkan1, xr-monado-direct (>= 25.0.0+xr32~lumen6)",
       "breaks": "xr-runtime-passthrough (<< 25.0.0+xr32~lumen4+mix2)"
     },
     "xr-runtime-passthrough": {
       "component": "xr-monado",
-      "commit": "e0f76986fec80d435e95ea0e6cd802243576c9ef",
+      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902",
       "template_sha256": "31f900ef0abe1ed26dd7ea4dba5847f8a334e5cc04b4da6905c0127369585488",
       "binaries": {
         "/usr/lib/aarch64-linux-gnu/xr/passthrough/libxros-passthrough.so": "32c8a28bd4bbfe35919471c71935e4fbef6984a582d59f12774befed95c484cb"
       },
-      "package_sha256": "3b7524acb9aeba7b50a0d5fc85e6cb0d939d115c913cefab814ad4456aa1c6c4"
+      "package_sha256": "c2eed00624c2642dd12d78b2647458804d948deeba49f4f441903a852af191c8"
     },
     "xr-mesa-vulkan-drivers": {
       "component": "xr-mesa",
@@ -157,18 +157,18 @@
     "xr-monado-direct": {
       "component": "xr-monado",
       "binaries": {
-        "/usr/lib/aarch64-linux-gnu/libvultra-direct.so": "5c6795ef9af4fd30284b33f197493803ef4f290cf2eaee4a34540b2d7172ab24"
+        "/usr/lib/aarch64-linux-gnu/libvultra-direct.so": "8e57fee19f064c03d0919f83e8d7cc575a58f71912fd4605c769d1ed6447c5f2"
       },
       "sources": {
         "/usr/include/xrt/vultra_direct.h": "src/xrt/include/xrt/vultra_direct.h"
       },
       "template_sha256": "4149ccdc7634f720968b539d27ae39d7920b4c18b8b525bdf632bf44d520ad3f",
       "source_sha256": {
-        "/usr/include/xrt/vultra_direct.h": "bd9880380c8cb4d8ad3be1efa49c9711c3fedd561864cebb8f7132159ed6a591"
+        "/usr/include/xrt/vultra_direct.h": "920e785f9f797554b00a391d9ae523147919e601da671ec832518c2bac5e9722"
       },
-      "commit": "e0f76986fec80d435e95ea0e6cd802243576c9ef",
-      "package_sha256": "51b37e62265d938085beb979bf79c3f2e39d717d69ced29782ceeb5c7d768e8e",
-      "breaks": "xr-shell-direct (<< 0.3.28+lumen8)"
+      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902",
+      "package_sha256": "0b308888ded25019364a73d473c0cc99c6ce8f9303d6256d4d5334b76322189a",
+      "breaks": "xr-shell-direct (<< 0.3.28+lumen9)"
     }
   },
   "diagnostics": {

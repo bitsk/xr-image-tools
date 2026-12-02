@@ -490,24 +490,24 @@
     {
       "layer": "board-mix",
       "package": "xr-monado-direct",
-      "version": "25.0.0+xr32~lumen5+mix1",
+      "version": "25.0.0+xr32~lumen7+mix1",
       "architecture": "arm64",
-      "file": "xr-monado-direct_25.0.0+xr32~lumen5+mix1_arm64.deb",
-      "sha256": "51b37e62265d938085beb979bf79c3f2e39d717d69ced29782ceeb5c7d768e8e",
-      "bytes": 421438,
+      "file": "xr-monado-direct_25.0.0+xr32~lumen7+mix1_arm64.deb",
+      "sha256": "0b308888ded25019364a73d473c0cc99c6ce8f9303d6256d4d5334b76322189a",
+      "bytes": 390224,
       "component": "xr-monado",
-      "commit": "e0f76986fec80d435e95ea0e6cd802243576c9ef"
+      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902"
     },
     {
       "layer": "board-mix",
       "package": "xr-runtime-passthrough",
-      "version": "25.0.0+xr32~lumen5+mix1",
+      "version": "25.0.0+xr32~lumen7+mix1",
       "architecture": "arm64",
-      "file": "xr-runtime-passthrough_25.0.0+xr32~lumen5+mix1_arm64.deb",
-      "sha256": "3b7524acb9aeba7b50a0d5fc85e6cb0d939d115c913cefab814ad4456aa1c6c4",
-      "bytes": 692294,
+      "file": "xr-runtime-passthrough_25.0.0+xr32~lumen7+mix1_arm64.deb",
+      "sha256": "c2eed00624c2642dd12d78b2647458804d948deeba49f4f441903a852af191c8",
+      "bytes": 692410,
       "component": "xr-monado",
-      "commit": "e0f76986fec80d435e95ea0e6cd802243576c9ef"
+      "commit": "2dce9ed48b3526e65f446ec454c42e56da456902"
     },
     {
       "layer": "board-mix",
@@ -534,24 +534,24 @@
     {
       "layer": "core",
       "package": "xr-shell",
-      "version": "0.3.28+lumen8+mix1",
+      "version": "0.3.28+lumen10+mix1",
       "architecture": "arm64",
-      "file": "xr-shell_0.3.28+lumen8+mix1_arm64.deb",
-      "sha256": "ebcc5c6c191d53142cf76d7184860fa79c9171392b451c5d211213e14fc634f4",
-      "bytes": 4149510,
+      "file": "xr-shell_0.3.28+lumen10+mix1_arm64.deb",
+      "sha256": "509e82062a6806fe603c50628f386d2fa7631193b7460aadee95ef598b651b63",
+      "bytes": 3504116,
       "component": "vultra-compositor",
-      "commit": "18909623aa62c03d7eab1bf349cc30aa3d2e4ca7"
+      "commit": "04041de6bc89caf28259478c5807f35e00ebd696"
     },
     {
       "layer": "board-mix",
       "package": "xr-shell-direct",
-      "version": "0.3.28+lumen8+mix1",
+      "version": "0.3.28+lumen10+mix1",
       "architecture": "arm64",
-      "file": "xr-shell-direct_0.3.28+lumen8+mix1_arm64.deb",
-      "sha256": "c89203e39b44d827f640886106584c1b0f82fc82e17ebed27e92d3b83807780b",
-      "bytes": 4165934,
+      "file": "xr-shell-direct_0.3.28+lumen10+mix1_arm64.deb",
+      "sha256": "bf0fedc57e8dc61fc0687db8e119aafbde4ba66589f88b6c94ab3bdaff4c186e",
+      "bytes": 3621272,
       "component": "vultra-compositor",
-      "commit": "18909623aa62c03d7eab1bf349cc30aa3d2e4ca7"
+      "commit": "04041de6bc89caf28259478c5807f35e00ebd696"
     },
     {
       "layer": "core",
