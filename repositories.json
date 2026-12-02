@@ -300,6 +300,64 @@
         "xr-files"
       ],
       "local_path": "xr-files"
+    },
+    {
+      "repository": "xr-protocols",
+      "url": "https://github.com/bitsk/xr-protocols",
+      "maintenance": "component",
+      "source_packages": [
+        "xr-protocols"
+      ],
+      "binary_packages": [
+        "librust-xr-protocols-dev",
+        "librust-xr-component-ipc-dev"
+      ],
+      "local_path": "xr-protocols"
+    },
+    {
+      "repository": "xr-input-avatars",
+      "url": "https://github.com/bitsk/xr-input-avatars",
+      "maintenance": "component",
+      "source_packages": [],
+      "binary_packages": [],
+      "local_path": "xr-input-avatars"
+    },
+    {
+      "repository": "xr-agent-avatar",
+      "url": "https://github.com/bitsk/xr-agent-avatar",
+      "maintenance": "component",
+      "source_packages": [],
+      "binary_packages": [],
+      "local_path": "xr-agent-avatar"
+    },
+    {
+      "repository": "hyperspace-wm",
+      "url": "https://github.com/bitsk/hyperspace-wm",
+      "maintenance": "component",
+      "source_packages": [],
+      "binary_packages": [],
+      "local_path": "hyperspace-wm"
+    },
+    {
+      "repository": "xr-agxrui-bridge",
+      "url": "https://github.com/bitsk/xr-agxrui-bridge",
+      "maintenance": "component",
+      "source_packages": [],
+      "binary_packages": [],
+      "local_path": "xr-agxrui-bridge"
+    },
+    {
+      "repository": "vultra-compositor",
+      "url": "https://github.com/bitsk/vultra-compositor",
+      "maintenance": "component",
+      "source_packages": [
+        "xr-shell"
+      ],
+      "binary_packages": [
+        "xr-shell",
+        "xr-shell-direct"
+      ],
+      "local_path": "vultra-compositor"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "lumen-spatial-companion",
+  "components": [
+    "xr-spatial-kit",
+    "xr-protocols",
+    "xr-input-avatars",
+    "xr-agent-avatar",
+    "hyperspace-wm",
+    "xr-agxrui-bridge",
+    "vultra-compositor",
+    "xr-environments"
+  ],
+  "packages": [
+    "xr-shell",
+    "xr-shell-direct",
+    "xr-spatial-style-ukui",
+    "xr-environment-aether"
+  ],
+  "automatic_service_enable": false,
+  "vendor_bundles": []
+}

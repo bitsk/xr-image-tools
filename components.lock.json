@@ -93,7 +93,7 @@
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
-      "commit": "2e0b821434de74b140ccbf009355f8ba77488681"
+      "commit": "5e9b4c9ffc8c868821666d2530a7a6aaa7e7393d"
     },
     "xr-dock": {
       "repository": "https://github.com/bitsk/xr-dock",
@@ -118,6 +118,30 @@
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
       "commit": "4d1638cc2444d655d4505712eaaf20d0498ab7bb"
+    },
+    "xr-protocols": {
+      "repository": "https://github.com/bitsk/xr-protocols",
+      "commit": "981e76b7c7811e4183dfa27a0f64fb328b531f74"
+    },
+    "xr-input-avatars": {
+      "repository": "https://github.com/bitsk/xr-input-avatars",
+      "commit": "75a0036902ace98685d4c2fd34378cefb6e22b1d"
+    },
+    "xr-agent-avatar": {
+      "repository": "https://github.com/bitsk/xr-agent-avatar",
+      "commit": "e6ec7d78f90fd4be500cc0fa9c004eab8ef3f272"
+    },
+    "hyperspace-wm": {
+      "repository": "https://github.com/bitsk/hyperspace-wm",
+      "commit": "19e68be46df981d2446c0e62b4086011e3576ef4"
+    },
+    "xr-agxrui-bridge": {
+      "repository": "https://github.com/bitsk/xr-agxrui-bridge",
+      "commit": "128ce611b07c68121a133b653258797f3ba2a22d"
+    },
+    "vultra-compositor": {
+      "repository": "https://github.com/bitsk/vultra-compositor",
+      "commit": "20974b6cb132fef8db4cc4b81ce9b3ad5d0bf58a"
     }
   }
 }

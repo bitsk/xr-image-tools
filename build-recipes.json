@@ -11,6 +11,12 @@
     "xr-spatial-kit",
     "xr-hand-tracking",
     "xr-monado",
+    "xr-protocols",
+    "xr-input-avatars",
+    "xr-agent-avatar",
+    "hyperspace-wm",
+    "xr-agxrui-bridge",
+    "vultra-compositor",
     "xr-shell",
     "xr-environments",
     "xr-dock",
@@ -105,6 +111,24 @@
     },
     "xr-mesa": {
       "kind": "mesa"
+    },
+    "xr-protocols": {
+      "kind": "debian"
+    },
+    "xr-input-avatars": {
+      "kind": "source"
+    },
+    "xr-agent-avatar": {
+      "kind": "source"
+    },
+    "hyperspace-wm": {
+      "kind": "source"
+    },
+    "xr-agxrui-bridge": {
+      "kind": "source"
+    },
+    "vultra-compositor": {
+      "kind": "debian"
     }
   },
   "profile_recipes": {

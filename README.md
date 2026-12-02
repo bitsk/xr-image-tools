@@ -16,6 +16,8 @@ assemble 生成基础归档的原样副本、设备配置 overlay.tar 和锁定�
 
 新系统：在 systems/<name>/ 添加 adapter.json、adapter.py；prepare.program/arguments 是统一入口，输出 rootfs 归档。新型号：devices/<model>/model.json 声明兼容系统、架构与文件 overlay。新组合：profiles/<name>.json 选择组件，components.lock.json 固定 Git 提交。计划与组装自动使用新增条目，不需要创建更多 OS 仓库。
 
+`lumen-spatial-companion` 固定独立的 Lumen compositor、WM、协议库、伴生体、桥接、空间样式和天象资产输入。使用 `tools/components.py checkout --profile lumen-spatial-companion` 核对同批源码。整机镜像另有发行门禁。
+
 systems/*/legacy/ 保留原有设备侧初始化/配置和镜像配方；其中 /mnt/osstore 等路径属于既有 A081 安装流程，不能当作通用主机命令直接运行。相邻 openkylin-xr-integration 的 devices/a081/ 保存已用的音频、传感器、热控来源；网络凭据、厂商固件和库不进入 Git。
 
 这次是源码拆分和离线构建迁移，未重新验收硬件；已验证系统与 recovery 回退保持原状。工程架构、迁移状态、Wiki 与 Blog 见 [openkylin-xr-docs](https://github.com/bitsk/openkylin-xr-docs)。
