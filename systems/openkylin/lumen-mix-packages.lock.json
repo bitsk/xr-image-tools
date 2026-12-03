@@ -1945,13 +1945,13 @@
     {
       "layer": "board-mix",
       "package": "openkylin-xr-appliance-profile",
-      "version": "0.1.20+lumen10",
+      "version": "0.1.20+lumen11",
       "architecture": "all",
-      "file": "openkylin-xr-appliance-profile_0.1.20+lumen10_all.deb",
-      "sha256": "a6dd533f223418aa87a4dbeb9db5e31750febee1c710eb8ff62c10007f8cab6d",
-      "bytes": 16154,
+      "file": "openkylin-xr-appliance-profile_0.1.20+lumen11_all.deb",
+      "sha256": "bd5c5248f174f26d456200f22c0e44c35d41fc51f55669743326bf5a2442534d",
+      "bytes": 16702,
       "component": "openkylin-xr-integration",
-      "commit": "caa3f456e5cd027af0101be772bb8520ad05a9c1"
+      "commit": "6d83a6cbb2702c7137f926329a1db4e615de3b85"
     },
     {
       "layer": "board-mix",

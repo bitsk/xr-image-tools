@@ -186,21 +186,23 @@
     },
     "openkylin-xr-appliance-profile": {
       "component": "openkylin-xr-integration",
-      "commit": "caa3f456e5cd027af0101be772bb8520ad05a9c1",
+      "commit": "6d83a6cbb2702c7137f926329a1db4e615de3b85",
       "template_sha256": "b97c2272be95cefdd984262f6f3210f9e98a91f04d7b9afc2fa2d9a2678fcd62",
       "binaries": {},
       "sources": {
         "/usr/share/xr/lumen/mix/desktop.json": "devices/a081/lumen/desktop.json",
         "/usr/lib/systemd/system/xr-lumen-session.service": "devices/a081/lumen/xr-lumen-session.service",
         "/usr/lib/tmpfiles.d/xr-lumen-user-state.conf": "devices/a081/lumen/xr-lumen-user-state.conf",
-        "/usr/libexec/xr-appliance/office-desktops.py": "profiles/appliance/office-desktops.py"
+        "/usr/libexec/xr-appliance/office-desktops.py": "profiles/appliance/office-desktops.py",
+        "/usr/share/polkit-1/rules.d/50-xr-lumen-wifi.rules": "devices/a081/lumen/50-xr-lumen-wifi.rules"
       },
-      "package_sha256": "a6dd533f223418aa87a4dbeb9db5e31750febee1c710eb8ff62c10007f8cab6d",
+      "package_sha256": "bd5c5248f174f26d456200f22c0e44c35d41fc51f55669743326bf5a2442534d",
       "source_sha256": {
         "/usr/share/xr/lumen/mix/desktop.json": "1ae88fa14181b85e418567c7eef5a484a66a83e92da74a8510ba112768913db6",
         "/usr/lib/systemd/system/xr-lumen-session.service": "a5de1b619e81151e849eb484ef336a882bc1b240626fd9dc331559fee1753f32",
         "/usr/lib/tmpfiles.d/xr-lumen-user-state.conf": "696b67dfd9f3bebec410ccc4cf79adeab5c04df558e0bc1bd81035bf8bdd9def",
-        "/usr/libexec/xr-appliance/office-desktops.py": "d30a15feb910912383b6ffc06071de03af038fb7cdc7bd0d6ea356426c896464"
+        "/usr/libexec/xr-appliance/office-desktops.py": "d30a15feb910912383b6ffc06071de03af038fb7cdc7bd0d6ea356426c896464",
+        "/usr/share/polkit-1/rules.d/50-xr-lumen-wifi.rules": "2f81fcfb947dfe8dc0dcc8285a53ef275de870c2e912ecaeb3a690c467d7fb0b"
       },
       "postinst": "debian/openkylin-xr-appliance-profile.postinst",
       "breaks": "xr-window-server (<< 0.1.17+lumen1+mix3)",
