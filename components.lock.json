@@ -57,7 +57,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "9ef3d07ede1f99ae5abd0a2ae224f879cb285120"
+      "commit": "9501ff6cf2b584a250a5297f3f7a38b541a1866e"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -90,11 +90,11 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "a50866728eec40577d6d7a066f5475b782ee4c84"
+      "commit": "5fce25f0ba2a91813f3abaded8c3815e140bfb91"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
-      "commit": "81cf96c250a38491ef487f234a23e3f2ee6c877d"
+      "commit": "41e3e96580538d50d379cab6fe050c770aece526"
     },
     "xr-dock": {
       "repository": "https://github.com/bitsk/xr-dock",
@@ -154,7 +154,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "ce605491ea8fdc91dd21291d3fc91f2927e1c12f"
+      "commit": "e7aa04666bedea00ec6e5edf1a85f07070294758"
     }
   }
 }
