@@ -33,7 +33,7 @@
     },
     "xr-head-tracking": {
       "repository": "https://github.com/bitsk/xr-head-tracking",
-      "commit": "e8a5abae558e3c3205db007ba2c95a6842202a1d",
+      "commit": "a523e2062fb81f949860b816b4c0772a9956350b",
       "public_headers_sha256": {
         "include/xr/head/production-v2/a081_qvr_pose.h": "482983abb888bead7f9b6f4324eb73c1123d9089d9029298a0e30aa5d66b57d2",
         "include/xr/head/production-v2/a081_tracking_client.h": "36869aa710f7d61cddde19c336a06cf4707b9bb2ccd978c6bb666ec6c3d2a3ba",
@@ -53,11 +53,11 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "76987f6bb204d6cfaaf23691970a0eae53eb0373"
+      "commit": "8f7ecdf5dd831aef5cb1d266e3fa859b37457f85"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "4307786eae11ed8d27ad8fd8c9049d3a042e8ec1"
+      "commit": "de8d8f4ed430310de520c3e97df3827541171165"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -73,7 +73,7 @@
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "50b0154f1951f57fa5041377036303f226e668e8"
+      "commit": "4060e466769ecafe58f43ba2aa0daa19153ae6e2"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
@@ -146,7 +146,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "30112f0fa3d19fe373cee71c09f44b21692c1c41"
+      "commit": "ec862337307ff3da01cd7b178cd3b6004b615396"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
