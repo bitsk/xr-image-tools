@@ -19,6 +19,7 @@
   ],
   "packages": [
     "xr-shell-direct",
+    "xr-lumen-vr700-profile",
     "xr-session-manager",
     "linux-image-xr-arm64",
     "openkylin-xr-defaults",
