@@ -67,6 +67,7 @@
     "pulseaudio-utils",
     "network-manager",
     "bluez",
+    "libspa-0.2-bluetooth",
     "upower",
     "libreoffice-writer",
     "libreoffice-calc",

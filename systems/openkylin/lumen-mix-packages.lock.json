@@ -692,6 +692,17 @@
     },
     {
       "layer": "base",
+      "package": "libfreeaptx0",
+      "version": "0.2.2-ok1",
+      "architecture": "arm64",
+      "file": "libfreeaptx0_0.2.2-ok1_arm64.deb",
+      "sha256": "69f04e60ab16bc68c84292a356b9439524703d2e77dde6a10b18c5f3c14bf49d",
+      "bytes": 12804,
+      "upstream": "openKylin 3.0",
+      "url": "https://archive.openkylin.top/openkylin/pool/main/libf/libfreeaptx/libfreeaptx0_0.2.2-ok1_arm64.deb"
+    },
+    {
+      "layer": "base",
       "package": "libfreehand-0.1-1",
       "version": "0.1.2-3+b1",
       "architecture": "arm64",
@@ -953,6 +964,39 @@
       "bytes": 1876572,
       "upstream": "openKylin 3.0",
       "url": "https://archive.openkylin.top/openkylin/pool/main/l/lapack/liblapack3_3.12.0-ok1_arm64.deb"
+    },
+    {
+      "layer": "base",
+      "package": "liblc3-1",
+      "version": "1.1.3+dfsg-ok1",
+      "architecture": "arm64",
+      "file": "liblc3-1_1.1.3+dfsg-ok1_arm64.deb",
+      "sha256": "544d2ad12b28557b2d9decdfc71263c04008d2ff61a25347b640755c30a1d54b",
+      "bytes": 87718,
+      "upstream": "openKylin 3.0",
+      "url": "https://archive.openkylin.top/openkylin/pool/main/libl/liblc3/liblc3-1_1.1.3+dfsg-ok1_arm64.deb"
+    },
+    {
+      "layer": "base",
+      "package": "libldacbt-abr2",
+      "version": "2.0.2.3+git20200429+ed310a0-ok1",
+      "architecture": "arm64",
+      "file": "libldacbt-abr2_2.0.2.3+git20200429+ed310a0-ok1_arm64.deb",
+      "sha256": "57c86b39e6eb94201e09da45becb65c1b281783a1648459223b8a3398cb0d445",
+      "bytes": 4574,
+      "upstream": "openKylin 3.0",
+      "url": "https://archive.openkylin.top/openkylin/pool/main/libl/libldac/libldacbt-abr2_2.0.2.3+git20200429+ed310a0-ok1_arm64.deb"
+    },
+    {
+      "layer": "base",
+      "package": "libldacbt-enc2",
+      "version": "2.0.2.3+git20200429+ed310a0-ok1",
+      "architecture": "arm64",
+      "file": "libldacbt-enc2_2.0.2.3+git20200429+ed310a0-ok1_arm64.deb",
+      "sha256": "229c2f236bfaa53795b63c7760046c3ef2aac496fac24130006dcd95a0b127e2",
+      "bytes": 26202,
+      "upstream": "openKylin 3.0",
+      "url": "https://archive.openkylin.top/openkylin/pool/main/libl/libldac/libldacbt-enc2_2.0.2.3+git20200429+ed310a0-ok1_arm64.deb"
     },
     {
       "layer": "base",
@@ -1462,6 +1506,17 @@
     },
     {
       "layer": "base",
+      "package": "libsbc1",
+      "version": "2.1-ok1",
+      "architecture": "arm64",
+      "file": "libsbc1_2.1-ok1_arm64.deb",
+      "sha256": "0f4dccad6be8fc76411731f20f44dc120057edc3ffe58c7d430c140b124ff7b9",
+      "bytes": 27970,
+      "upstream": "openKylin 3.0",
+      "url": "https://archive.openkylin.top/openkylin/pool/main/s/sbc/libsbc1_2.1-ok1_arm64.deb"
+    },
+    {
+      "layer": "base",
       "package": "libsdl2-2.0-0",
       "version": "2.30.0+dfsg-ok1",
       "architecture": "arm64",
@@ -1499,6 +1554,17 @@
       "sha256": "01a123c059dbf87cfee1f5380a6f051eb9b4c1ff677271ce0237fb3c052435db",
       "bytes": 24516,
       "upstream": "openKylin 3.0"
+    },
+    {
+      "layer": "base",
+      "package": "libspa-0.2-bluetooth",
+      "version": "1.6.2-ok5",
+      "architecture": "arm64",
+      "file": "libspa-0.2-bluetooth_1.6.2-ok5_arm64.deb",
+      "sha256": "a98df7f88ee90257aab3437b0ff07ecfb724da13372e7c8454d016e30d8ec847",
+      "bytes": 488356,
+      "upstream": "openKylin 3.0",
+      "url": "http://archive-proxy.factory.openkylin.top/kif/archive/proxy/build/3172/archive.build.openkylin.top_openkylin/pool/main/p/pipewire/libspa-0.2-bluetooth_1.6.2-ok5_arm64.deb"
     },
     {
       "layer": "base",
