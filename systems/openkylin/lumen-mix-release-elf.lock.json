@@ -13,13 +13,13 @@
     },
     "xr-system-ui": {
       "component": "xr-system-ui",
-      "commit": "307b09490c73e06d66e472acf60c61b0fd012449",
+      "commit": "2a2da7a75a684f5a5ad36134e24984dc44133d7e",
       "template_sha256": "1e4cac66cf7523428212064f6ea8cad9bcfb1446515005d634bdb9ed0ca06f68",
       "binaries": {
-        "/usr/bin/xr-system-ui": "ae99bbd28c49b4738c0f63b0172df5c7e622dfaf63602989fb6eabef1e88bdc2"
+        "/usr/bin/xr-system-ui": "7605dea8db3cd25225dc7a8c3a295600c1c5b21407e9cf0a2a4c3eb70e43699b"
       },
       "depends": "libc6 (>= 2.43), libgcc-s1, coreutils, xr-desktop-protocol-2, libglib2.0-bin, gsettings-desktop-schemas, xr-spatial-style-ukui (>= 0.2.6+xr2+lumen3)",
-      "package_sha256": "44866e9ac4528d33aa5be61b029b7933dbd5b5d6fe8d1854a0b93c879d9b4918",
+      "package_sha256": "09519695559f6d9822f6ca639f59680363927e88d8a0982d8e73734be80ad716",
       "sources": {
         "/usr/share/themes/XROS-Adwaita-dark/gtk-3.0/gtk.css": "portal/XROS-Adwaita-dark/gtk-3.0/gtk.css"
       },
@@ -29,23 +29,25 @@
     },
     "xr-settings": {
       "component": "xr-settings",
-      "commit": "fe97a415f972663e1bc917880938ac31b873e506",
+      "commit": "bccafc50d3fa2a666832a246cf332f51f8cb3712",
       "template_sha256": "07bd2929dcd772e6d96de2534ab78163d0cbd1ffafbc2356026bb0e5abedd941",
       "binaries": {
-        "/usr/bin/xr-settings": "615d56edc0ec56fac003d1e88438d4df0b065f182853d40d3f11e9c76df509a7"
+        "/usr/bin/xr-settings": "08a42bb14fcb9353896f10dfa6508cd0ef13011422a3020398d904066b31b911"
       },
-      "package_sha256": "93e82e47cff69e7d6282ed0a0bf494429e1e8f5f86161cbfcc78ebc653702af1",
+      "package_sha256": "ea0dcbdd775e27389141a93e680b4c90e536de653933f6daec2bfadd0f8d0365",
       "sources": {
         "/usr/share/icons/hicolor/256x256/apps/xr-skin-light_only.png": "share/skins/xr-skin-light_only.png",
         "/usr/share/icons/hicolor/256x256/apps/xr-skin-optical_crystal_core.png": "share/skins/xr-skin-optical_crystal_core.png",
         "/usr/share/icons/hicolor/256x256/apps/xr-skin-origami_sky_bird.png": "share/skins/xr-skin-origami_sky_bird.png",
-        "/usr/share/icons/hicolor/256x256/apps/xr-skin-porcelain_spirit.png": "share/skins/xr-skin-porcelain_spirit.png"
+        "/usr/share/icons/hicolor/256x256/apps/xr-skin-porcelain_spirit.png": "share/skins/xr-skin-porcelain_spirit.png",
+        "/usr/lib/systemd/user/xr-controller-settings.service": "share/xr-controller-settings.service"
       },
       "source_sha256": {
         "/usr/share/icons/hicolor/256x256/apps/xr-skin-light_only.png": "958b683abc311a948ad10479644dfbcd2197d2f2baaffc6992a00fc52712b355",
         "/usr/share/icons/hicolor/256x256/apps/xr-skin-optical_crystal_core.png": "4b3912d0ab6ccdf6f7176aeb9ed31c55b6562db0ca9a8ca44b4bde04188c3630",
         "/usr/share/icons/hicolor/256x256/apps/xr-skin-origami_sky_bird.png": "fa27426f1bb86fc2549ea78f3d083acf4c10c3a866a546ee0f7a6ce28d238679",
-        "/usr/share/icons/hicolor/256x256/apps/xr-skin-porcelain_spirit.png": "702965fbd695ae7c0b36ba19e5e1fcdc2bcc399db7f51e070468f088e4017498"
+        "/usr/share/icons/hicolor/256x256/apps/xr-skin-porcelain_spirit.png": "702965fbd695ae7c0b36ba19e5e1fcdc2bcc399db7f51e070468f088e4017498",
+        "/usr/lib/systemd/user/xr-controller-settings.service": "0065f5bb5671ff7b99c0fbaecfb0bfc6bc93b1c35dac1c6890eb783341933dc5"
       }
     },
     "xr-window-server": {
@@ -283,12 +285,13 @@
     },
     "xr-device-tools": {
       "component": "xr-device-io",
-      "commit": "2372e6306702641f23be3d8a4af84fa426c2018f",
+      "commit": "1beb4426200b50909d7f9175a79e702851623968",
       "template_sha256": "0d12a196f8f00260dc6da30e926064d2eb6d558df0496c192bb0f19167801559",
       "binaries": {
-        "/usr/bin/xr-controller-haptic-check": "1a3b123840e9d182cf6537aa106faf18b334a48abf3a96bbe2ff94d1bb3c9a83"
+        "/usr/bin/xr-controller-haptic-check": "9ff9d0e03b58144be97f1a2fd2aedf694cf1c0365b0a21cc40813bbabd4fec4b",
+        "/usr/bin/xr-controller-radio": "602eb41edc6b6c870b4256fbf6c4decdc7a88f4ec5b1787a9f9c2114c3e57c98"
       },
-      "package_sha256": "f4e9d723c200f56ee0c971f69ef1264554bdb4c21ffaab38409672890b1e6d59"
+      "package_sha256": "a90a2f5f1885fc12ccd840323a02c700de4f15a35a88464e8c9f40633b938db9"
     },
     "xr-agxrui-bridge": {
       "component": "xr-agxrui-bridge",

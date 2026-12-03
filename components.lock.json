@@ -7,7 +7,7 @@
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
-      "commit": "2372e6306702641f23be3d8a4af84fa426c2018f",
+      "commit": "1beb4426200b50909d7f9175a79e702851623968",
       "public_headers_sha256": {
         "include/xr/device/a081_camera_capture.hpp": "c1b836db81f0530e081bc757375a814ca2c9c181a576cd06755be51150cd878f",
         "include/xr/device/a081_camera_groups.hpp": "845efcbdd224a3fc7dc6b40053c2a949c69f28f118e830ad350a0901b60f92b4",
@@ -57,7 +57,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "f209effccf6a6625f5274fecc4bb675a6b55ed82"
+      "commit": "497b22cde6cb012285e2c01482e65b2b92892d58"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -90,7 +90,7 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "307b09490c73e06d66e472acf60c61b0fd012449"
+      "commit": "2a2da7a75a684f5a5ad36134e24984dc44133d7e"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
@@ -154,7 +154,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "fe97a415f972663e1bc917880938ac31b873e506"
+      "commit": "bccafc50d3fa2a666832a246cf332f51f8cb3712"
     }
   }
 }

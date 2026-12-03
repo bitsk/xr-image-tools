@@ -2170,13 +2170,13 @@
     {
       "layer": "board-mix",
       "package": "xr-device-tools",
-      "version": "0.1.32",
+      "version": "0.1.34",
       "architecture": "arm64",
-      "file": "xr-device-tools_0.1.32_arm64.deb",
-      "sha256": "f4e9d723c200f56ee0c971f69ef1264554bdb4c21ffaab38409672890b1e6d59",
-      "bytes": 67324,
+      "file": "xr-device-tools_0.1.34_arm64.deb",
+      "sha256": "a90a2f5f1885fc12ccd840323a02c700de4f15a35a88464e8c9f40633b938db9",
+      "bytes": 70608,
       "component": "xr-device-io",
-      "commit": "2372e6306702641f23be3d8a4af84fa426c2018f"
+      "commit": "1beb4426200b50909d7f9175a79e702851623968"
     },
     {
       "layer": "core",
@@ -2280,13 +2280,13 @@
     {
       "layer": "core",
       "package": "xr-lumen-session",
-      "version": "0.3.40+lumen1",
+      "version": "0.3.42+lumen1",
       "architecture": "all",
-      "file": "xr-lumen-session_0.3.40+lumen1_all.deb",
-      "sha256": "9bccf4c30745e0084e2ee4300d341322cdf0bdcb9874987946a2e596a77ab2f6",
-      "bytes": 10790,
+      "file": "xr-lumen-session_0.3.42+lumen1_all.deb",
+      "sha256": "02831bb94cc8f7692af8745243313958d45b08dd3ffcb88e402653c76e1e72f3",
+      "bytes": 12494,
       "component": "xr-session-manager",
-      "commit": "f209effccf6a6625f5274fecc4bb675a6b55ed82"
+      "commit": "497b22cde6cb012285e2c01482e65b2b92892d58"
     },
     {
       "layer": "board-mix",
@@ -2335,24 +2335,24 @@
     {
       "layer": "board-mix",
       "package": "xr-session-manager",
-      "version": "0.3.40+lumen1",
+      "version": "0.3.42+lumen1",
       "architecture": "all",
-      "file": "xr-session-manager_0.3.40+lumen1_all.deb",
-      "sha256": "94cd7feba33547b431c59025d669687e13e2c0fca71ddf9b72a767ffd2352519",
-      "bytes": 91278,
+      "file": "xr-session-manager_0.3.42+lumen1_all.deb",
+      "sha256": "5b65611e4b125110ac579c18da6a602b9fbc40d93ae7eb8c3f26ae058da11a41",
+      "bytes": 91666,
       "component": "xr-session-manager",
-      "commit": "f209effccf6a6625f5274fecc4bb675a6b55ed82"
+      "commit": "497b22cde6cb012285e2c01482e65b2b92892d58"
     },
     {
       "layer": "core",
       "package": "xr-settings",
-      "version": "1.0.3+mix1",
+      "version": "1.0.5+mix1",
       "architecture": "arm64",
-      "file": "xr-settings_1.0.3+mix1_arm64.deb",
-      "sha256": "93e82e47cff69e7d6282ed0a0bf494429e1e8f5f86161cbfcc78ebc653702af1",
-      "bytes": 323594,
+      "file": "xr-settings_1.0.5+mix1_arm64.deb",
+      "sha256": "ea0dcbdd775e27389141a93e680b4c90e536de653933f6daec2bfadd0f8d0365",
+      "bytes": 329656,
       "component": "xr-settings",
-      "commit": "fe97a415f972663e1bc917880938ac31b873e506"
+      "commit": "bccafc50d3fa2a666832a246cf332f51f8cb3712"
     },
     {
       "layer": "core",
@@ -2401,13 +2401,13 @@
     {
       "layer": "core",
       "package": "xr-system-ui",
-      "version": "0.3.8+lumen5",
+      "version": "0.3.8+lumen7",
       "architecture": "arm64",
-      "file": "xr-system-ui_0.3.8+lumen5_arm64.deb",
-      "sha256": "44866e9ac4528d33aa5be61b029b7933dbd5b5d6fe8d1854a0b93c879d9b4918",
-      "bytes": 1702360,
+      "file": "xr-system-ui_0.3.8+lumen7_arm64.deb",
+      "sha256": "09519695559f6d9822f6ca639f59680363927e88d8a0982d8e73734be80ad716",
+      "bytes": 1719546,
       "component": "xr-system-ui",
-      "commit": "307b09490c73e06d66e472acf60c61b0fd012449"
+      "commit": "2a2da7a75a684f5a5ad36134e24984dc44133d7e"
     },
     {
       "layer": "board-mix",
