@@ -7,7 +7,7 @@
     },
     "xr-device-io": {
       "repository": "https://github.com/bitsk/xr-device-io",
-      "commit": "1387ac55e9f84508e6b7a0b8ab8f0cb6dfa5da76",
+      "commit": "5622f0f22869e1bccd3b5eb6d55a04fbfbbb1557",
       "public_headers_sha256": {
         "include/xr/device/a081_camera_capture.hpp": "c1b836db81f0530e081bc757375a814ca2c9c181a576cd06755be51150cd878f",
         "include/xr/device/a081_camera_groups.hpp": "845efcbdd224a3fc7dc6b40053c2a949c69f28f118e830ad350a0901b60f92b4",
@@ -53,11 +53,11 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "b15b6f173e4e23c3c7f1ab6c412014006c1f199e"
+      "commit": "76987f6bb204d6cfaaf23691970a0eae53eb0373"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "6020d54f76a8748b9392d34f404c89c17f42fc87"
+      "commit": "4307786eae11ed8d27ad8fd8c9049d3a042e8ec1"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -154,7 +154,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "e7aa04666bedea00ec6e5edf1a85f07070294758"
+      "commit": "16dc228f4ca2521841da74232bad58db798d50a9"
     }
   }
 }
