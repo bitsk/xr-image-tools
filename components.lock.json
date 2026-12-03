@@ -53,7 +53,7 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "c3a0a86516cd62c7e21538e9acfe35a2c17ad95a"
+      "commit": "d074a292f383cb1e14225b3c254fbc52cbcc05f1"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
@@ -61,7 +61,7 @@
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
-      "commit": "4d5f4419dd6d06731ad5c0ef21008b1f944506b3"
+      "commit": "df3c0f76fd3f4d6862568ef8ba0ac3d85dae5270"
     },
     "xr-mesa": {
       "repository": "https://github.com/bitsk/xr-mesa",
@@ -114,7 +114,7 @@
     },
     "xr-cinema": {
       "repository": "https://github.com/bitsk/xr-cinema",
-      "commit": "82c319fdae527a319323381b99d8fc537d302daf"
+      "commit": "ef9847382af028164d89f7f8663327cdc7127439"
     },
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
@@ -134,7 +134,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "c274679280ac4d89503cf525722e092290d28c40"
+      "commit": "7e861121dc2d84a0cbe59bf168de0023f5ee0a2f"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
@@ -146,7 +146,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "88523252da71f80735853cce2cf78f8b4d4ef6b3"
+      "commit": "a86db485fecace4ca42ebe966f6c9eccc6a4ec06"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
