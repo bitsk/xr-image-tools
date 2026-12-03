@@ -53,6 +53,8 @@ def assemble(package, template, repo, recipe, entry, bins, out):
         subprocess.run(['dpkg-deb', '-R', template, d], check=True)
         control = d/'DEBIAN/control'
         control.write_text(re.sub(r'^Version: .+$', 'Version: ' + entry['version'], control.read_text(), flags=re.M))
+        control.write_text(re.sub(r'^Architecture: .+$', 'Architecture: ' + entry['architecture'],
+                                  control.read_text(), flags=re.M))
         if 'depends' in recipe:
             control.write_text(re.sub(r'^Depends: .+$', 'Depends: ' + recipe['depends'],
                                       control.read_text(), flags=re.M))

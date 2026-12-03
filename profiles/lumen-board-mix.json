@@ -67,7 +67,17 @@
     "pulseaudio-utils",
     "network-manager",
     "bluez",
-    "upower"
+    "upower",
+    "libreoffice-writer",
+    "libreoffice-calc",
+    "libreoffice-impress",
+    "libreoffice-gtk3",
+    "libreoffice-l10n-zh-cn",
+    "fonts-noto-cjk",
+    "fcitx5-frontend-gtk3",
+    "wps-office",
+    "bsdextrautils",
+    "xdg-utils"
   ],
   "vendor_bundles": []
 }

@@ -103,6 +103,10 @@ def install(base, base_sha256, archives, stage, runtime, extra):
         fi
     '''], devices)
     container(stage, runtime, [*guest, *apt, 'update'], mounts + devices)
+    # WPS's vendor postinst invokes hexdump and xdg-icon-resource before it registers its entries.
+    if 'wps-office' in packages:
+        container(stage, runtime, [*guest, *apt, '-y', '--no-install-recommends', 'install',
+                  'bsdextrautils', 'xdg-utils'], mounts + devices)
     container(stage, runtime, [*guest, *apt, '-y', '--no-install-recommends', 'install', *packages],
               mounts + devices)
     container(stage, runtime, [*guest, *apt, 'check'], mounts + devices)

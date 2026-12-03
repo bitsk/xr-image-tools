@@ -74,6 +74,13 @@ test -e "/usr/share/alsa/ucm2/conf.d/sm8250/Qiyu MIX WCD9385 DMIC.conf"
 test -e /usr/share/openxr/1/openxr_monado.json
 test -x /usr/bin/xr-controller-haptic-check
 test -x /usr/bin/xr-zhiwei
+test -x /usr/libexec/xr-agent-dsh/xr-zhiwei-applet
+grep -Fxq 'Slice=xr-cognitive.slice' /usr/lib/systemd/user/xr-zhiwei.service
+for app in libreoffice-writer libreoffice-calc libreoffice-impress wps-office-wps wps-office-et wps-office-wpp; do
+    grep -Eq '^Categories=.*Office;' "/usr/share/applications/$app.desktop"
+done
+fc-match -f '%{family}' ':lang=zh-cn' | grep -F 'Noto Sans CJK'
+libreoffice --headless --version
 for name in ffmpeg ffprobe brightnessctl powerprofilesctl wpctl pactl pw-cat pipewire wireplumber Xwayland pluma mate-terminal firefox fcitx5 nmcli bluetoothctl upower; do command -v "$name"; done
 ffmpeg -hide_banner -encoders >/tmp/encoders 2>&1
 grep -w h264_v4l2m2m /tmp/encoders

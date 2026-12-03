@@ -73,7 +73,7 @@
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "eb5bceb3377b758431401b8e351a1751c15353d3"
+      "commit": "caa3f456e5cd027af0101be772bb8520ad05a9c1"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
@@ -134,7 +134,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "574048fd42a576bc76df93a40a23e9a539c2f23c"
+      "commit": "c274679280ac4d89503cf525722e092290d28c40"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
@@ -142,7 +142,7 @@
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "77a8710cf2d4f5bf5de7d1191b4405a463b13ba2"
+      "commit": "7c0034d9beaeeaffc9b17b737cd2f36176258d42"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
@@ -154,7 +154,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "168c1b31f14ad317ac005b2941ed8ff22ec7a9c6"
+      "commit": "fe97a415f972663e1bc917880938ac31b873e506"
     }
   }
 }
