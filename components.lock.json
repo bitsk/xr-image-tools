@@ -57,7 +57,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "9501ff6cf2b584a250a5297f3f7a38b541a1866e"
+      "commit": "6020d54f76a8748b9392d34f404c89c17f42fc87"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
