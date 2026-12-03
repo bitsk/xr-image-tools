@@ -285,13 +285,13 @@
     },
     "xr-device-tools": {
       "component": "xr-device-io",
-      "commit": "1beb4426200b50909d7f9175a79e702851623968",
+      "commit": "1387ac55e9f84508e6b7a0b8ab8f0cb6dfa5da76",
       "template_sha256": "0d12a196f8f00260dc6da30e926064d2eb6d558df0496c192bb0f19167801559",
       "binaries": {
         "/usr/bin/xr-controller-haptic-check": "9ff9d0e03b58144be97f1a2fd2aedf694cf1c0365b0a21cc40813bbabd4fec4b",
-        "/usr/bin/xr-controller-radio": "602eb41edc6b6c870b4256fbf6c4decdc7a88f4ec5b1787a9f9c2114c3e57c98"
+        "/usr/bin/xr-controller-radio": "2be13a80e15d34012055fc08e0b87c622d88ae5d5284e28d9dcd08bfaa0a90c0"
       },
-      "package_sha256": "a90a2f5f1885fc12ccd840323a02c700de4f15a35a88464e8c9f40633b938db9"
+      "package_sha256": "0da8fd18aa9817ee37955216b219b3e49de3ecc0fd0954a9bf24f601d982c258"
     },
     "xr-agxrui-bridge": {
       "component": "xr-agxrui-bridge",

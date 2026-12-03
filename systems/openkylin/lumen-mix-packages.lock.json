@@ -2170,13 +2170,13 @@
     {
       "layer": "board-mix",
       "package": "xr-device-tools",
-      "version": "0.1.34",
+      "version": "0.1.35",
       "architecture": "arm64",
-      "file": "xr-device-tools_0.1.34_arm64.deb",
-      "sha256": "a90a2f5f1885fc12ccd840323a02c700de4f15a35a88464e8c9f40633b938db9",
-      "bytes": 70608,
+      "file": "xr-device-tools_0.1.35_arm64.deb",
+      "sha256": "0da8fd18aa9817ee37955216b219b3e49de3ecc0fd0954a9bf24f601d982c258",
+      "bytes": 70654,
       "component": "xr-device-io",
-      "commit": "1beb4426200b50909d7f9175a79e702851623968"
+      "commit": "1387ac55e9f84508e6b7a0b8ab8f0cb6dfa5da76"
     },
     {
       "layer": "core",
