@@ -13,7 +13,9 @@
     "xr-dock",
     "xr-system-ui",
     "xr-wayland",
-    "xr-session-manager"
+    "xr-session-manager",
+    "xr-settings",
+    "openkylin-xr-integration"
   ],
   "packages": [
     "xr-shell-session",
@@ -23,7 +25,11 @@
     "xr-system-ui",
     "xr-environment-qingkong",
     "xr-spatial-style-ukui",
-    "xr-diagnostic-tools"
+    "xr-diagnostic-tools",
+    "xr-settings",
+    "xr-lumen-session",
+    "xr-environment-aether",
+    "openkylin-xr-companion"
   ],
   "automatic_service_enable": false,
   "vendor_bundles": [],

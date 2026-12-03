@@ -3,10 +3,11 @@
 """Run the desktop in the selected WiVRn runtime without changing global state."""
 import argparse
 import ctypes
+import hashlib
+import sysconfig
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import time
@@ -20,64 +21,84 @@ def headset_connected():
          'io.github.wivrn.Server', 'HeadsetConnected'],
         capture_output=True, text=True, timeout=3)
     if status.returncode:
-        return None
+        raise RuntimeError(status.stderr.strip() or "WiVRn status query failed")
     value = status.stdout.strip()
     if value not in ('(<true>,)', '(<false>,)'):
         raise RuntimeError('Unexpected WiVRn headset status')
     return value == '(<true>,)'
 
 
-def resolve_runtime():
+def resolve_runtime(prefix):
     if os.environ.get('XR_RUNTIME_JSON'):
         candidates = [Path(os.environ['XR_RUNTIME_JSON'])]
     else:
         config = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config'))
-        candidates = [config / 'openxr/1/active_runtime.json',
+        candidates = [prefix / 'upstream/usr/share/openxr/1/openxr_wivrn.json',
+                      config / 'openxr/1/active_runtime.json',
                       Path('/etc/xdg/openxr/1/active_runtime.json'),
                       Path('/usr/local/share/openxr/1/openxr_wivrn.json'),
                       Path('/usr/share/openxr/1/openxr_wivrn.json')]
-    runtime = None
     for candidate in candidates:
-        try:
-            candidate = candidate.resolve(strict=True)
-            info = json.loads(candidate.read_text())['runtime']
-            if 'wivrn' not in (info.get('name', '') + info['library_path']).lower():
-                continue
-            library = Path(info['library_path'])
-            if not library.is_absolute():
-                library = candidate.parent / library
-            if library.is_file():
-                runtime = candidate
-                break
-        except (OSError, ValueError, KeyError, TypeError):
+        if not candidate.is_file():
             continue
-    if runtime is None:
-        raise RuntimeError('WiVRn runtime unavailable. Start WiVRn and connect the headset, '
-                           'or set XR_RUNTIME_JSON to its installed runtime manifest.')
-    return runtime
+        candidate = candidate.resolve(strict=True)
+        info = json.loads(candidate.read_text())['runtime']
+        if 'wivrn' not in (info.get('name', '') + info['library_path']).lower():
+            continue
+        library = candidate.parent / info['library_path']
+        if not library.is_file():
+            raise RuntimeError('Missing WiVRn runtime library: ' + str(library))
+        return candidate
+    raise RuntimeError('WiVRn runtime manifest unavailable. Check XR_RUNTIME_JSON and the installed runtime.')
 
 
 def main():
     parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--wait-for-headset', action='store_true')
+    parser.add_argument('--prefix', type=Path, default=Path('/usr'))
     options, arguments = parser.parse_known_args()
+    prefix = options.prefix.resolve()
+    runtime = resolve_runtime(prefix)
+    multiarch = sysconfig.get_config_var('MULTIARCH')
+    libs = prefix / 'upstream/usr/lib' / multiarch
+    loader = libs / 'libopenxr_loader.so.1'
+    if loader.is_file():
+        os.environ['LD_LIBRARY_PATH'] = os.pathsep.join(
+            [str(libs), str(libs/'wivrn'), *filter(None, [os.environ.get('LD_LIBRARY_PATH')])])
+    session = str(prefix / 'bin/xr-shell-session')
+    if not os.access(session, os.X_OK):
+        raise RuntimeError('Missing xr-shell-session')
     if options.check:
-        check = argparse.ArgumentParser(add_help=False)
-        check.add_argument('--prefix', default='/usr', type=Path)
-        opts = check.parse_args(arguments)
-        runtime = resolve_runtime()
-        ctypes.CDLL('libopenxr_loader.so.1')
-        for binary in ('xr-shell', 'xr-shellctl', 'xr-window-server', 'xr-dock', 'xr-system-ui'):
-            if not os.access(opts.prefix / 'bin' / binary, os.X_OK):
+        if arguments:
+            parser.error('unexpected arguments with --check')
+        getattr(ctypes.CDLL(str(loader) if loader.is_file() else 'libopenxr_loader.so.1'), 'xrGetInstanceProcAddr')
+        manifest = json.loads(runtime.read_text())['runtime']
+        getattr(ctypes.CDLL(str(runtime.parent / manifest['library_path'])), 'xrNegotiateLoaderRuntimeInterface')
+        for binary in ('xr-shell', 'xr-shellctl', 'xr-window-server', 'xr-dock', 'xr-system-ui',
+                       'xr-settings', 'xr-settingsd'):
+            if not os.access(prefix / 'bin' / binary, os.X_OK):
                 raise RuntimeError('Missing desktop executable: ' + binary)
-        if not (opts.prefix / 'share/xr/environments/qingkong/environment.json').is_file():
-            raise RuntimeError('Missing Qingkong environment')
-        if not shutil.which('xr-shell-session'):
-            raise RuntimeError('Missing xr-shell-session')
+        for name in ('qingkong', 'liuxia', 'xingye', 'lingtou'):
+            root = prefix / 'share/xr/environments' / name
+            theme = json.loads((root/'theme.json').read_text())
+            assets = [theme['cover']]
+            if theme['id'] != 'aether.' + name:
+                raise RuntimeError('Unexpected Aether identity: ' + name)
+            if name != 'lingtou':
+                texture = json.loads((root/'environment.json').read_text())['texture']
+                sky = theme['sky_field']
+                if sky['kind'] != 'equirectangular' or any(
+                        sky[key] != texture[key] for key in ('file', 'sha256', 'width', 'height')):
+                    raise RuntimeError('Aether panorama manifests disagree: ' + name)
+                assets.append(texture)
+            elif theme['sky_field']['kind'] != 'passthrough':
+                raise RuntimeError('Lingtou requires a passthrough sky')
+            for asset in assets:
+                with (root/asset['file']).open('rb') as file:
+                    if hashlib.file_digest(file, 'sha256').hexdigest() != asset['sha256']:
+                        raise RuntimeError('Aether checksum mismatch: ' + name)
         connected = headset_connected()
-        if connected is None:
-            raise RuntimeError('WiVRn is unavailable on this session bus')
         print(json.dumps(dict(desktop=True, runtime=runtime.name, headset_connected=connected)))
         return
 
@@ -86,10 +107,6 @@ def main():
         if time.monotonic() >= deadline:
             raise RuntimeError('Connect a headset in the WiVRn console before starting the XR desktop.')
         time.sleep(.2)
-    runtime = resolve_runtime()
-    session = shutil.which('xr-shell-session')
-    if session is None:
-        raise RuntimeError('Install xr-shell-session and the streaming desktop components.')
     # The streaming runtime owns tracking and environment composition.
     for key in ('XR_SYSTEM_CONTROLS_COMMAND', 'XR_SESSION_CONTROLS_FILE',
                 'XR_INPUT_STATUS_FILE', 'XR_SCENE_CONTROLS_STATUS_FILE',
@@ -108,7 +125,7 @@ def main():
     os.environ.setdefault('PULSE_SINK', 'wivrn.sink')
     os.environ.setdefault('PULSE_SOURCE', 'wivrn.source')
     print('Using WiVRn runtime: ' + str(runtime), flush=True)
-    os.execv(session, [session, *arguments])
+    os.execv(session, [session, '--prefix', str(prefix), '--wireless-stream-hmd', *arguments])
 
 
 if __name__ == '__main__':

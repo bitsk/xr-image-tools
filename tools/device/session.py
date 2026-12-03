@@ -56,6 +56,7 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prefix', type=Path, default=Path('/usr'))
     parser.add_argument('--environment', type=Path)
+    parser.add_argument('--wireless-stream-hmd', action='store_true')
     parser.add_argument('--state-directory', type=Path)
     parser.add_argument('--seconds', type=int, default=0)
     parser.add_argument('--view-scale', type=float, default=1.0,
@@ -68,6 +69,8 @@ def arguments():
     parser.add_argument('--launch-application', metavar='ID')
     parser.add_argument('--inside-private-bus', type=Path, help=argparse.SUPPRESS)
     opts = parser.parse_args()
+    if opts.wireless_stream_hmd and opts.environment:
+        parser.error('wireless sessions select their panorama through Aether')
     if opts.seconds < 0:
         parser.error('--seconds must be nonnegative')
     if not 0.1 <= opts.view_scale <= 1.0:
@@ -240,7 +243,7 @@ class Scene:
 
     def start(self, role, argv, environment):
         if environment.get('XR_DIAGNOSTIC_LOGS') == '1':
-            sys.path.insert(0, '/usr/lib/xr/diagnostics')
+            sys.path.insert(0, str(self.opts.prefix / 'lib/xr/diagnostics'))
             from log_pipe import open_log
             log = open_log(self.run / (role + '.log'), env=environment)
         else:
@@ -373,7 +376,7 @@ class Scene:
         raise RuntimeError('Dock and System UI did not publish their actual Shell scenes')
 
     def execute(self):
-        shell_socket = self.original / 'xr-desktop/shell.sock'
+        shell_socket = (self.private / 'runtime' if self.opts.wireless_stream_hmd else self.original) / 'xr-desktop/shell.sock'
         if shell_socket.exists():
             raise RuntimeError('An existing Shell socket is present; its owner must stop first')
         runtime = os.environ.get('XR_RUNTIME_JSON')
@@ -403,6 +406,11 @@ class Scene:
         # unchanged by Shell. It connects to the already running hardware runtime.
         shell_env = dict(os.environ)
         shell_env['XDG_RUNTIME_DIR'] = str(self.original)
+        if self.opts.wireless_stream_hmd:
+            shell_env['XDG_DATA_DIRS'] = str(self.opts.prefix/'share') + ':' + shell_env.get(
+                'XDG_DATA_DIRS', '/usr/local/share:/usr/share')
+            component_env['XDG_DATA_DIRS'] = shell_env['XDG_DATA_DIRS']
+            shell_env['XR_SPATIAL_ART_DIR'] = str(self.opts.prefix/'share/xr/art/qingkong')
         if shell_env.get('XR_SCENE_APPLICATION_ICD'):
             application_env = shell_env.copy()
             for key in ('PULSE_SERVER', 'PULSE_RUNTIME_PATH', 'PULSE_CLIENTCONFIG',
@@ -415,8 +423,13 @@ class Scene:
         if shell_env.get('XR_DIAGNOSTIC_LOGS') != '1':
             shell_env['RUST_LOG'] = 'off'
         argv = [self.opts.prefix / 'bin/xr-shell', '--components', '--component-socket', shell_socket,
-                '--environment', environment, '--capture-dir', captures,
+                '--capture-dir', captures,
                 '--ui-anchor', self.opts.ui_anchor, '--view-scale', str(self.opts.view_scale)]
+        if self.opts.wireless_stream_hmd:
+            argv.extend(['--wireless-stream-hmd', '--aether-environments',
+                         self.opts.prefix / 'share/xr/environments'])
+        else:
+            argv.extend(['--environment', environment])
         if self.opts.debug_input:
             argv.append('--debug-input')
         if self.opts.validation:
@@ -432,11 +445,16 @@ class Scene:
         self.wait_socket(self.private / 'runtime/xr-wayland-0', 'window-server')
         if not self.opts.no_ime:
             self.start_ime(component_env)
+        if self.opts.wireless_stream_hmd:
+            self.start('settingsd', [self.opts.prefix/'bin/xr-settingsd', '--wm', shell_socket,
+                       '--wivrn-bus', self.wivrn_bus], component_env)
+            self.wait_socket(self.private/'runtime/xr-settings/control.sock', 'settingsd')
         self.start('dock', [self.opts.prefix / 'bin/xr-dock', '--socket', shell_socket], component_env)
         ui_state = self.private / 'runtime/system-ui-state.json'
         (self.run / 'system-ui-state.json').symlink_to(ui_state)
         self.start('system-ui', [self.opts.prefix / 'bin/xr-system-ui', 'run', '--socket', shell_socket,
-                   '--state-file', ui_state, '--isolated-notifications'], component_env)
+                   '--state-file', ui_state, '--isolated-notifications',
+                   *(['--wireless-stream-hmd'] if self.opts.wireless_stream_hmd else [])], component_env)
         self.wait_scenes(shell_socket, shell_env)
         self.result.update(ready=True, ever_ready=True, phase='running',
                            xr_runtime_json=runtime, component_runtime=str(self.private / 'runtime'),
@@ -502,13 +520,13 @@ class Scene:
         # Only after Shell has ended its session and released its GPU do we
         # terminate remaining component children. Producer/runtime stay external.
         self.result['phase'] = 'draining-components'
-        for role in ('system-ui', 'dock', 'ime', 'window-server'):
+        for role in ('system-ui', 'dock', 'settingsd', 'ime', 'window-server'):
             process = self.processes.get(role)
             if process is not None and process.poll() is None:
                 process.terminate()
                 self.record('component-exit-requested', role=role, pid=process.pid)
         deadline = time.monotonic() + 4
-        for role in ('system-ui', 'dock', 'ime', 'window-server'):
+        for role in ('system-ui', 'dock', 'settingsd', 'ime', 'window-server'):
             process = self.processes.get(role)
             if process is None:
                 continue
@@ -550,6 +568,8 @@ def inside(opts):
         raise RuntimeError('The component bus is not isolated')
     (private / 'session-bus-address').write_text(bus + '\n')
     scene = Scene(opts, private, run, original)
+    if opts.wireless_stream_hmd:
+        scene.wivrn_bus = launch['wivrn_bus']
     scene.record_bus('inside-GetId', os.environ, bus_id=current_id)
     status = 1
     try:
@@ -576,7 +596,15 @@ def outer(opts):
     run.mkdir(mode=0o700)
     (state / 'latest').write_text(str(run) + '\n')
     original_bus = ''
-    if os.environ.get('DBUS_SESSION_BUS_ADDRESS'):
+    wivrn_bus = None
+    if opts.wireless_stream_hmd:
+        wivrn_bus = os.environ.get('DBUS_SESSION_BUS_ADDRESS')
+        if not wivrn_bus:
+            from urllib.parse import quote
+            if not (original / 'bus').is_socket():
+                raise RuntimeError('WiVRn requires a login session bus')
+            wivrn_bus = 'unix:path=' + quote(str(original / 'bus'))
+    if wivrn_bus or os.environ.get('DBUS_SESSION_BUS_ADDRESS'):
         original_bus = command(['gdbus', 'call', '--session', '--dest', 'org.freedesktop.DBus',
                                 '--object-path', '/org/freedesktop/DBus', '--method',
                                 'org.freedesktop.DBus.GetId'], os.environ)
@@ -591,6 +619,7 @@ def outer(opts):
         + ' "$@"' + (' 2>/dev/null' if os.environ.get('XR_DIAGNOSTIC_LOGS') != '1' else '') + '\n')
     bus_wrapper.chmod(0o700)
     atomic(run / 'launch.json', {'schema': 1, 'private': str(private),
+           'wivrn_bus': wivrn_bus,
            'original_runtime': str(original), 'original_bus_id': original_bus,
            'private_bus_socket': str(bus_socket), 'private_bus_wrapper': str(bus_wrapper),
            'owner_pid': os.getpid(), 'owner_birth': birth(os.getpid()),
