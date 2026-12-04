@@ -61,7 +61,7 @@
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
-      "commit": "c635cdfb0ba7556241643654758410350ff28f09"
+      "commit": "59d0a804edb24c44815e98569e580d7c202b8c6e"
     },
     "xr-mesa": {
       "repository": "https://github.com/bitsk/xr-mesa",
@@ -146,7 +146,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "ec862337307ff3da01cd7b178cd3b6004b615396"
+      "commit": "0780c99e6bfd878fbeea7fec7ddc261d9cf4b668"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
