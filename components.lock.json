@@ -53,7 +53,7 @@
     },
     "xr-monado": {
       "repository": "https://github.com/bitsk/xr-monado",
-      "commit": "c7cced4450bf938c781564c49e452bcf01bbcbcd"
+      "commit": "2c174af20b5e02276cc68747f78d2637cf78d64c"
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
@@ -102,7 +102,7 @@
     },
     "xr-environments": {
       "repository": "https://github.com/bitsk/xr-environments",
-      "commit": "b389818b2ed779e26efe109b9317f2c134bc7d7a"
+      "commit": "8ed2e6cb80d2af00e4154cece7551a479dbb54de"
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
@@ -146,7 +146,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "12ce014dcdac8e7cd4adacdf3751c1fe18e5a646"
+      "commit": "5f6ff7be7c2296993b29427d175939661a1fae04"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
