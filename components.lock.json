@@ -142,7 +142,7 @@
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "77426e875c46fa9cda4a57ad4b46c0d0f396c8e3"
+      "commit": "ac70a1d8ba19f88f21dd21a2819154a61a5ade40"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
