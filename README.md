@@ -124,3 +124,12 @@ HyperSpace 是 XR 空间桌面，Vultra 是其空间合成器，晴空是可选�
 `xr-build-components` 和 `xr-image-builder` 使用相同的发行版选择规则。`lumen-board-vr700`、`lumen-board-mix` 等 Lumen 专属 profile 直接使用根目录的 1.0 组件锁、构建配方和仓库清单。原有 Alpha profile 名默认使用 `series/alpha/` 内对应的完整输入集。
 
 同名 profile 可以显式选择发行版，例如 `xr-build-components plan --series lumen --profile vr700-kernel --architecture arm64 --output PLAN` 或 `--series alpha --profile vr700-kernel`。生成的构建记录包含所选组件锁、配方及 profile 的摘要。
+
+The Lumen VR700 board recipe verifies the Direct and native OpenXR package
+members against the recorded scanout baseline. Supply the ARM64 SDK CMake
+toolchain through `XR_MONADO_RUNTIME_TOOLCHAIN` in the component build
+environment and include its SHA-256 in `inputs`. A digest-locked
+`CMAKE_TOOLCHAIN_FILE` also serves as the runtime toolchain when both builds
+use the same SDK. The Debian build stages all native packages, then reuses the
+CMake directory for the scanout configuration. Package dependency generation
+runs on the final ELF files. The build manifest records the verified members.

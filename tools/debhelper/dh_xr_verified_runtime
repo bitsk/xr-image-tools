@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Install the verified Direct and native runtime before normal Debian dependency generation."""
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import tempfile
+
+source = Path.cwd()
+slot, = (path for path in source.glob('obj-*') if (path / 'CMakeCache.txt').is_file())
+def architecture_value(key):
+    return subprocess.check_output(['dpkg-architecture', '-a' + os.environ['XR_MONADO_RUNTIME_ARCH'],
+                                    '-q' + key], text=True).strip()
+
+
+architecture = architecture_value('DEB_HOST_MULTIARCH')
+strip = architecture_value('DEB_HOST_GNU_TYPE') + '-strip'
+direct = source / 'debian/xr-monado-direct'
+runtime = source / 'debian/xr-monado-native-runtime'
+if not direct.is_dir() or not runtime.is_dir():
+    raise SystemExit('Direct and native-runtime staging must precede the runtime rebuild')
+
+# Retain the source package's platform and driver selection. The tested scan
+# also includes the XCB target and the simulated device used by isolated replay.
+configure, = (line.strip().split(' -- ', 1)[1] for line in (source / 'debian/rules').read_text().splitlines()
+              if line.strip().startswith('dh_auto_configure -- '))
+options = shlex.split(configure)
+options.extend(['-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_INSTALL_LIBDIR=lib',
+                '-DBUILD_TESTING=ON', '-DXRT_FEATURE_TESTING=OFF',
+                '-DXRT_FEATURE_STEAMVR_PLUGIN=OFF', '-DXRT_HAVE_XCB=ON',
+                '-DXRT_BUILD_DRIVER_SIMULATED=ON'])
+# GCC records source and generated diagnostic file names in the ELF.
+release = ('-O3 -DNDEBUG'
+           f' -ffile-prefix-map={source}=/usr/src/xr/openkylin-xr-1.0/xr-monado'
+           f' -ffile-prefix-map={slot}=/usr/src/xr/build/lumen-unified/cmake-active/xr-monado')
+options.extend('-DCMAKE_' + lang + '_FLAGS_RELEASE=' + release for lang in ('C', 'CXX'))
+env = os.environ.copy()
+for name in ('CFLAGS', 'CPPFLAGS', 'CXXFLAGS', 'LDFLAGS'):
+    env.pop(name, None)
+with tempfile.TemporaryDirectory(dir=source / 'debian', prefix='runtime-sdk-') as directory:
+    toolchain = Path(directory) / 'toolchain.cmake'
+    # The shared Direct and libmonado targets use the same target CRT and
+    # sysroot search order as the SDK's executable links. The OpenXR module
+    # retains the source package's separate MODULE linker settings.
+    toolchain.write_text('include("$ENV{XR_MONADO_RUNTIME_TOOLCHAIN}")\n'
+                         'set(CMAKE_SHARED_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT}")\n')
+    env['CMAKE_TOOLCHAIN_FILE'] = str(toolchain)
+    subprocess.run(['cmake', '--fresh', '-G', 'Ninja', '-S', source, '-B', slot, *options], env=env, check=True)
+    subprocess.run(['cmake', '--build', slot, '--parallel', os.environ.get('CMAKE_BUILD_PARALLEL_LEVEL', '8'),
+                    '--target', 'vultra-direct', 'monado', 'openxr_monado', '--', '-d', 'keepdepfile'], env=env, check=True)
+
+    targets = slot / 'src/xrt/targets'
+    for package, target in [(direct, targets / 'vultra-direct/libvultra-direct.so'),
+                            (runtime, targets / 'openxr/libopenxr_monado.so'),
+                            (runtime, next(p for p in (targets / 'libmonado').glob('libmonado.so.*') if not p.is_symlink()))]:
+        destination = package / 'usr/lib' / architecture / target.name
+        if not destination.is_file() or destination.is_symlink():
+            raise SystemExit('Unexpected Debian library layout: ' + str(destination))
+        subprocess.run([strip, '--strip-unneeded',
+                        '--remove-section=.comment', '--remove-section=.note', '-o', destination, target], check=True)
+
+manifest = runtime / 'usr/share/openxr/1/openxr_monado.json'
+data = json.loads(manifest.read_bytes())
+for field in ('library_path', 'MND_libmonado_path'):
+    filename = Path(data['runtime'][field]).name
+    if not (runtime / 'usr/lib' / architecture / filename).exists():
+        raise SystemExit('OpenXR manifest member is missing: ' + filename)
+    data['runtime'][field] = f'../../../lib/{architecture}/{filename}'
+manifest.write_text(json.dumps(data, indent=2) + '\n')

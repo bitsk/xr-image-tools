@@ -320,6 +320,21 @@ def main():
             name, recipes['components'][name])
         component_env = dict(env)
         component_env.update(config.get('components', {}).get(name, {}))
+        runtime_members = recipe.get('runtime_members_by_profile', {}).get(args.profile, {})
+        runtime_packages_checked = set()
+        if runtime_members:
+            sdk = component_env.get('XR_MONADO_RUNTIME_TOOLCHAIN') or component_env.get('CMAKE_TOOLCHAIN_FILE')
+            if not sdk or not any(Path(i['path']).resolve() == Path(sdk).resolve() for i in config.get('inputs', [])):
+                raise ValueError('Supply the digest-locked Direct/runtime CMake toolchain')
+            helpers = ROOT / 'tools/debhelper'
+            addons = component_env.get('DH_EXTRA_ADDONS')
+            component_env.update(
+                XR_MONADO_RUNTIME_TOOLCHAIN=str(Path(sdk).resolve()),
+                XR_MONADO_RUNTIME_ARCH=arch,
+                DH_EXTRA_ADDONS=(addons + ',' if addons else '') + 'xr_verified_runtime',
+                PATH=str(helpers) + os.pathsep + component_env['PATH'],
+                PERL5LIB=os.pathsep.join(filter(None, (str(helpers), component_env.get('PERL5LIB')))),
+            )
         # Component SDK flags may extend the build, but cannot replace its
         # current contracts with headers from another checkout or sysroot.
         for flag in ('DEB_CFLAGS_MAINT_APPEND', 'DEB_CXXFLAGS_MAINT_APPEND'):
@@ -467,6 +482,11 @@ def main():
                                 raise ValueError('Conflicting package payload: ' + item.name)
                             shutil.copy2(item, destination)
                             command(['dpkg-deb', '-x', destination, sysroot], stdout=log)
+                            for member, expected in runtime_members.get(info['package'], {}).items():
+                                if digest(sysroot / member) != expected:
+                                    raise ValueError('Rebuilt runtime member differs from the tested profile: ' + member)
+                            if info['package'] in runtime_members:
+                                runtime_packages_checked.add(info['package'])
                 elif recipe['kind'] == 'vendor':
                     cache = component_env.get('XR_VENDOR_CACHE')
                     if not cache:
@@ -480,6 +500,10 @@ def main():
                         command(['dpkg-deb', '-x', packages / item.name, sysroot], stdout=log)
                 else:
                     raise ValueError('Unknown recipe kind for ' + name)
+            if runtime_members:
+                if runtime_packages_checked != set(runtime_members):
+                    raise ValueError('Missing packages for the verified runtime profile')
+                receipt.setdefault('verified_runtime_members', {})[name] = runtime_members
         except (subprocess.CalledProcessError, ValueError) as error:
             receipt.setdefault('failures', {})[name] = str(error)
             write(receipt_path, receipt)

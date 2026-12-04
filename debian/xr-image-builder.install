@@ -1,4 +1,5 @@
 tools/*.py usr/lib/xr/image-tools/tools/
+tools/debhelper usr/lib/xr/image-tools/tools/
 tools/qemu/*.sh usr/lib/xr/image-tools/tools/qemu/
 tools/common/*.sh usr/lib/xr/image-tools/tools/common/
 tools/common/*.py usr/lib/xr/image-tools/tools/common/
