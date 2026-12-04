@@ -11,11 +11,20 @@
     "xr-spatial-kit",
     "xr-hand-tracking",
     "xr-monado",
+    "xr-protocols",
+    "xr-input-avatars",
+    "xr-agent-avatar",
+    "hyperspace-wm",
+    "xr-agxrui-bridge",
+    "xr-synapse",
+    "xr-agent-dsh",
+    "vultra-compositor",
     "xr-shell",
     "xr-environments",
     "xr-dock",
     "xr-system-ui",
     "xr-wayland",
+    "xr-settings",
     "xr-session-manager",
     "xr-debug-console",
     "xr-image-tools",
@@ -35,7 +44,7 @@
     "xr-kernel": {
       "kind": "kernel-device",
       "device": "a081",
-      "version": "7.3.0+xr9"
+      "version": "7.3.0+xr11"
     },
     "xr-hexagonrpc": {
       "kind": "debian"
@@ -69,7 +78,8 @@
         "xr/head/production-v2/a081_qvr_pose.h",
         "xr/head/production-v2/a081_tracking_wire.h",
         "xr/head/production-v2/a081_tracking_client.h",
-        "xr/device/a081_controller_haptics.h"
+        "xr/device/a081_controller_haptics.h",
+        "xr/device/a081_haptic_client.hpp"
       ]
     },
     "xr-shell": {
@@ -105,9 +115,46 @@
     },
     "xr-mesa": {
       "kind": "mesa"
+    },
+    "xr-protocols": {
+      "kind": "debian"
+    },
+    "xr-input-avatars": {
+      "kind": "debian"
+    },
+    "xr-agent-avatar": {
+      "kind": "debian"
+    },
+    "hyperspace-wm": {
+      "kind": "debian"
+    },
+    "xr-agxrui-bridge": {
+      "kind": "debian"
+    },
+    "xr-agent-dsh": {
+      "kind": "debian"
+    },
+    "vultra-compositor": {
+      "kind": "debian"
+    },
+    "xr-synapse": {
+      "kind": "debian"
+    },
+    "xr-settings": {
+      "kind": "debian"
     }
   },
   "profile_recipes": {
+    "lumen-board-mix": {
+      "xr-debug-console": {
+        "kind": "debian",
+        "cargo_manifest": "backend/Cargo.toml",
+        "required_compiler_headers": [
+          "xr/device/passthrough-capture.hpp",
+          "xr/device/camera-preview.hpp"
+        ]
+      }
+    },
     "vr700-simulated": {
       "xr-monado": {
         "kind": "cmake-runtime",
@@ -204,7 +251,7 @@
       "xr-kernel": {
         "kind": "kernel-device",
         "device": "vr700",
-        "version": "7.3.0+xr.vr700.3"
+        "version": "7.3.0+xr.vr700.4"
       }
     },
     "saberv": {
@@ -221,10 +268,14 @@
         "kind": "source"
       }
     },
-    "quest-hand-assets": {
-      "xr-hand-tracking": {
-        "kind": "component-script",
-        "script": "tools/package-quest-assets.py"
+    "lumen-board-vr700": {
+      "xr-kernel": {
+        "kind": "kernel-device",
+        "device": "vr700",
+        "version": "7.3.0+xr.vr700.4"
+      },
+      "xr-vendor-assets": {
+        "kind": "source"
       }
     }
   }

@@ -57,6 +57,7 @@ def arguments():
     parser.add_argument('--prefix', type=Path, default=Path('/usr'))
     parser.add_argument('--environment', type=Path)
     parser.add_argument('--state-directory', type=Path)
+    parser.add_argument('--wireless-stream-hmd', action='store_true')
     parser.add_argument('--seconds', type=int, default=0)
     parser.add_argument('--view-scale', type=float, default=1.0,
                         help='Eye render size scale passed to Shell (0.1..1.0)')
@@ -286,7 +287,7 @@ class Scene:
             'DISPLAY': '', 'XAUTHORITY': '', 'SESSION_MANAGER': '', 'DESKTOP_STARTUP_ID': '',
             'XDG_RUNTIME_DIR': str(private / 'runtime'), 'XDG_CONFIG_HOME': str(private / 'config'),
             'XDG_STATE_HOME': str(private / 'state'), 'XDG_CACHE_HOME': str(private / 'cache'),
-            'XDG_DATA_HOME': str(private / 'data'), 'XDG_CURRENT_DESKTOP': 'UKUI',
+            'XDG_DATA_HOME': str(private / 'data'), 'XDG_CURRENT_DESKTOP': 'XROS:UKUI',
             'XDG_SESSION_TYPE': 'wayland', 'WAYLAND_DISPLAY': 'xr-wayland-0',
             'GDK_BACKEND': 'wayland', 'QT_QPA_PLATFORM': 'wayland', 'GTK_CSD': '0',
             'QT_WAYLAND_SHELL_INTEGRATION': 'xdg-shell', 'QT_QUICK_BACKEND': 'software',
@@ -362,16 +363,13 @@ class Scene:
             for role, process in self.processes.items():
                 if process.poll() is not None:
                     raise RuntimeError(role + ' exited before scene readiness')
-            try:
-                snapshot = json.loads(command([str(self.opts.prefix / 'bin/xr-shellctl'),
-                                              '--socket', str(shell_socket)], environment, 2))
-                peers = snapshot.get('payload', {}).get('components', [])
-                ready = {row['role'] for row in peers if row.get('node_count', 0) > 0}
-                if {'dock', 'system_ui'} <= ready:
-                    atomic(self.run / 'startup-snapshot.json', snapshot)
-                    return
-            except (RuntimeError, subprocess.TimeoutExpired, ValueError):
-                pass
+            snapshot = json.loads(command([str(self.opts.prefix / 'bin/xr-shellctl'),
+                                           '--socket', str(shell_socket)], environment, 2))
+            ready = {row['endpoint'] for row in snapshot['payload']['components']
+                     if row['role'] == 'shell_chrome' and row['node_count'] > 0}
+            if {'dock', 'system_ui'} <= ready:
+                atomic(self.run / 'startup-snapshot.json', snapshot)
+                return
             time.sleep(.1)
         raise RuntimeError('Dock and System UI did not publish their actual Shell scenes')
 
@@ -604,8 +602,11 @@ def outer(opts):
                'VK_ADD_LAYER_PATH', 'VK_INSTANCE_LAYERS', 'LD_LIBRARY_PATH',
                'DISABLE_GAMESCOPE_WSI', 'DISABLE_VULKAN_FDM_INJECTION_LAYER') if key in os.environ},
            'environment': str(opts.environment) if opts.environment else None})
-    argv = ['dbus-run-session', '--dbus-daemon=' + str(bus_wrapper), '--', sys.executable, str(Path(__file__).resolve()),
-            '--inside-private-bus', str(run), *sys.argv[1:]]
+    launcher = Path(__file__).resolve()
+    argv = ['dbus-run-session', '--dbus-daemon=' + str(bus_wrapper)]
+    if opts.wireless_stream_hmd:
+        argv.append('--config-file=' + str(launcher.with_name('wireless-session.conf')))
+    argv.extend(['--', sys.executable, str(launcher), '--inside-private-bus', str(run), *sys.argv[1:]])
     child = subprocess.Popen(argv, start_new_session=True)
     print('XR_SHELL_SESSION_RUN=' + str(run), flush=True)
     forwarded = False

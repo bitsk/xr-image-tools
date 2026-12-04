@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "suite": "lumen",
+  "architectures": [
+    "amd64",
+    "arm64",
+    "riscv64"
+  ],
+  "layers": {
+    "core": {
+      "profile": "lumen-core-generic",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "riscv64"
+      ]
+    },
+    "board-mix": {
+      "profile": "lumen-board-mix",
+      "architectures": [
+        "arm64"
+      ]
+    },
+    "board-vr700": {
+      "profile": "lumen-board-vr700",
+      "architectures": [
+        "arm64"
+      ]
+    },
+    "dev-qemu": {
+      "profile": "lumen-dev-qemu",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "riscv64"
+      ]
+    },
+    "base": {
+      "profile": null,
+      "architectures": [
+        "amd64",
+        "arm64"
+      ]
+    }
+  },
+  "packages": [],
+  "external_base_packages": [
+    {
+      "package": "libopenxr-loader1",
+      "version": "1.1.47~ds-2build1",
+      "architecture": "amd64",
+      "file": "libopenxr-loader1_1.1.47~ds-2build1_amd64.deb",
+      "sha256": "b914de85ad2d8633c1df70df4e1c493027f72636e51d70e791748d0cb55173c7",
+      "upstream": "https://archive.ubuntu.com/ubuntu/pool/universe/o/openxr-sdk-source/libopenxr-loader1_1.1.47~ds-2build1_amd64.deb"
+    },
+    {
+      "package": "nodejs",
+      "version": "24.13.0-1nodesource1",
+      "architecture": "arm64",
+      "file": "nodejs_24.13.0-1nodesource1_arm64.deb",
+      "sha256": "d37a4106ef096cbfc3808663dd186f8881b24787eb9d2797cec41b5c97d2cf61",
+      "upstream": "https://deb.nodesource.com/node_24.x/pool/main/n/nodejs/nodejs_24.13.0-1nodesource1_arm64.deb"
+    }
+  ]
+}

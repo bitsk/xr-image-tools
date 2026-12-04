@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "debug",
+  "components": [
+    "xr-kernel",
+    "xr-device-io",
+    "xr-head-tracking",
+    "xr-controller-tracking",
+    "xr-monado",
+    "xr-session-manager",
+    "xr-debug-console",
+    "openkylin-xr-integration",
+    "xr-mesa",
+    "xr-hexagonrpc"
+  ],
+  "vendor_libraries": "externally imported, never checked into this repository",
+  "automatic_service_enable": false,
+  "vendor_bundles": [
+    "firmware",
+    "qvr",
+    "controller",
+    "controller-dsp"
+  ]
+}

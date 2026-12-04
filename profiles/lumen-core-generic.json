@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "lumen-core-generic",
+  "device": "generic",
+  "architectures": [
+    "amd64",
+    "arm64",
+    "riscv64"
+  ],
+  "components": [
+    "xr-spatial-kit",
+    "xr-protocols",
+    "xr-input-avatars",
+    "xr-agent-avatar",
+    "hyperspace-wm",
+    "xr-agxrui-bridge",
+    "xr-synapse",
+    "xr-agent-dsh",
+    "vultra-compositor",
+    "xr-environments",
+    "xr-wayland",
+    "xr-dock",
+    "xr-system-ui",
+    "xr-settings",
+    "xr-session-manager"
+  ],
+  "packages": [
+    "xr-shell",
+    "xr-environment-qingkong",
+    "xr-environment-aether",
+    "xr-spatial-style-ukui",
+    "xr-window-server",
+    "xr-dock",
+    "xr-system-ui",
+    "xr-agxrui-bridge",
+    "xr-agent-dsh",
+    "xr-synapse",
+    "xr-settings",
+    "xr-lumen-session"
+  ],
+  "vendor_bundles": [],
+  "automatic_service_enable": false,
+  "automatic_device_install": false
+}

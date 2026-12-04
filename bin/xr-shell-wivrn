@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Run the desktop in the selected WiVRn runtime without changing global state."""
+import argparse
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -10,26 +12,22 @@ import sys
 import time
 
 
-def main():
-    arguments = sys.argv[1:]
-    wait = '--wait-for-headset' in arguments
-    if wait:
-        arguments.remove('--wait-for-headset')
-    # WiVRn starts the configured application before publishing headset_info
-    # on D-Bus. Only its automatic entry gets a bounded readiness grace period.
-    deadline = time.monotonic() + (15 if wait else 0)
-    while True:
-        status = subprocess.run(
-            ['gdbus', 'call', '--session', '--dest', 'io.github.wivrn.Server',
-             '--object-path', '/io/github/wivrn/Server',
-             '--method', 'org.freedesktop.DBus.Properties.Get',
-             'io.github.wivrn.Server', 'HeadsetConnected'],
-            capture_output=True, text=True, timeout=3)
-        if status.returncode == 0 and status.stdout.strip() == '(<true>,)':
-            break
-        if status.returncode or time.monotonic() >= deadline:
-            raise RuntimeError('Connect a headset in the WiVRn console before starting the XR desktop.')
-        time.sleep(.2)
+def headset_connected():
+    status = subprocess.run(
+        ['gdbus', 'call', '--session', '--dest', 'io.github.wivrn.Server',
+         '--object-path', '/io/github/wivrn/Server',
+         '--method', 'org.freedesktop.DBus.Properties.Get',
+         'io.github.wivrn.Server', 'HeadsetConnected'],
+        capture_output=True, text=True, timeout=3)
+    if status.returncode:
+        return None
+    value = status.stdout.strip()
+    if value not in ('(<true>,)', '(<false>,)'):
+        raise RuntimeError('Unexpected WiVRn headset status')
+    return value == '(<true>,)'
+
+
+def resolve_runtime():
     if os.environ.get('XR_RUNTIME_JSON'):
         candidates = [Path(os.environ['XR_RUNTIME_JSON'])]
     else:
@@ -56,6 +54,39 @@ def main():
     if runtime is None:
         raise RuntimeError('WiVRn runtime unavailable. Start WiVRn and connect the headset, '
                            'or set XR_RUNTIME_JSON to its installed runtime manifest.')
+    return runtime
+
+
+def main():
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--wait-for-headset', action='store_true')
+    options, arguments = parser.parse_known_args()
+    if options.check:
+        check = argparse.ArgumentParser(add_help=False)
+        check.add_argument('--prefix', default='/usr', type=Path)
+        opts = check.parse_args(arguments)
+        runtime = resolve_runtime()
+        ctypes.CDLL('libopenxr_loader.so.1')
+        for binary in ('xr-shell', 'xr-shellctl', 'xr-window-server', 'xr-dock', 'xr-system-ui'):
+            if not os.access(opts.prefix / 'bin' / binary, os.X_OK):
+                raise RuntimeError('Missing desktop executable: ' + binary)
+        if not (opts.prefix / 'share/xr/environments/qingkong/environment.json').is_file():
+            raise RuntimeError('Missing Qingkong environment')
+        if not shutil.which('xr-shell-session'):
+            raise RuntimeError('Missing xr-shell-session')
+        connected = headset_connected()
+        if connected is None:
+            raise RuntimeError('WiVRn is unavailable on this session bus')
+        print(json.dumps(dict(desktop=True, runtime=runtime.name, headset_connected=connected)))
+        return
+
+    deadline = time.monotonic() + (15 if options.wait_for_headset else 0)
+    while headset_connected() is not True:
+        if time.monotonic() >= deadline:
+            raise RuntimeError('Connect a headset in the WiVRn console before starting the XR desktop.')
+        time.sleep(.2)
+    runtime = resolve_runtime()
     session = shutil.which('xr-shell-session')
     if session is None:
         raise RuntimeError('Install xr-shell-session and the streaming desktop components.')
@@ -77,7 +108,7 @@ def main():
     os.environ.setdefault('PULSE_SINK', 'wivrn.sink')
     os.environ.setdefault('PULSE_SOURCE', 'wivrn.source')
     print('Using WiVRn runtime: ' + str(runtime), flush=True)
-    os.execv(session, [session, *arguments])
+    os.execv(session, [session, '--wireless-stream-hmd', *arguments])
 
 
 if __name__ == '__main__':

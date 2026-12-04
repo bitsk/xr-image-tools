@@ -19,7 +19,7 @@ def digest(path):
     return value.hexdigest()
 
 
-def export(manifest_path, output, selected, lock_digest, requested, expected_build_order):
+def export(manifest_path, output, selected, lock_digest, requested, expected_build_order, recipes_path=None):
     manifest_path = Path(manifest_path)
     manifest = json.loads(manifest_path.read_text())
     if manifest['component_lock_sha256'] != lock_digest:
@@ -32,8 +32,10 @@ def export(manifest_path, output, selected, lock_digest, requested, expected_bui
     audits = manifest.get('compiler_project_headers', {})
     if set(expected_build_order) - audits.keys():
         raise ValueError('Package manifest lacks actual compiler input audits')
-    recipes = json.loads((Path(__file__).resolve().parents[1] / 'build-recipes.json').read_text())
-    if manifest['recipes_sha256'] != digest(Path(__file__).resolve().parents[1] / 'build-recipes.json'):
+    if recipes_path is None:
+        recipes_path = Path(__file__).resolve().parents[1] / 'build-recipes.json'
+    recipes = json.loads(recipes_path.read_text())
+    if manifest['recipes_sha256'] != digest(recipes_path):
         raise ValueError('Package compiler requirements and composition recipes differ')
     for name in expected_build_order:
         recipe = recipes.get('profile_recipes', {}).get(manifest['profile'], {}).get(
@@ -46,6 +48,7 @@ def export(manifest_path, output, selected, lock_digest, requested, expected_bui
                 raise ValueError('Required compiler-read contract not verified: ' + contract)
     repository = output / 'packages'
     repository.mkdir()
+    architecture = manifest.get('architecture', 'arm64')
     payload_owners = {}
     packages = {}
     dependencies = {}
@@ -56,8 +59,13 @@ def export(manifest_path, output, selected, lock_digest, requested, expected_bui
         source = manifest_path.parent / 'packages' / name
         if not source.is_file() or source.is_symlink() or digest(source) != item['sha256']:
             raise ValueError('Package payload digest mismatch: ' + name)
-        if item['architecture'] not in ('all', 'arm64'):
-            raise ValueError('Foreign package in ARM64 composition: ' + name)
+        identity = subprocess.check_output(
+            ['dpkg-deb', '--show', '--showformat=${Package}\n${Version}\n${Architecture}\n', source],
+            text=True).splitlines()
+        if identity != [item['package'], item['version'], item['architecture']]:
+            raise ValueError('Package control fields differ from receipt: ' + name)
+        if item['architecture'] not in ('all', architecture):
+            raise ValueError('Foreign package in ' + architecture + ' composition: ' + name)
         package = item['package']
         if package in packages:
             raise ValueError('Multiple versions of a selected package: ' + package)

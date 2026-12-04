@@ -2,16 +2,23 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Build distribution packages from exact, independently owned Git snapshots."""
 import argparse
+from email.parser import Parser
 import gzip
+import fcntl
+import time
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
 import shlex
 import subprocess
+import tempfile
 import sys
 from storage import Guard, cleanup
+
+from lumen_profiles import distribution_inputs, resolve as resolve_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 space_guard = None
@@ -78,11 +85,44 @@ def audit_project_headers(repo, sources, prefix, lock, required=()):
     return observed
 
 
+def clean_output(out, days, apply):
+    receipt_file = out / 'build-manifest.json'
+    receipt = read(receipt_file)
+    if days < 0 or not receipt.get('components') or not receipt.get('recipes_sha256'):
+        raise ValueError('Expected a component build manifest and a nonnegative age')
+    if (out / '.xr-keep').exists() or time.time() - receipt_file.stat().st_mtime < days * 86400:
+        return
+    sources = out / 'sources'
+    for name in ('sources', 'sysroot', 'component-build', 'cargo-target', 'cmake', 'vendor-packages', 'logs'):
+        path = out / name
+        if not path.is_dir() or path.is_symlink() or any(path.rglob('.xr-keep')):
+            continue
+        if name != 'sources' and any(path.rglob('.git')):
+            continue
+        if name == 'sources':
+            dirty = False
+            for repo in sources.iterdir():
+                if not (repo / '.git').exists():
+                    continue
+                head = subprocess.check_output(['git', '-C', repo, 'rev-parse', 'HEAD'], text=True).strip()
+                state = subprocess.check_output(['git', '-C', repo, 'status', '--porcelain'], text=True)
+                if head != receipt['components'].get(repo.name, {}).get('commit') or state:
+                    dirty = True
+                    break
+            if dirty:
+                print('Keeping sources with local changes')
+                continue
+        print(('Removing ' if apply else 'Would remove ') + name)
+        if apply:
+            shutil.rmtree(path)
+
+
 def main():
     global space_guard
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index', 'cleanup'])
     parser.add_argument('--profile', default='vr-hands')
+    parser.add_argument('--architecture', choices=['amd64', 'arm64', 'riscv64'])
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--source-cache', type=Path,
                         help='Optional canonical Git object cache; dirty files are never read')
@@ -92,20 +132,49 @@ def main():
     parser.add_argument('--builder-commit', help='Exact builder source commit when running an installed tool')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--keep-going', action='store_true', help='Collect independent package build failures')
+    parser.add_argument('--series', choices=('alpha', 'lumen'),
+                        help='Select distribution inputs for a shared profile name')
     parser.add_argument('--apply', action='store_true', help='cleanup: execute the previewed reclamation')
     parser.add_argument('--scan', action='store_true', help='cleanup: inspect registered immediate child outputs')
-    parser.add_argument('--older-than-days', type=float, default=7, help='cleanup: minimum idle retention in days')
+    parser.add_argument('--older-than-days', type=float, help='cleanup: minimum idle retention in days')
     args = parser.parse_args()
     if args.command == 'cleanup':
-        print(json.dumps(cleanup(args.output, args.apply, args.older_than_days, args.scan), indent=2))
+        receipt_path = args.output / 'build-manifest.json'
+        receipt = read(receipt_path) if not args.scan and receipt_path.is_file() else {}
+        series_dir = distribution_inputs(ROOT, receipt.get('profile', args.profile), args.series)
+        days = args.older_than_days if args.older_than_days is not None else (0 if series_dir == ROOT else 7)
+        if not math.isfinite(days) or days < 0:
+            parser.error('Retention must be finite and nonnegative')
+        if args.scan or receipt.get('storage') or series_dir != ROOT:
+            print(json.dumps(cleanup(args.output, args.apply, days, args.scan), indent=2))
+        else:
+            if args.output.is_symlink():
+                parser.error('Expected a build directory')
+            fd = os.open(args.output, os.O_DIRECTORY)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                clean_output(args.output, days, args.apply)
+            finally:
+                os.close(fd)
         return
     if not args.profile or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-_' for c in args.profile):
         parser.error('Invalid profile identifier')
-    lock = read(ROOT / 'components.lock.json')
-    profile = read(ROOT / 'profiles' / (args.profile + '.json'))
-    recipes = read(ROOT / 'build-recipes.json')
+    inputs = distribution_inputs(ROOT, args.profile, args.series)
+    lock = read(inputs / 'components.lock.json')
+    profile, profile_hash = resolve_profile(inputs / 'profiles', args.profile)
+    config = read(args.environment) if args.environment else {}
+    if args.architecture and config.get('architecture') not in (None, args.architecture):
+        parser.error('Requested architecture conflicts with the toolchain')
+    if args.architecture:
+        config['architecture'] = args.architecture
+    if args.command == 'index':
+        config['architecture'] = read(args.output / 'build-manifest.json').get('architecture')
+    arch = config.get('architecture') or subprocess.check_output(['dpkg', '--print-architecture'], text=True).strip()
+    if profile.get('architectures') and arch not in profile['architectures']:
+        parser.error('Unsupported architecture for ' + args.profile + ': ' + arch)
+    recipes = read(inputs / 'build-recipes.json')
     selected = list(profile['components'])
-    registry = {r['repository']: r['url'] for r in read(ROOT / 'repositories.json')['repositories']}
+    registry = {r['repository']: r['url'] for r in read(inputs / 'repositories.json')['repositories']}
     builder_commit = args.builder_commit
     if not builder_commit and (ROOT/'builder-commit.txt').is_file():
         builder_commit=(ROOT/'builder-commit.txt').read_text().strip()
@@ -135,10 +204,13 @@ def main():
         space_guard = Guard(out)
         space_guard.acquire()
     out.mkdir(parents=True, exist_ok=True)
+    if args.command != 'index':
+        lock_fd = os.open(out, os.O_DIRECTORY)
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     receipt = dict(schema=1, profile=args.profile,
-                   profile_sha256=digest(ROOT / 'profiles' / (args.profile + '.json')),
-                   component_lock_sha256=digest(ROOT / 'components.lock.json'),
-                   recipes_sha256=digest(ROOT / 'build-recipes.json'),
+                   profile_sha256=profile_hash, architecture=arch,
+                   component_lock_sha256=digest(inputs / 'components.lock.json'),
+                   recipes_sha256=digest(inputs / 'build-recipes.json'),
                    components={name: lock['components'][name] for name in selected},
                    build_order=order, packages=[], hardware_validated=False,
                    device_write_performed=False)
@@ -147,6 +219,8 @@ def main():
         before = read(receipt_path)
         if before.get('profile_sha256') not in (None, receipt['profile_sha256']):
             parser.error('Resume would mix different profile inputs')
+        if before.get('architecture', arch) != arch:
+            parser.error('Resume would mix architectures')
         for field in ['component_lock_sha256', 'recipes_sha256', 'profile', 'components']:
             if before[field] != receipt[field]:
                 parser.error('Resume would mix different build inputs: ' + field)
@@ -196,7 +270,6 @@ def main():
     if args.command == 'checkout':
         space_guard.finish()
         return
-    config = read(args.environment) if args.environment else {}
     if args.environment:
         if (receipt.get('environment_sha256') is not None and
                 receipt['environment_sha256'] != digest(args.environment)):
@@ -256,12 +329,41 @@ def main():
             component_env[key] = env[key]
         component_env['CMAKE_PREFIX_PATH'] = str(prefix) + ':' + component_env.get('CMAKE_PREFIX_PATH', '')
         if config.get('architecture'):
-            component_env.setdefault('XR_CARGO_TARGET', 'aarch64-unknown-linux-gnu')
-            component_env.setdefault('CARGO_BUILD_TARGET', 'aarch64-unknown-linux-gnu')
-        component_env['XR_CARGO_TARGET_DIR'] = str(out / 'cargo-target' / name)
+            rust_target = {'arm64': 'aarch64-unknown-linux-gnu', 'amd64': 'x86_64-unknown-linux-gnu',
+                           'riscv64': 'riscv64gc-unknown-linux-gnu'}[arch]
+            component_env.setdefault('XR_CARGO_TARGET', rust_target)
+            component_env.setdefault('CARGO_BUILD_TARGET', rust_target)
+        component_env.setdefault('SDK_DIR', str(prefix / 'share/cargo/registry'))
+        for variable, crate in [('XR_COMPONENT_IPC_DIR', 'xr-component-ipc-1.0.0'),
+                                ('XR_PROTOCOLS_DIR', 'xr-protocols-1.0.0'),
+                                ('XR_SPATIAL_KIT_DIR', 'xr-spatial-kit-0.2.6')]:
+            sdk = prefix / 'share/cargo/registry' / crate
+            if sdk.is_dir():
+                component_env.setdefault(variable, str(sdk))
+        if 'LUMEN_BUILD_ROOT' in component_env:
+            target = str(Path(component_env['LUMEN_BUILD_ROOT']).resolve() / 'target')
+            component_env.update(XR_CARGO_TARGET_DIR=target, CARGO_TARGET_DIR=target)
+        else:
+            component_env['XR_CARGO_TARGET_DIR'] = str(out / 'cargo-target' / name)
         repo = sources / name
         try:
             with (logs / (name + '.log')).open('w') as log:
+                if name == 'xr-wayland':
+                    # The component's preparer checks the upstream crate digest and
+                    # applies the patches from this exact source checkout.
+                    smithay = sources / 'smithay-0.7.0'
+                    if not smithay.exists():
+                        archive = component_env.get('SMITHAY_CRATE')
+                        if not archive:
+                            cache = Path(component_env.get('CARGO_HOME', Path.home() / '.cargo'))
+                            archive = next(cache.glob('registry/cache/*/smithay-0.7.0.crate'), None)
+                        if not archive:
+                            raise ValueError('Supply the locked upstream crate with SMITHAY_CRATE')
+                        with tempfile.TemporaryDirectory(dir=sources) as temporary:
+                            prepared = Path(temporary) / smithay.name
+                            command([repo / 'tools/prepare-smithay', archive, prepared],
+                                    stdout=log, stderr=subprocess.STDOUT)
+                            prepared.rename(smithay)
                 cargo_manifest = repo / recipe.get('cargo_manifest', 'Cargo.toml')
                 if config.get('cargo_fetch', False) and cargo_manifest.is_file():
                     command(['cargo', 'fetch', '--locked', '--manifest-path', cargo_manifest],
@@ -339,15 +441,27 @@ def main():
                                 argv += ['--upstream-repo', component_env['XR_MESA_UPSTREAM_CACHE']]
                             command(argv, env=component_env, stdout=log, stderr=subprocess.STDOUT)
                     builds = [source / p for p in recipe.get('directories', ['.'])]
-                    for work in builds:
-                        argv = ['dpkg-buildpackage', '-b', '-us', '-uc']
+                    for step, work in enumerate(builds):
+                        changes = logs / (name + '-' + str(step) + '.changes')
+                        argv = ['dpkg-buildpackage', '-b', '-us', '-uc', '--changes-file=' + str(changes)]
                         if config.get('architecture'):
                             argv.append('-a' + config['architecture'])
                         if config.get('external_dependency_check') == 'explicit-cross-sysroot':
                             argv.append('-d')
                         command(argv, cwd=work, env=component_env, stdout=log, stderr=subprocess.STDOUT)
-                        for item in work.parent.glob('*.deb'):
+                        uploads = Parser().parsestr(changes.read_text())['Checksums-Sha256']
+                        for row in uploads.splitlines():
+                            if not row.strip():
+                                continue
+                            checksum, size, filename = row.split()
+                            if not filename.endswith('.deb'):
+                                continue
+                            if Path(filename).name != filename:
+                                raise ValueError('Invalid package path in changes file')
+                            item = work.parent / filename
                             info = package_info(item)
+                            if info['sha256'] != checksum or info['bytes'] != int(size):
+                                raise ValueError('Build output differs from changes file: ' + filename)
                             destination = packages / item.name
                             if destination.exists() and digest(destination) != info['sha256']:
                                 raise ValueError('Conflicting package payload: ' + item.name)
@@ -359,7 +473,7 @@ def main():
                         raise ValueError('Provide the verified XR_VENDOR_CACHE for OEM package inputs')
                     work = out / 'vendor-packages'
                     command([sys.executable, repo / 'tools/build-debs.py', '--cache', cache,
-                             '--lock', sources / 'openkylin-xr-integration/devices/a081/vendor.lock.json',
+                             '--lock', sources / 'openkylin-xr-integration/devices' / profile.get('device', 'a081') / 'vendor.lock.json',
                              '--output', work], env=component_env, stdout=log, stderr=subprocess.STDOUT)
                     for item in work.glob('*.deb'):
                         shutil.copy2(item, packages / item.name)
@@ -382,7 +496,7 @@ def main():
         write(receipt_path, receipt)
         print('Built ' + name, flush=True)
     index_args = [sys.executable, __file__, 'index', '--output', out,
-                  '--profile', args.profile]
+                  '--profile', args.profile, '--series', 'lumen' if inputs == ROOT else 'alpha']
     if builder_commit:
         index_args += ['--builder-commit', builder_commit]
     command(index_args)

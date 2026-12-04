@@ -23,3 +23,6 @@ repositories.json usr/lib/xr/image-tools/
 build-recipes.json usr/lib/xr/image-tools/
 bin/xr-build-components usr/bin/
 builder-commit.txt usr/lib/xr/image-tools/
+bin/xros-apt usr/bin/
+repo.lock.json usr/lib/xr/image-tools/
+series usr/lib/xr/image-tools/
