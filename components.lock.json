@@ -134,7 +134,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "1bbf2c35c4c887667944a1203bee64cf7d714ba0"
+      "commit": "0f4a10c7d1250b62a7908fd60c071deff8c1554a"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",

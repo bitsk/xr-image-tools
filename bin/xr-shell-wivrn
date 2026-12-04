@@ -108,7 +108,7 @@ def main():
     os.environ.setdefault('PULSE_SINK', 'wivrn.sink')
     os.environ.setdefault('PULSE_SOURCE', 'wivrn.source')
     print('Using WiVRn runtime: ' + str(runtime), flush=True)
-    os.execv(session, [session, *arguments])
+    os.execv(session, [session, '--wireless-stream-hmd', *arguments])
 
 
 if __name__ == '__main__':

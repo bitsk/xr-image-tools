@@ -1,3 +1,9 @@
+xr-image-tools (0.2.10+lumen2+wivrn1) unstable; urgency=medium
+
+  * Keep the workstation tablet-mode service on its login bus during wireless app launches.
+
+ -- bits <bigbits@hackx.cc>  Fri, 04 Dec 2026 11:34:59 +0800
+
 xr-image-tools (0.2.10+lumen2) unstable; urgency=medium
 
   * Export native package identities and sign the offline package lock.
