@@ -331,8 +331,6 @@ def main():
             component_env.update(
                 XR_MONADO_RUNTIME_TOOLCHAIN=str(Path(sdk).resolve()),
                 XR_MONADO_RUNTIME_ARCH=arch,
-                # The binding generator traverses string sets for alias paths.
-                PYTHONHASHSEED='0',
                 DH_EXTRA_ADDONS=(addons + ',' if addons else '') + 'xr_verified_runtime',
                 PATH=str(helpers) + os.pathsep + component_env['PATH'],
                 PERL5LIB=os.pathsep.join(filter(None, (str(helpers), component_env.get('PERL5LIB')))),
@@ -506,6 +504,8 @@ def main():
                 if runtime_packages_checked != set(runtime_members):
                     raise ValueError('Missing packages for the verified runtime profile')
                 receipt.setdefault('verified_runtime_members', {})[name] = runtime_members
+                generation, = work.glob('obj-*/xr-runtime-bindings/generation.json')
+                receipt.setdefault('runtime_binding_generation', {})[name] = read(generation)
         except (subprocess.CalledProcessError, ValueError) as error:
             receipt.setdefault('failures', {})[name] = str(error)
             write(receipt_path, receipt)

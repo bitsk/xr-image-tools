@@ -132,4 +132,6 @@ environment and include its SHA-256 in `inputs`. A digest-locked
 `CMAKE_TOOLCHAIN_FILE` also serves as the runtime toolchain when both builds
 use the same SDK. The Debian build stages all native packages, then reuses the
 CMake directory for the scanout configuration. Package dependency generation
-runs on the final ELF files. The build manifest records the verified members.
+runs on the final ELF files. The OpenXR binding generator traverses inherited
+profiles by name. The build manifest records its source and derived hashes,
+Python version, and the verified package members.

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Install the verified Direct and native runtime before normal Debian dependency generation."""
+import hashlib
 import json
 import os
 from pathlib import Path
 import shlex
+import shutil
+import sys
 import subprocess
 
 source = Path.cwd()
@@ -25,7 +28,28 @@ if not direct.is_dir() or not runtime.is_dir():
 # also includes the XCB target and the simulated device used by isolated replay.
 configure, = (line.strip().split(' -- ', 1)[1] for line in (source / 'debian/rules').read_text().splitlines()
               if line.strip().startswith('dh_auto_configure -- '))
+# OpenXR imports its generator through Monado's AUX_BINDINGS_DIR CMake
+# setting. Equal-priority parents must be traversed by name: Profile objects
+# in this set otherwise hash by identity, which varies even with a fixed seed.
+inputs = source / 'src/xrt/auxiliary/bindings'
+derived = slot / 'xr-runtime-bindings'
+derived.mkdir(exist_ok=True)
+original = (inputs / 'bindings.py').read_bytes()
+clause = b'            for parent in parent_profiles:\n'
+if original.count(clause) != 1:
+    raise SystemExit('Unexpected Monado parent-profile traversal')
+ordered = original.replace(clause, b'            for parent in sorted(parent_profiles, key=attrgetter("name")):\n')
+(derived / 'bindings.py').write_bytes(ordered)
+shutil.copyfile(inputs / 'bindings.json', derived / 'bindings.json')
+(derived / 'generation.json').write_text(json.dumps({
+    'parent_order': 'profile.name',
+    'source_sha256': hashlib.sha256(original).hexdigest(),
+    'derived_sha256': hashlib.sha256(ordered).hexdigest(),
+    'bindings_json_sha256': hashlib.sha256((derived / 'bindings.json').read_bytes()).hexdigest(),
+    'python_version': sys.version,
+}, indent=2) + '\n')
 options = shlex.split(configure)
+options.append('-DAUX_BINDINGS_DIR:PATH=' + str(derived))
 options.extend(['-DCMAKE_INSTALL_PREFIX=/usr', '-DCMAKE_INSTALL_LIBDIR=lib',
                 '-DBUILD_TESTING=ON', '-DXRT_FEATURE_TESTING=OFF',
                 '-DXRT_FEATURE_STEAMVR_PLUGIN=OFF', '-DXRT_HAVE_XCB=ON',
@@ -36,6 +60,7 @@ release = ('-O3 -DNDEBUG'
            f' -ffile-prefix-map={slot}=/usr/src/xr/build/lumen-unified/cmake-active/xr-monado')
 options.extend('-DCMAKE_' + lang + '_FLAGS_RELEASE=' + release for lang in ('C', 'CXX'))
 env = os.environ.copy()
+env['PYTHONHASHSEED'] = '0'
 for name in ('CFLAGS', 'CPPFLAGS', 'CXXFLAGS', 'LDFLAGS'):
     env.pop(name, None)
 toolchain = slot / 'xr-runtime-toolchain.cmake'
