@@ -44,7 +44,7 @@
     "xr-kernel": {
       "kind": "kernel-device",
       "device": "a081",
-      "version": "7.3.0+xr9"
+      "version": "7.3.0+xr11"
     },
     "xr-hexagonrpc": {
       "kind": "debian"
@@ -251,7 +251,7 @@
       "xr-kernel": {
         "kind": "kernel-device",
         "device": "vr700",
-        "version": "7.3.0+xr.vr700.2"
+        "version": "7.3.0+xr.vr700.4"
       }
     },
     "saberv": {
@@ -272,7 +272,7 @@
       "xr-kernel": {
         "kind": "kernel-device",
         "device": "vr700",
-        "version": "7.3.0+xr.vr700.2"
+        "version": "7.3.0+xr.vr700.4"
       },
       "xr-vendor-assets": {
         "kind": "source"
