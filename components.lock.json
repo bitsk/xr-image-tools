@@ -142,11 +142,11 @@
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "a02f7b95346205c620a2cf8df418ba4095635bd8"
+      "commit": "ac70a1d8ba19f88f21dd21a2819154a61a5ade40"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "3ce7ea4ebfa60cd350561774dfb46c02cba44d63"
+      "commit": "6054f57a47e52522ab0cc59acf28f3055bfe4a68"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
