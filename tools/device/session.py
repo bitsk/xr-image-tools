@@ -630,8 +630,11 @@ def outer(opts):
                'VK_ADD_LAYER_PATH', 'VK_INSTANCE_LAYERS', 'LD_LIBRARY_PATH',
                'DISABLE_GAMESCOPE_WSI', 'DISABLE_VULKAN_FDM_INJECTION_LAYER') if key in os.environ},
            'environment': str(opts.environment) if opts.environment else None})
-    argv = ['dbus-run-session', '--dbus-daemon=' + str(bus_wrapper), '--', sys.executable, str(Path(__file__).resolve()),
-            '--inside-private-bus', str(run), *sys.argv[1:]]
+    launcher = Path(__file__).resolve()
+    argv = ['dbus-run-session', '--dbus-daemon=' + str(bus_wrapper)]
+    if opts.wireless_stream_hmd:
+        argv.append('--config-file=' + str(launcher.with_name('wireless-session.conf')))
+    argv.extend(['--', sys.executable, str(launcher), '--inside-private-bus', str(run), *sys.argv[1:]])
     child = subprocess.Popen(argv, start_new_session=True)
     print('XR_SHELL_SESSION_RUN=' + str(run), flush=True)
     forwarded = False
