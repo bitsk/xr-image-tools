@@ -331,6 +331,8 @@ def main():
             component_env.update(
                 XR_MONADO_RUNTIME_TOOLCHAIN=str(Path(sdk).resolve()),
                 XR_MONADO_RUNTIME_ARCH=arch,
+                # The binding generator traverses string sets for alias paths.
+                PYTHONHASHSEED='0',
                 DH_EXTRA_ADDONS=(addons + ',' if addons else '') + 'xr_verified_runtime',
                 PATH=str(helpers) + os.pathsep + component_env['PATH'],
                 PERL5LIB=os.pathsep.join(filter(None, (str(helpers), component_env.get('PERL5LIB')))),

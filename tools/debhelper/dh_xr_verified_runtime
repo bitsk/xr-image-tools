@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import shlex
 import subprocess
-import tempfile
 
 source = Path.cwd()
 slot, = (path for path in source.glob('obj-*') if (path / 'CMakeCache.txt').is_file())
@@ -39,27 +38,26 @@ options.extend('-DCMAKE_' + lang + '_FLAGS_RELEASE=' + release for lang in ('C',
 env = os.environ.copy()
 for name in ('CFLAGS', 'CPPFLAGS', 'CXXFLAGS', 'LDFLAGS'):
     env.pop(name, None)
-with tempfile.TemporaryDirectory(dir=source / 'debian', prefix='runtime-sdk-') as directory:
-    toolchain = Path(directory) / 'toolchain.cmake'
-    # The shared Direct and libmonado targets use the same target CRT and
-    # sysroot search order as the SDK's executable links. The OpenXR module
-    # retains the source package's separate MODULE linker settings.
-    toolchain.write_text('include("$ENV{XR_MONADO_RUNTIME_TOOLCHAIN}")\n'
-                         'set(CMAKE_SHARED_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT}")\n')
-    env['CMAKE_TOOLCHAIN_FILE'] = str(toolchain)
-    subprocess.run(['cmake', '--fresh', '-G', 'Ninja', '-S', source, '-B', slot, *options], env=env, check=True)
-    subprocess.run(['cmake', '--build', slot, '--parallel', os.environ.get('CMAKE_BUILD_PARALLEL_LEVEL', '8'),
-                    '--target', 'vultra-direct', 'monado', 'openxr_monado', '--', '-d', 'keepdepfile'], env=env, check=True)
+toolchain = slot / 'xr-runtime-toolchain.cmake'
+# The shared Direct and libmonado targets use the same target CRT and
+# sysroot search order as the SDK's executable links. The OpenXR module
+# retains the source package's separate MODULE linker settings.
+toolchain.write_text('include("$ENV{XR_MONADO_RUNTIME_TOOLCHAIN}")\n'
+                     'set(CMAKE_SHARED_LINKER_FLAGS_INIT "${CMAKE_EXE_LINKER_FLAGS_INIT}")\n')
+env['CMAKE_TOOLCHAIN_FILE'] = str(toolchain)
+subprocess.run(['cmake', '--fresh', '-G', 'Ninja', '-S', source, '-B', slot, *options], env=env, check=True)
+subprocess.run(['cmake', '--build', slot, '--parallel', os.environ.get('CMAKE_BUILD_PARALLEL_LEVEL', '8'),
+                '--target', 'vultra-direct', 'monado', 'openxr_monado', '--', '-d', 'keepdepfile'], env=env, check=True)
 
-    targets = slot / 'src/xrt/targets'
-    for package, target in [(direct, targets / 'vultra-direct/libvultra-direct.so'),
-                            (runtime, targets / 'openxr/libopenxr_monado.so'),
-                            (runtime, next(p for p in (targets / 'libmonado').glob('libmonado.so.*') if not p.is_symlink()))]:
-        destination = package / 'usr/lib' / architecture / target.name
-        if not destination.is_file() or destination.is_symlink():
-            raise SystemExit('Unexpected Debian library layout: ' + str(destination))
-        subprocess.run([strip, '--strip-unneeded',
-                        '--remove-section=.comment', '--remove-section=.note', '-o', destination, target], check=True)
+targets = slot / 'src/xrt/targets'
+for package, target in [(direct, targets / 'vultra-direct/libvultra-direct.so'),
+                        (runtime, targets / 'openxr/libopenxr_monado.so'),
+                        (runtime, next(p for p in (targets / 'libmonado').glob('libmonado.so.*') if not p.is_symlink()))]:
+    destination = package / 'usr/lib' / architecture / target.name
+    if not destination.is_file() or destination.is_symlink():
+        raise SystemExit('Unexpected Debian library layout: ' + str(destination))
+    subprocess.run([strip, '--strip-unneeded',
+                    '--remove-section=.comment', '--remove-section=.note', '-o', destination, target], check=True)
 
 manifest = runtime / 'usr/share/openxr/1/openxr_monado.json'
 data = json.loads(manifest.read_bytes())
