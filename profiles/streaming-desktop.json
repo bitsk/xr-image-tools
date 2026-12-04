@@ -15,6 +15,8 @@
     "xr-wayland",
     "xr-session-manager",
     "xr-settings",
+    "xr-synapse",
+    "xr-agent-dsh",
     "openkylin-xr-integration"
   ],
   "packages": [
@@ -29,6 +31,9 @@
     "xr-settings",
     "xr-lumen-session",
     "xr-environment-aether",
+    "xr-synapse",
+    "xr-agxrui-bridge",
+    "xr-agent-dsh",
     "openkylin-xr-companion"
   ],
   "automatic_service_enable": false,
