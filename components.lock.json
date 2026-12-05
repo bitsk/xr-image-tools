@@ -106,7 +106,7 @@
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
-      "commit": "ca48d673e9f5cd295841946252e597fa6491eab1"
+      "commit": "cb5b1779051f2abd52884687ba630309a9dbec2a"
     },
     "xr-vendor-assets": {
       "repository": "https://github.com/bitsk/xr-vendor-assets",
