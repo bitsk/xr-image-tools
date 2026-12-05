@@ -84,12 +84,12 @@
       "runtime_members_by_profile": {
         "lumen-board-vr700": {
           "xr-monado-direct": {
-            "usr/lib/aarch64-linux-gnu/libvultra-direct.so": "53c18a9b50a7c2894e3d0932fee29f5d3eeed481c097d49630823a88825312ba",
+            "usr/lib/aarch64-linux-gnu/libvultra-direct.so": "a0570a2ae2108d276daf8e4b352970a45aa716e69650c289469875ddfdf14cfe",
             "usr/include/xrt/vultra_direct.h": "0565d1f169b083df9c967622989f806ca7e6680255d2588aa4842051021cfab0"
           },
           "xr-monado-native-runtime": {
             "usr/lib/aarch64-linux-gnu/libmonado.so.25.1.0": "2a2c38c2730a9fa86e844db8c4cfae118c43a420d5f55dbe50493d23b42ab15b",
-            "usr/lib/aarch64-linux-gnu/libopenxr_monado.so": "52d9ff9ae180915ca7b9087d0abe5c3e327678d7eabd76aed3ed1d2319280f74",
+            "usr/lib/aarch64-linux-gnu/libopenxr_monado.so": "e2bd4aedaf08a0a6fd49946f045d090b40926004d4b2733ee4b7c22ad7e241ee",
             "usr/share/openxr/1/openxr_monado.json": "5716885f4a0f363182103b8548facce41dc62d18ae0de9932bd7a84296a1f810"
           }
         }
