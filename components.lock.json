@@ -150,7 +150,7 @@
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
-      "commit": "d0e973ee1cb5209a1b77f10bbf1e4c74d4a5e3a5"
+      "commit": "89d389c0b0cc6537f28599960f7b5d6613fc980a"
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
