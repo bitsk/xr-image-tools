@@ -57,7 +57,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "e758ec61d20c85fc627b1ac93866de565eee7271"
+      "commit": "7b3b890b48f433d70484a18168f5d4755191b52a"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -150,11 +150,11 @@
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
-      "commit": "cd99651c54f617c00fc6cd155b12b3940796914d"
+      "commit": "6c38c16a537fa32548b70c0e005dfb542ffa8e85"
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "16dc228f4ca2521841da74232bad58db798d50a9"
+      "commit": "9fb846dcb38f40ab7623b2350036a7f4778ec0b2"
     }
   }
 }
