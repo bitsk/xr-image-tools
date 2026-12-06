@@ -146,11 +146,11 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "bcd98e34dbb0e47335d9167ffffd5a694ccb34dc"
+      "commit": "877bb7b9dfd3469b53b28d7b46e74764e578e496"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
-      "commit": "c3aaa08055473c9fee72118eaf26860b01ec7e9b"
+      "commit": "d0e973ee1cb5209a1b77f10bbf1e4c74d4a5e3a5"
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
