@@ -73,7 +73,7 @@
     },
     "openkylin-xr-integration": {
       "repository": "https://github.com/bitsk/openkylin-xr-integration",
-      "commit": "7835c176b3bc0a2059ea6fa7d637f15bffcc55a1"
+      "commit": "659c9091a23ab7107aafed88853f9f715ff5bb7d"
     },
     "xr-hand-tracking": {
       "repository": "https://github.com/bitsk/xr-hand-tracking",
