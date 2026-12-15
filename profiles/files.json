@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "files",
   "components": [
-    "xr-shell",
+    "xr-protocols",
     "xr-files"
   ],
   "packages": [

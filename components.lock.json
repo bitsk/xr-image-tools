@@ -118,7 +118,7 @@
     },
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
-      "commit": "476683391b408522b7a1fdd7d886bea2d7320a0e"
+      "commit": "e54b7f77f807bb36409037f967217533a104f44b"
     },
     "xr-protocols": {
       "repository": "https://github.com/bitsk/xr-protocols",
