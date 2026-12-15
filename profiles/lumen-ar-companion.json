@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "lumen-ar-companion",
+  "architectures": ["amd64"],
+  "components": [
+    "xr-monado",
+    "xr-protocols",
+    "xr-input-avatars",
+    "xr-agent-avatar",
+    "hyperspace-wm",
+    "xr-agxrui-bridge",
+    "xr-spatial-kit",
+    "vultra-compositor",
+    "xr-environments",
+    "xr-dock",
+    "xr-system-ui"
+  ],
+  "packages": ["openkylin-xr-companion-ar"],
+  "automatic_service_enable": false,
+  "automatic_device_install": false,
+  "vendor_bundles": []
+}

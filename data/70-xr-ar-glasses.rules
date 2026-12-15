@@ -1,0 +1,3 @@
+# HIDAPI with the libusb backend opens the USB device for the active local seat.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="3318", ATTR{idProduct}=="0428", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1bbb", ATTR{idProduct}=="af50", TAG+="uaccess"

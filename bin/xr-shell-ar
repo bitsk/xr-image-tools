@@ -1,0 +1,109 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Run an optical desktop on the glasses' current transport, without mode writes."""
+import argparse
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+
+def run(args, runtime):
+    prefix = args.prefix
+    bindir = prefix / 'bin'
+    socket = runtime / 'desktop.sock'
+    env = os.environ.copy()
+    env['XDG_DATA_DIRS'] = str(prefix / 'share') + ':' + (env.get('XDG_DATA_DIRS') or '/usr/local/share:/usr/share')
+    if prefix != Path('/usr'):
+        libraries = [str(prefix / 'lib')]
+        if env.get('LD_LIBRARY_PATH'):
+            libraries.append(env['LD_LIBRARY_PATH'])
+        env['LD_LIBRARY_PATH'] = ':'.join(libraries)
+    command = [bindir / 'xr-shell-direct', '--desktop-socket', socket]
+    if args.lease:
+        env['XRT_COMPOSITOR_WAYLAND_CONNECTOR'] = args.lease
+        command.extend(['--target', 'ar-dp'])
+    else:
+        if not env.get('DISPLAY'):
+            raise RuntimeError('ar-window needs a logged-in X11 or Xwayland desktop')
+        command.extend(['--target', 'ar-window'])
+    if args.frames is not None:
+        command.extend(['--frames', str(args.frames)])
+    if args.validation:
+        command.append('--validation')
+
+    stopping = False
+
+    def stop(signum, frame):
+        nonlocal stopping
+        stopping = True
+
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, stop)
+    children = []
+
+    def launch(argv):
+        child = subprocess.Popen(argv, env=env, start_new_session=True)
+        children.append(child)
+        return child
+
+    try:
+        shell = launch(command)
+        deadline = time.monotonic() + 15
+        while not socket.is_socket():
+            if stopping:
+                return 0
+            if shell.poll() is not None:
+                raise RuntimeError(f'AR compositor exited before desktop readiness ({shell.returncode})')
+            if time.monotonic() >= deadline:
+                raise TimeoutError('AR desktop readiness timed out')
+            time.sleep(0.04)
+        launch([bindir / 'xr-system-ui', 'run', '--socket', socket, '--state-file', runtime / 'ui.json'])
+        launch([bindir / 'xr-dock', '--socket', socket])
+        while not stopping and shell.poll() is None:
+            for component in children[1:]:
+                if component.poll() is not None:
+                    # The compositor announces shutdown before it drains Vulkan.
+                    try:
+                        return shell.wait(timeout=3) or component.returncode
+                    except subprocess.TimeoutExpired:
+                        raise RuntimeError(f'{component.args[0].name} exited early ({component.returncode})')
+            time.sleep(0.1)
+        return shell.returncode if not stopping else 0
+    finally:
+        # Close the desktop first so both clients can release their scenes.
+        for child in children:
+            if child.poll() is None:
+                if child is children[0]:
+                    child.send_signal(signal.SIGINT)
+                try:
+                    child.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait()
+                    print(f'{child.args[0].name} did not shut down cleanly', file=sys.stderr)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prefix', type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument('--lease', metavar='CONNECTOR', help='require a Wayland DRM lease for this SBS connector')
+    parser.add_argument('--frames', type=int, help='exit after this many frames')
+    parser.add_argument('--validation', action='store_true', help='enable Vulkan validation')
+    args = parser.parse_args()
+    if args.frames is not None and args.frames <= 0:
+        parser.error('--frames must be positive')
+    if not os.environ.get('XDG_RUNTIME_DIR'):
+        parser.error('run from the logged-in desktop session')
+    with tempfile.TemporaryDirectory(dir=os.environ['XDG_RUNTIME_DIR'], prefix='xr-ar-') as tmp:
+        return run(args, Path(tmp))
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (OSError, RuntimeError) as error:
+        sys.exit(f'xr-shell-ar: {error}')

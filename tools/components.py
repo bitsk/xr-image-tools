@@ -18,7 +18,7 @@ import tempfile
 import sys
 from storage import Guard, cleanup
 
-from lumen_profiles import distribution_inputs, resolve as resolve_profile
+from lumen_profiles import distribution_inputs, locked_components, resolve as resolve_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 space_guard = None
@@ -161,6 +161,7 @@ def main():
         parser.error('Invalid profile identifier')
     inputs = distribution_inputs(ROOT, args.profile, args.series)
     lock = read(inputs / 'components.lock.json')
+    lock['components'] = locked_components(lock, args.profile)
     profile, profile_hash = resolve_profile(inputs / 'profiles', args.profile)
     config = read(args.environment) if args.environment else {}
     if args.architecture and config.get('architecture') not in (None, args.architecture):

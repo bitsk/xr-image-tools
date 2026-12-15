@@ -1,5 +1,12 @@
 {
   "schema": 1,
+  "profile_commits": {
+    "lumen-ar-companion": {
+      "xr-monado": "107718cf4c48d612c37e853d4b7295f2f90d9bf3",
+      "xr-protocols": "eda59da10d43adb17ec000cec89b8977a3cfd0f2",
+      "vultra-compositor": "8618fdfbff8237149f3866fd7f557e112d95a69c"
+    }
+  },
   "components": {
     "xr-kernel": {
       "repository": "https://github.com/bitsk/xr-kernel",

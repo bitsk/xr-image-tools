@@ -158,6 +158,23 @@
     }
   },
   "profile_recipes": {
+    "lumen-ar-companion": {
+      "xr-monado": {"kind": "source"},
+      "xr-protocols": {"kind": "source"},
+      "xr-input-avatars": {"kind": "source"},
+      "xr-agent-avatar": {"kind": "source"},
+      "hyperspace-wm": {"kind": "source"},
+      "xr-agxrui-bridge": {"kind": "source"},
+      "xr-spatial-kit": {"kind": "source"},
+      "vultra-compositor": {"kind": "source"},
+      "xr-environments": {"kind": "source"},
+      "xr-dock": {"kind": "source"},
+      "xr-system-ui": {"kind": "source"},
+      "xr-image-tools": {
+        "kind": "component-script",
+        "script": "tools/build_ar_companion.py"
+      }
+    },
     "lumen-board-mix": {
       "xr-debug-console": {
         "kind": "debian",

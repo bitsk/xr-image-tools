@@ -3,7 +3,7 @@
 """Extensible system adapter, model overlay and exact-component composition."""
 import argparse,hashlib,io,json,shutil,subprocess,sys,tarfile
 from pathlib import Path,PurePosixPath
-from lumen_profiles import distribution_inputs, resolve as resolve_profile
+from lumen_profiles import distribution_inputs, locked_components, resolve as resolve_profile
 from vendor import verify_cache
 from package_bundle import export as export_packages
 from storage import Guard
@@ -44,6 +44,7 @@ arch=a.architecture or ('amd64' if virtual else adapter.get('architecture','arm6
 if arch not in profile.get('architectures',[adapter.get('architecture','arm64')]):p.error('Unsupported architecture for this profile')
 if is_openkylin:adapter={**adapter,'architecture':arch}
 locks=load(inputs/'components.lock.json')
+locks['components']=locked_components(locks,profile_id)
 recipes=load(inputs/'build-recipes.json')
 selected={n:locks['components'][n] for n in profile['components']}
 board_packages=model.get('openkylin_packages',[]) if is_openkylin else []

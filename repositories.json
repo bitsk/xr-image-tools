@@ -178,6 +178,7 @@
       ],
       "binary_packages": [
         "xr-image-builder",
+        "openkylin-xr-companion-ar",
         "xr-shell-session",
         "xros-qemu-guest"
       ],

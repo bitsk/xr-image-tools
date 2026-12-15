@@ -5,6 +5,16 @@ import json
 import re
 
 
+def locked_components(lock, profile):
+    """Resolve a host or board revision without changing other hardware baselines."""
+    components = lock['components'].copy()
+    for name, commit in lock.get('profile_commits', {}).get(profile, {}).items():
+        if not re.fullmatch('[0-9a-f]{40}', commit):
+            raise ValueError('Invalid profile commit for ' + name)
+        components[name] = dict(components[name], commit=commit)
+    return components
+
+
 def distribution_inputs(root, profile, series):
     """Keep existing Alpha profiles on their published inputs and select Lumen overlays directly."""
     alpha = root / 'series' / 'alpha'

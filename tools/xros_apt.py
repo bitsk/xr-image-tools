@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 from components import ROOT, digest, package_info, read, write
-from lumen_profiles import resolve
+from lumen_profiles import locked_components, resolve
 
 
 def records(raw):
@@ -20,17 +20,18 @@ def records(raw):
 
 
 def populate(root, lock, manifests, signer, base_packages):
-    locks = read(ROOT / 'components.lock.json')['components']
+    source_lock = read(ROOT / 'components.lock.json')
     source_hash = digest(ROOT / 'components.lock.json')
     recipe_hash = digest(ROOT / 'build-recipes.json')
     registry = read(ROOT / 'repositories.json')['repositories']
     builder = ROOT / 'builder-commit.txt'
     commit = builder.read_text().strip() if builder.exists() else subprocess.check_output(
         ['git', '-C', ROOT, 'rev-parse', 'HEAD'], text=True).strip()
-    locks['xr-image-tools'] = dict(repository='https://github.com/bitsk/xr-image-tools', commit=commit)
+    source_lock['components']['xr-image-tools'] = dict(repository='https://github.com/bitsk/xr-image-tools', commit=commit)
     packages = {}
     for path in manifests:
         build = read(path)
+        locks = locked_components(source_lock, build['profile'])
         layer = next((name for name, spec in lock['layers'].items()
                       if spec['profile'] == build['profile']), None)
         if layer is None:
