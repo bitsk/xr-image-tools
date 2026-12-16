@@ -98,9 +98,14 @@ def main():
     entry.unlink(missing_ok=True)
     entry.symlink_to('../lib/openkylin-xr/ar/bin/xr-shell-ar')
     dependencies = output('dpkg-shlibdeps', '-O', *binaries, cwd=root).removeprefix('shlibs:Depends=')
+    # Git hashes identify inputs but have no Debian upgrade order. Every
+    # published lock advances the first-parent history of the builder.
+    if output('git', 'rev-parse', '--is-shallow-repository', cwd=root) == 'true':
+        raise RuntimeError('AR package numbering needs the full xr-image-tools history')
+    build = output('git', 'rev-list', '--count', '--first-parent', 'HEAD', cwd=root)
     revision = output('git', 'rev-parse', '--short=12', 'HEAD', cwd=root)
     (package / 'DEBIAN/control').write_text(f'''Package: openkylin-xr-companion-ar
-Version: 1.0.0~ar1+git{revision}
+Version: 1.0.0~ar2+build{build}.git{revision}
 Architecture: amd64
 Maintainer: openKylin XR SIG <xr@lists.openkylin.top>
 Depends: python3, python3-dbus, python3-gi, {dependencies}

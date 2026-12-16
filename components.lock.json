@@ -143,7 +143,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "3a24d8e6476a0390ebad2fda20bc7b3c200e18ce"
+      "commit": "b9d2b23f7e1f163e5823b7b15368f30300ee43dd"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
@@ -155,7 +155,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "4a215f4d57e051acf9379bf39ac15c90ce473aec"
+      "commit": "f76750356a9b1d19c08740effece7e106b010002"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
@@ -189,8 +189,8 @@
     },
     "hyperspace-wm": {
       "source": "hyperspace-wm",
-      "version": "1.0.0~lumen8+wivrn1+damage7",
-      "inputs_sha256": "5a270ea03119df92d6b9bc64df859474c47a5839c41ce8c2ac121b5fb0b9477a"
+      "version": "1.0.0~lumen8+wivrn1+damage8",
+      "inputs_sha256": "786af61a340759f3a4602833c85b5fe4fb95ee8fed16169548fea3256161db1c"
     },
     "xr-agxrui-bridge": {
       "source": "xr-agxrui-bridge",
@@ -204,8 +204,8 @@
     },
     "vultra-compositor": {
       "source": "xr-shell",
-      "version": "0.3.28+lumen43",
-      "inputs_sha256": "fe58ed11e05fb04338e9806764b87b0bcdd2791db5e3d7bdfef386b409a88d53"
+      "version": "0.3.28+lumen44",
+      "inputs_sha256": "04651a0b967618c58a8006d28a654fe3277854098c255d09a0c27c478beca074"
     },
     "xr-synapse": {
       "source": "xr-synapse",
