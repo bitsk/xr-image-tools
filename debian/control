@@ -10,7 +10,7 @@ Vcs-Browser: https://github.com/bitsk/xr-image-tools
 
 Package: xr-image-builder
 Architecture: all
-Depends: ${misc:Depends}, python3, dpkg-dev, apt-utils, gpg, git, debootstrap, xz-utils, zstd, tar, squashfs-tools-ng, xorriso, openkylin-xr-defaults
+Depends: ${misc:Depends}, python3, python3 (>= 3.11) | python3-tomli, dpkg-dev, apt-utils, gpg, git, debootstrap, xz-utils, zstd, tar, squashfs-tools-ng, xorriso, openkylin-xr-defaults
 Description: XR multi-system image preparation and composition tools
  Independently maintained XR component for openKylin integration.
 

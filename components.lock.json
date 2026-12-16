@@ -99,15 +99,15 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "dc7a1ef952ad19da2e711e7b9943eee470872a8f"
+      "commit": "d6f6e9a18e276079e6e0a57bcab7e89c95423f67"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
-      "commit": "b404db3fca7d737a27deb8e7f4fbe0735b1f2a03"
+      "commit": "db49abed5e8a41d179243d53f281d441f0d7abcb"
     },
     "xr-dock": {
       "repository": "https://github.com/bitsk/xr-dock",
-      "commit": "a8c0485acfbe4db86532d236af2acc9d6dbca74b"
+      "commit": "3e45a3495addb69758754c75dfa0fedbe3ec1f7a"
     },
     "xr-environments": {
       "repository": "https://github.com/bitsk/xr-environments",
@@ -115,7 +115,7 @@
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
-      "commit": "c577ef2acc0a7790526a1c4d902122a3d2dfe06b"
+      "commit": "75282a6b44169673d8c92491c2bbf3faf8fdeaf5"
     },
     "xr-vendor-assets": {
       "repository": "https://github.com/bitsk/xr-vendor-assets",
@@ -123,15 +123,15 @@
     },
     "xr-cinema": {
       "repository": "https://github.com/bitsk/xr-cinema",
-      "commit": "ef9847382af028164d89f7f8663327cdc7127439"
+      "commit": "3071c37905295b0ad1a58e99510339808e9947c4"
     },
     "xr-files": {
       "repository": "https://github.com/bitsk/xr-files",
-      "commit": "e54b7f77f807bb36409037f967217533a104f44b"
+      "commit": "5748b7b1fd0a72f7fec545989f71c04394315ed8"
     },
     "xr-protocols": {
       "repository": "https://github.com/bitsk/xr-protocols",
-      "commit": "85cc1f522bfff874e0a6608876599c0ba846331e"
+      "commit": "22962336812fdbfce9dab754d69f03d6d7aad5dd"
     },
     "xr-input-avatars": {
       "repository": "https://github.com/bitsk/xr-input-avatars",
@@ -139,31 +139,148 @@
     },
     "xr-agent-avatar": {
       "repository": "https://github.com/bitsk/xr-agent-avatar",
-      "commit": "eb30149a07058e0073971339b58a918061dff0b7"
+      "commit": "c80cc118a060fe77fe75f7a232c233fc54935024"
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "9d4f80d7b927be3b4e6f0bb8ea713b7830fefc7a"
+      "commit": "243655006bf4bb4811e9dd0a508329c492329563"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
-      "commit": "c6f394573ff15bbe70f5c7da753a5757988d0f21"
+      "commit": "b1fbe396c8543bb5e5ee360f6747994717eabded"
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "24a03bcbc8713519373a45be621032e70331ca1e"
+      "commit": "8fe0b1315c3d005204f19f503bd46eaddba526b0"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "d0f04d410c0a563b23e16884135402f32458dd68"
+      "commit": "1fa01fe2575874a31e8d4499cb07c1d983cb8b41"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
-      "commit": "89d389c0b0cc6537f28599960f7b5d6613fc980a"
+      "commit": "ce699646fd0d633667ae9c62aeaa2a797e59e197"
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "936808b898ea59f25ee4f7ebdbc4c8ef6009f1f2"
+      "commit": "7ba1d895a3d63c90c4f65e51b7441444d11351a1"
+    }
+  },
+  "package_versions": {
+    "xr-protocols": {
+      "source": "xr-protocols",
+      "version": "1.0.0~lumen3",
+      "inputs_sha256": "3c4da8f767e9dfcad132133aa25d46cf5d54e35d2e547d66820dd8b85bf4cde2"
+    },
+    "xr-spatial-kit": {
+      "source": "xr-spatial-kit",
+      "version": "0.2.6+xr2+lumen8",
+      "inputs_sha256": "72bf50ca5ae33a49788220875f158a78be7e7b6ec8e665c46fcc185708c638ab"
+    },
+    "xr-input-avatars": {
+      "source": "xr-input-avatars",
+      "version": "1.0.0~lumen2",
+      "inputs_sha256": "a2bb6b2b1407b9db45c335e02ce6d9f4d6e8ba80b3bf2b73b190da9462ee6c18"
+    },
+    "xr-agent-avatar": {
+      "source": "xr-agent-avatar",
+      "version": "1.0.0~lumen6",
+      "inputs_sha256": "f9c0e1cccadcad87197d4042b1f0fa153baecbdd6068e13ce0f8f3934cf48cd0"
+    },
+    "hyperspace-wm": {
+      "source": "hyperspace-wm",
+      "version": "1.0.0~lumen8+wivrn1+damage6",
+      "inputs_sha256": "4b24d9933a696cf2d912b894a6545caf86627693cf6c74630b74a5f01fb94b54"
+    },
+    "xr-agxrui-bridge": {
+      "source": "xr-agxrui-bridge",
+      "version": "1.0.0~lumen4",
+      "inputs_sha256": "47ec856ab9d95cb79b422d3ee4caa813f3ee9fefd344a78eff439fcc78a56b09"
+    },
+    "xr-agent-dsh": {
+      "source": "xr-agent-dsh",
+      "version": "1.0.0~lumen6",
+      "inputs_sha256": "c4c1e8c8dd521a51d77232bc12e10ae278f2fbbee420788a1b315989e91944f6"
+    },
+    "vultra-compositor": {
+      "source": "xr-shell",
+      "version": "0.3.28+lumen42",
+      "inputs_sha256": "7562ef99065e6d73e53f3725675222f44a780b02c78e922f8865e9823f124a9b"
+    },
+    "xr-synapse": {
+      "source": "xr-synapse",
+      "version": "1.0.0~lumen6",
+      "inputs_sha256": "716bff605f9b31a57d4f7326f7d7c47037e94999a8871387f882bc874321a34d"
+    },
+    "xr-wayland": {
+      "source": "xr-wayland",
+      "version": "0.1.17+lumen1+mix6",
+      "inputs_sha256": "c13195e9e56794917e87cea40c7e2256880fcb31b81dd09e247a93229dd5198d"
+    },
+    "xr-dock": {
+      "source": "xr-dock",
+      "version": "0.2.13+lumen7",
+      "inputs_sha256": "ec000f976d95508a36ebab0d32a1184b19e548c98604e68d2aa4e5ddaf505d50"
+    },
+    "xr-system-ui": {
+      "source": "xr-system-ui",
+      "version": "0.3.8+lumen12",
+      "inputs_sha256": "fbf71550edd7496c01380e7f24fe8fe48ec8cedfdd776b2f5fae3f03ceb30b8c"
+    },
+    "xr-settings": {
+      "source": "xr-settings",
+      "version": "1.0.12",
+      "inputs_sha256": "1c7c41fb2a7a4e46260a50b6e43d21e1148cae61e14702fa5438ffffe5a75ad2"
+    },
+    "xr-environments": {
+      "source": "xr-environments",
+      "version": "1.0.4~lumen1",
+      "inputs_sha256": "c296d3b113e048771203dc3e6e9ba31275a6cda45347f305ae1c1ed16dc1334b"
+    },
+    "xr-session-manager": {
+      "source": "xr-session-manager",
+      "version": "0.3.42+lumen14",
+      "inputs_sha256": "c2e72db2e507ced09025071af6bc4607bcd0990f5875499aa2b52cd16566cffe"
+    },
+    "xr-files": {
+      "source": "xr-files",
+      "version": "0.2.6",
+      "inputs_sha256": "32ffa05e09ac155d40e100dfc914440cab792b374937950dddda726f082ba5ce"
+    },
+    "xr-cinema": {
+      "source": "xr-cinema",
+      "version": "0.3.9",
+      "inputs_sha256": "c064b3e1ff9ca594bc7315e53e3fa040650a9401fc2ccd28be622b8d65e16a25"
+    },
+    "openkylin-xr-integration": {
+      "source": "openkylin-xr-integration",
+      "version": "0.1.20+lumen21",
+      "inputs_sha256": "4ff8828c36e28df33526575d87a0c67f8a7f8a97441593ccd7200c790e17f08c"
+    },
+    "xr-debug-console": {
+      "source": "xr-debug-console",
+      "version": "0.1.20",
+      "inputs_sha256": "c3105ab61e228baa749bcac5c9efe07b917c4af8b7f753e467385208e3540b27"
+    },
+    "xr-device-io": {
+      "source": "xr-device-io",
+      "version": "0.1.37",
+      "inputs_sha256": "a9bb9905cf49c5f8c6e5c58ed451d5574a07f397831b22d61063d30a94bf14b6"
+    },
+    "xr-hexagonrpc": {
+      "source": "xr-hexagonrpc",
+      "version": "0.5.8",
+      "inputs_sha256": "d06f1cb7faffa18b0d8caeff0319734b321900cacdda1aa436b82d73b4ab88e4"
+    },
+    "xr-controller-tracking": {
+      "source": "xr-controller-tracking",
+      "version": "0.1.17",
+      "inputs_sha256": "d1ff9ba5e79aec9aec028f7f03f4dd38e2215b495e0915438343d5cd1a8d305b"
+    },
+    "xr-head-tracking": {
+      "source": "xr-head-tracking",
+      "version": "0.1.35",
+      "inputs_sha256": "8da6686e785f5af10790fa235d181a7fa6e2d53e9b29332db89fa6690016a6bf"
     }
   }
 }

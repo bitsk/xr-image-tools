@@ -38,6 +38,20 @@ systems/*/legacy/ 保留原有设备侧初始化/配置和镜像配方；其中 
 
 这次是源码拆分和离线构建迁移，未重新验收硬件；已验证系统与 recovery 回退保持原状。工程架构、迁移状态、Wiki 与 Blog 见 [openkylin-xr-docs](https://github.com/bitsk/openkylin-xr-docs)。
 
+## Lumen 开发包升版
+
+更新组件锁时，先在所属仓库递增 `debian/changelog` 的版本。文件管理和影院从 `Cargo.toml` 取版本，需同步 `Cargo.lock`。在 `build-recipes.json` 的 `version_inputs` 中登记参与编译的组件依赖。公共 SDK 变化时，静态链接它的应用也需要升版。只在运行时调用的服务无需跟随升版。
+
+先提交各组件并更新 `components.lock.json` 中的提交号。在本仓库运行下列命令，以相邻的组件 Git 仓库读取锁定提交。
+
+```sh
+python3 tools/components.py versions --source-cache .. --update
+python3 tools/components.py versions --source-cache ..
+python3 -m unittest discover -s tests -p test_release_inputs.py
+```
+
+更新命令按 Debian 版本规则列出漏升版的组件。全部通过后才写入同一份组件锁。计划和构建检查源码、配方与依赖摘要，建索引时核对实际 deb 版本。相同输入可重复构建。提交组件锁时一并提交更新后的版本记录。
+
 ## 固定版本原厂二进制
 
 原厂依赖改由独立公开 [xr-vendor-assets](https://github.com/bitsk/xr-vendor-assets) 的 Release 提供；本仓库只保存 devices/a081/vendor.lock.json 中的资产 ID、归档与逐文件 SHA-256。无需反复提取原厂镜像：

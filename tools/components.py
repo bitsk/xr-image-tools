@@ -17,6 +17,7 @@ import subprocess
 import tempfile
 import sys
 from storage import Guard, cleanup
+from package_versions import check_advance, check_binary, check_versions, refresh_versions
 
 from lumen_profiles import distribution_inputs, locked_components, resolve as resolve_profile
 
@@ -48,10 +49,12 @@ def command(argv, **options):
     return subprocess.run([str(value) for value in argv], check=True, **options)
 
 
-def package_info(path):
+def package_info(path, versions=None):
     fields = subprocess.check_output(
-        ['dpkg-deb', '-f', str(path), 'Package', 'Version', 'Architecture'], text=True)
+        ['dpkg-deb', '-f', str(path), 'Package', 'Version', 'Architecture', 'Source'], text=True)
     info = dict(line.split(': ', 1) for line in fields.splitlines())
+    if versions:
+        check_binary(versions, info.get('Source', info['Package']).split()[0], info['Version'])
     return dict(package=info['Package'], version=info['Version'],
                 architecture=info['Architecture'], file=path.name,
                 sha256=digest(path), bytes=path.stat().st_size)
@@ -120,10 +123,12 @@ def clean_output(out, days, apply):
 def main():
     global space_guard
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index', 'cleanup'])
+    parser.add_argument('command', choices=['plan', 'checkout', 'build', 'index', 'cleanup', 'versions'])
     parser.add_argument('--profile', default='vr-hands')
     parser.add_argument('--architecture', choices=['amd64', 'arm64', 'riscv64'])
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--update', action='store_true',
+                        help='versions: update the release record after bumping all affected packages')
     parser.add_argument('--source-cache', type=Path,
                         help='Optional canonical Git object cache; dirty files are never read')
     parser.add_argument('--environment', type=Path,
@@ -138,6 +143,25 @@ def main():
     parser.add_argument('--scan', action='store_true', help='cleanup: inspect registered immediate child outputs')
     parser.add_argument('--older-than-days', type=float, help='cleanup: minimum idle retention in days')
     args = parser.parse_args()
+    if args.command == 'versions':
+        if not args.source_cache or args.series == 'alpha':
+            parser.error('versions requires a Lumen --source-cache')
+        path = ROOT / 'components.lock.json'
+        lock = read(path)
+        recipes = read(ROOT / 'build-recipes.json')
+        releases = refresh_versions(lock, recipes, args.source_cache)
+        if (ROOT / '.git').exists():
+            base = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', 'HEAD:components.lock.json']))
+            check_advance(base.get('package_versions', {}), releases)
+        if args.update:
+            lock['package_versions'] = releases
+            write(path, lock)
+        if releases != lock.get('package_versions'):
+            parser.error('Run versions --update to record the new package versions')
+        print(json.dumps(check_versions(lock, recipes), indent=2))
+        return
+    if args.update or not args.output:
+        parser.error('Specify --output for build commands. Only versions accepts --update.')
     if args.command == 'cleanup':
         receipt_path = args.output / 'build-manifest.json'
         receipt = read(receipt_path) if not args.scan and receipt_path.is_file() else {}
@@ -174,6 +198,7 @@ def main():
     if profile.get('architectures') and arch not in profile['architectures']:
         parser.error('Unsupported architecture for ' + args.profile + ': ' + arch)
     recipes = read(inputs / 'build-recipes.json')
+    versions = check_versions(lock, recipes) if inputs == ROOT else {}
     selected = list(profile['components'])
     registry = {r['repository']: r['url'] for r in read(inputs / 'repositories.json')['repositories']}
     builder_commit = args.builder_commit
@@ -228,9 +253,12 @@ def main():
         receipt = before
     if args.command == 'index':
         receipt = read(receipt_path)
+        if versions and (receipt['component_lock_sha256'] != digest(inputs / 'components.lock.json')
+                         or receipt['recipes_sha256'] != digest(inputs / 'build-recipes.json')):
+            raise ValueError('Cannot index packages from different release inputs')
         rows = []
         for item in sorted((out / 'packages').glob('*.deb')):
-            rows.append(package_info(item))
+            rows.append(package_info(item, versions))
         text = subprocess.check_output(['dpkg-scanpackages', '--multiversion', '.', '/dev/null'],
                                        cwd=out / 'packages')
         (out / 'packages/Packages').write_bytes(text)
@@ -475,7 +503,7 @@ def main():
                             if Path(filename).name != filename:
                                 raise ValueError('Invalid package path in changes file')
                             item = work.parent / filename
-                            info = package_info(item)
+                            info = package_info(item, versions)
                             if info['sha256'] != checksum or info['bytes'] != int(size):
                                 raise ValueError('Build output differs from changes file: ' + filename)
                             destination = packages / item.name

@@ -12,9 +12,50 @@ ROOT = Path(__file__).resolve().parents[1]
 
 sys.path.insert(0, str(ROOT / 'tools'))
 from lumen_profiles import locked_components
+from package_versions import check_advance, check_binary, check_versions, fingerprints
 
 
 class ReleaseInputsTest(unittest.TestCase):
+    def test_package_versions_cover_shared_desktop(self):
+        lock = json.loads((ROOT / 'components.lock.json').read_text())
+        recipes = json.loads((ROOT / 'build-recipes.json').read_text())
+        versions = check_versions(lock, recipes)
+        core = json.loads((ROOT / 'profiles/lumen-core-generic.json').read_text())
+        self.assertTrue(set(core['components']).issubset(recipes['version_inputs']))
+        self.assertEqual(versions['xr-shell'], lock['package_versions']['vultra-compositor']['version'])
+        check_binary(versions, 'xr-shell', versions['xr-shell'])
+        with self.assertRaisesRegex(ValueError, 'xr-shell produced'):
+            check_binary(versions, 'xr-shell', '0.0.1')
+
+    def test_linked_sdk_invalidates_consumers(self):
+        lock = json.loads((ROOT / 'components.lock.json').read_text())
+        recipes = json.loads((ROOT / 'build-recipes.json').read_text())
+        before = fingerprints(lock, recipes)
+        lock['components']['xr-spatial-kit']['commit'] = 'a' * 40
+        after = fingerprints(lock, recipes)
+        for name in ('xr-spatial-kit', 'xr-settings', 'xr-dock', 'xr-system-ui',
+                     'hyperspace-wm', 'vultra-compositor', 'xr-agent-dsh'):
+            self.assertNotEqual(before[name], after[name], name)
+        self.assertEqual(before['xr-synapse'], after['xr-synapse'])
+        with self.assertRaisesRegex(ValueError, 'xr-settings'):
+            check_versions(lock, recipes)
+        recipes['version_inputs']['xr-protocols'] = ['xr-spatial-kit']
+        with self.assertRaisesRegex(ValueError, 'Invalid version dependency'):
+            fingerprints(lock, recipes)
+
+    def test_debian_version_order(self):
+        def entry(version, digest):
+            return {'desktop': dict(source='desktop', version=version, inputs_sha256=digest)}
+        old = entry('1.0~lumen9', 'a')
+        check_advance(old, old)
+        check_advance(old, entry('1.0~lumen10', 'b'))
+        check_advance(old, entry('1.0', 'b'))
+        for version in ('1.0~lumen8', '1.0~lumen9', '1.0~lumen09'):
+            with self.assertRaisesRegex(ValueError, 'desktop'):
+                check_advance(old, entry(version, 'b'))
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            check_advance(old, {})
+
     def test_single_upper_stack(self):
         lock = json.loads((ROOT / 'components.lock.json').read_text())
         for profile in ('lumen-board-mix', 'lumen-board-vr700', 'lumen-ar-companion'):
