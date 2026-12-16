@@ -8,10 +8,10 @@
     "xr-device-io",
     "xr-head-tracking",
     "xr-controller-tracking",
+    "xr-protocols",
     "xr-spatial-kit",
     "xr-hand-tracking",
     "xr-monado",
-    "xr-protocols",
     "xr-input-avatars",
     "xr-agent-avatar",
     "hyperspace-wm",
@@ -170,6 +170,9 @@
       "xr-environments": {"kind": "source"},
       "xr-dock": {"kind": "source"},
       "xr-system-ui": {"kind": "source"},
+      "xr-wayland": {"kind": "source"},
+      "xr-settings": {"kind": "source"},
+      "xr-session-manager": {"kind": "source"},
       "xr-image-tools": {
         "kind": "component-script",
         "script": "tools/build_ar_companion.py"

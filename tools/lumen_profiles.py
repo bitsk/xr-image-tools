@@ -6,12 +6,21 @@ import re
 
 
 def locked_components(lock, profile):
-    """Resolve a host or board revision without changing other hardware baselines."""
+    """Only a reviewed hardware backend may diverge from the common source lock."""
     components = lock['components'].copy()
-    for name, commit in lock.get('profile_commits', {}).get(profile, {}).items():
-        if not re.fullmatch('[0-9a-f]{40}', commit):
-            raise ValueError('Invalid profile commit for ' + name)
-        components[name] = dict(components[name], commit=commit)
+    for target, overrides in lock.get('profile_commits', {}).items():
+        for name, exception in overrides.items():
+            if name != 'xr-monado' or name not in components:
+                raise ValueError('Profile cannot override shared component ' + name)
+            if not isinstance(exception, dict) or not all(
+                    isinstance(exception.get(key), str) and exception[key].strip()
+                    for key in ('commit', 'reason', 'merge_when')):
+                raise ValueError('Incomplete hardware exception for ' + name)
+            commit = exception['commit']
+            if not re.fullmatch('[0-9a-f]{40}', commit) or commit == components[name]['commit']:
+                raise ValueError('Invalid or redundant profile commit for ' + name)
+            if target == profile:
+                components[name] = dict(components[name], commit=commit)
     return components
 
 

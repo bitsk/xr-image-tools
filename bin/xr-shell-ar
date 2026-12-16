@@ -14,7 +14,8 @@ import time
 def run(args, runtime):
     prefix = args.prefix
     bindir = prefix / 'bin'
-    socket = runtime / 'desktop.sock'
+    socket = runtime / 'xr-desktop/shell.sock'
+    socket.parent.mkdir(mode=0o700)
     env = os.environ.copy()
     env['XDG_DATA_DIRS'] = str(prefix / 'share') + ':' + (env.get('XDG_DATA_DIRS') or '/usr/local/share:/usr/share')
     if prefix != Path('/usr'):
@@ -61,6 +62,26 @@ def run(args, runtime):
             if time.monotonic() >= deadline:
                 raise TimeoutError('AR desktop readiness timed out')
             time.sleep(0.04)
+        # The display owner uses the host seat. Its clients share a private desktop.
+        host_runtime = env['XDG_RUNTIME_DIR']
+        env.setdefault('PIPEWIRE_RUNTIME_DIR', host_runtime)
+        env.setdefault('PULSE_SERVER', 'unix:' + host_runtime + '/pulse/native')
+        env['XDG_RUNTIME_DIR'] = str(runtime)
+        env['PATH'] = str(bindir) + os.pathsep + env['PATH']
+        env.pop('DISPLAY', None)
+        env.pop('WAYLAND_DISPLAY', None)
+        broker = launch([bindir / 'xr-settingsd'])
+        windows = launch([bindir / 'xr-window-server', '--shell-socket', socket])
+        deadline = time.monotonic() + 15
+        while not ((runtime / 'xr-settings/control.sock').is_socket()
+                   and (runtime / 'xr-wayland-0').is_socket()):
+            if stopping or shell.poll() is not None:
+                return shell.returncode or 0
+            if broker.poll() is not None or windows.poll() is not None:
+                raise RuntimeError('Desktop service exited before readiness')
+            if time.monotonic() >= deadline:
+                raise TimeoutError('Desktop services did not publish their sockets')
+            time.sleep(0.04)
         launch([bindir / 'xr-system-ui', 'run', '--socket', socket, '--state-file', runtime / 'ui.json'])
         launch([bindir / 'xr-dock', '--socket', socket])
         while not stopping and shell.poll() is None:
@@ -74,11 +95,13 @@ def run(args, runtime):
             time.sleep(0.1)
         return shell.returncode if not stopping else 0
     finally:
-        # Close the desktop first so both clients can release their scenes.
+        # Close the desktop first so clients can release their scenes.
         for child in children:
             if child.poll() is None:
                 if child is children[0]:
                     child.send_signal(signal.SIGINT)
+                elif child.args[0].name == 'xr-settingsd':
+                    child.terminate()
                 try:
                     child.wait(timeout=3)
                 except subprocess.TimeoutExpired:

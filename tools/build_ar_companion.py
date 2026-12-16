@@ -57,11 +57,15 @@ def main():
         cargo += ['--config', os.environ['XR_CARGO_CONFIG']]
     verifier = sources / 'vultra-compositor/vultra-backend-direct/verify-shaders.py'
     for repo, name in [('vultra-compositor', 'xr-shell-direct'), ('xr-dock', 'xr-dock'),
-                       ('xr-system-ui', 'xr-system-ui')]:
+                       ('vultra-compositor', 'xr-shellctl'), ('xr-system-ui', 'xr-system-ui'),
+                       ('xr-settings', 'xr-settings'), ('xr-wayland', 'xr-window-server')]:
         env = os.environ.copy()
         if name == 'xr-shell-direct':
             env['VULTRA_DIRECT_SHADER_INPUTS'] = output('python3', verifier, '--fingerprint')
-        run(*cargo, 'build', '--release', '--offline', '--locked', '--bin', name,
+        build = cargo
+        if name == 'xr-window-server' and os.environ.get('XR_WAYLAND_CARGO_CONFIG'):
+            build = ['cargo', '--config', os.environ['XR_WAYLAND_CARGO_CONFIG']]
+        run(*build, 'build', '--release', '--offline', '--locked', '--bin', name,
             cwd=sources / repo, env=env)
         dest = prefix / 'bin' / name
         shutil.copy2(target / name, dest)
@@ -71,6 +75,13 @@ def main():
         directory = prefix / 'share/xr/environments' / cover.parent.name
         directory.mkdir(parents=True, exist_ok=True)
         shutil.copy2(cover, directory)
+    for script in ('xr-settingsd', 'xr_lumen_bluetooth.py'):
+        shutil.copy2(sources / 'xr-session-manager/bin' / script, prefix / 'bin')
+    entries = prefix / 'share/applications'
+    entries.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(sources / 'xr-settings/share/xr-settings.desktop', entries)
+    shutil.copytree(sources / 'xr-settings/share/skins',
+                    prefix / 'share/icons/hicolor/256x256/apps', dirs_exist_ok=True)
     shutil.copy2(root / 'bin/xr-shell-ar', prefix / 'bin')
     notices = package / 'usr/share/doc/openkylin-xr-companion-ar'
     notices.mkdir(parents=True, exist_ok=True)
@@ -92,10 +103,10 @@ def main():
 Version: 1.0.0~ar1+git{revision}
 Architecture: amd64
 Maintainer: openKylin XR SIG <xr@lists.openkylin.top>
-Depends: python3, {dependencies}
+Depends: python3, python3-dbus, python3-gi, {dependencies}
 Recommends: xwayland
 Description: openKylin XR optical desktop for USB-C DisplayPort glasses
- Runs the Direct compositor, Dock and system panel in the logged-in session.
+ Runs Direct, Wayland, Dock, Control Center and Settings in the logged-in session.
 ''')
     run('dpkg-deb', '--root-owner-group', '--build', package, args.packages)
 

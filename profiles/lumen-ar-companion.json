@@ -13,7 +13,10 @@
     "vultra-compositor",
     "xr-environments",
     "xr-dock",
-    "xr-system-ui"
+    "xr-system-ui",
+    "xr-wayland",
+    "xr-settings",
+    "xr-session-manager"
   ],
   "packages": ["openkylin-xr-companion-ar"],
   "automatic_service_enable": false,

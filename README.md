@@ -22,16 +22,17 @@ assemble 生成基础归档的原样副本、设备配置 overlay.tar 和锁定�
 
 ### 主机连接光学 AR 眼镜
 
-`lumen-ar-companion` 为 amd64 主机构建 `openkylin-xr-companion-ar`，通过 `components.lock.json` 的 `profile_commits` 单独锁定已适配眼镜的组件。MIX 和 VR700 继续使用各自原有输入。构建机需要 CMake、Ninja、Rust、glslangValidator、Vulkan、Eigen、libudev、HIDAPI/libusb、XCB RandR、Wayland 协议与 DRM 开发文件，Cargo 依赖需已离线准备。指定共享构建区、离线配置、源码缓存和输出目录后执行
+`lumen-ar-companion` 为 amd64 主机构建 `openkylin-xr-companion-ar`，与 MIX、VR700 共用 `components.lock.json` 中的应用、Spatial Kit、协议、HyperSpace 和 Vultra 提交。架构与设备配置只选择构建项和驱动。目前仅 `xr-monado` 的光学显示后端允许在 `profile_commits` 声明差异，须写明原因和合流条件。待两种架构同源构建、板端运行库与头文件摘要复核、板端直显和眼镜 HID 与显示租约验收通过后删除该例外。构建机需要 CMake、Ninja、Rust、glslangValidator、Vulkan、Eigen、libudev、HIDAPI/libusb、XCB RandR、Wayland 协议与 DRM 开发文件，Cargo 依赖需已离线准备。指定共享构建区、离线配置、源码缓存和输出目录后执行
 
 ```sh
-export LUMEN_BUILD_ROOT XR_CARGO_CONFIG
+export LUMEN_BUILD_ROOT XR_CARGO_CONFIG SMITHAY_CRATE
+# 若 Wayland 使用单独的离线依赖索引，另设 XR_WAYLAND_CARGO_CONFIG。
 python3 tools/components.py build --profile lumen-ar-companion --source-cache "$WORKSPACE" --output "$OUTPUT"
 dpkg-deb -x "$OUTPUT"/packages/openkylin-xr-companion-ar_*.deb "$PREFIX"
 "$PREFIX/usr/bin/xr-shell-ar"
 ```
 
-在已登录的 X11 或 Xwayland 桌面一次连接一副眼镜。解包运行需要当前用户已有 USB 访问权限。安装包提供两款设备的本地活动会话访问规则。启动前在眼镜端选好同像或左右分屏，显示缩放设为 100%。启动器沿用当前模式，F12 水平回正，Esc 退出。若眼镜切回同像后仍显示分屏，可重新插拔 USB-C 恢复。独占模式使用 `--lease CONNECTOR`，需要桌面明确授予非桌面接口和双目时序。
+在已登录的 X11 或 Xwayland 桌面一次连接一副眼镜。解包运行需要当前用户已有 USB 访问权限。安装包提供两款设备的本地活动会话访问规则。启动前在眼镜端选好同像或左右分屏，显示缩放设为 100%。启动器沿用当前模式，F12 水平回正，Esc 逐层返回，F10 退出。窗口服务和设置代理使用会话私有套接字。若眼镜切回同像后仍显示分屏，可重新插拔 USB-C 恢复。独占模式使用 `--lease CONNECTOR`，需要桌面明确授予非桌面接口和双目时序。
 
 systems/*/legacy/ 保留原有设备侧初始化/配置和镜像配方；其中 /mnt/osstore 等路径属于既有 A081 安装流程，不能当作通用主机命令直接运行。相邻 openkylin-xr-integration 的 devices/a081/ 保存已用的音频、传感器、热控来源；网络凭据、厂商固件和库不进入 Git。
 
