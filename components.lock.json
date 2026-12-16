@@ -99,11 +99,11 @@
     },
     "xr-system-ui": {
       "repository": "https://github.com/bitsk/xr-system-ui",
-      "commit": "bef9461cf6bbffe722e4c9b486ddb6e6e4d6bc40"
+      "commit": "dc7a1ef952ad19da2e711e7b9943eee470872a8f"
     },
     "xr-spatial-kit": {
       "repository": "https://github.com/bitsk/xr-spatial-kit",
-      "commit": "0524a25d4154d866a1b299f060d344c932588c8d"
+      "commit": "b404db3fca7d737a27deb8e7f4fbe0735b1f2a03"
     },
     "xr-dock": {
       "repository": "https://github.com/bitsk/xr-dock",
@@ -143,7 +143,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "ed3bcf6b793a81e2d5a89ae604f4709ecd7578e9"
+      "commit": "9d4f80d7b927be3b4e6f0bb8ea713b7830fefc7a"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
