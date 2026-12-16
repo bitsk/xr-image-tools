@@ -155,7 +155,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "f76750356a9b1d19c08740effece7e106b010002"
+      "commit": "e83c6992248ad36cf420e337344ce4d2399c84ee"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
@@ -204,8 +204,8 @@
     },
     "vultra-compositor": {
       "source": "xr-shell",
-      "version": "0.3.28+lumen44",
-      "inputs_sha256": "04651a0b967618c58a8006d28a654fe3277854098c255d09a0c27c478beca074"
+      "version": "0.3.28+lumen45",
+      "inputs_sha256": "31d8f26ce8b7d1ddfb4749b9b27f8ec7cc3093aeb8d89e9765a0e1cefd7c72e2"
     },
     "xr-synapse": {
       "source": "xr-synapse",
