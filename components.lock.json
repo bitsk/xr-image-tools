@@ -147,15 +147,15 @@
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
-      "commit": "b1fbe396c8543bb5e5ee360f6747994717eabded"
+      "commit": "d2acabf23c48eeed9c74adde671a5f04ce412184"
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "e467c8e72ba553ce56d65280d7787b089c1cfdc9"
+      "commit": "7f1e2d7233c8ae955cb8af232acc59bfdd9d5920"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "7695aac2002a9a73f2aaa6bdd798689255b44566"
+      "commit": "e4db70c6f4f7d8c18128b361dfb61db8035b7532"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
@@ -194,18 +194,18 @@
     },
     "xr-agxrui-bridge": {
       "source": "xr-agxrui-bridge",
-      "version": "1.0.0~lumen4",
-      "inputs_sha256": "47ec856ab9d95cb79b422d3ee4caa813f3ee9fefd344a78eff439fcc78a56b09"
+      "version": "1.0.0~lumen5",
+      "inputs_sha256": "bc3c7ef1c616cad4f63f2a6132d8a86f676a20f25edafc259aa621c7c9bc9ee4"
     },
     "xr-agent-dsh": {
       "source": "xr-agent-dsh",
-      "version": "1.0.0~lumen18",
-      "inputs_sha256": "727e4d98ccc8e1b98f5686563205b32a7f394c933fab7e7fa9cf8f69bcbd7041"
+      "version": "1.0.0~lumen19",
+      "inputs_sha256": "465a640325a2b4cc45835fa7d88659634b357ef5b5469dd1ac0ad624bc4fc2e9"
     },
     "vultra-compositor": {
       "source": "xr-shell",
-      "version": "0.3.28+lumen49",
-      "inputs_sha256": "1c8fb2d71b3d3566fa7fa201e391eae4c28d1f9219cb5669c331ed5d3c3e1210"
+      "version": "0.3.28+lumen50",
+      "inputs_sha256": "dfa497fe4505d15e0b0c07232424fd0ab81f20d1c903291000ec699c944d1895"
     },
     "xr-synapse": {
       "source": "xr-synapse",
