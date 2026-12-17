@@ -151,7 +151,7 @@
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "c1f92cbe92c6c5da868365acb33f308afc19ef3d"
+      "commit": "398ab3a63ee443ee2da2d133e4f33c1ca896d8ec"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
@@ -199,8 +199,8 @@
     },
     "xr-agent-dsh": {
       "source": "xr-agent-dsh",
-      "version": "1.0.0~lumen20",
-      "inputs_sha256": "d903f9fe61881c3100d75ca4dd0e9844c2c4c42c54097c28a5c78bd3648b366e"
+      "version": "1.0.0~lumen21",
+      "inputs_sha256": "0af83f2921ce632c3f1c103521c6b11b7a52377cb08a6674e2bc31b0bd69fcb7"
     },
     "vultra-compositor": {
       "source": "xr-shell",
