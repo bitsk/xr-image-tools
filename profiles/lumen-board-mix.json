@@ -14,6 +14,7 @@
     "xr-device-io",
     "xr-head-tracking",
     "xr-controller-tracking",
+    "xr-hand-tracking",
     "xr-monado",
     "openkylin-xr-integration",
     "xr-files",

@@ -104,13 +104,15 @@
         "xr/head/production-v2/a081_tracking_wire.h",
         "xr/head/production-v2/a081_tracking_client.h",
         "xr/device/a081_controller_haptics.h",
+        "xr/hand/client.hpp",
+        "xr/hand/state.h",
         "xr/device/a081_haptic_client.hpp"
       ],
       "runtime_members_by_profile": {
         "lumen-board-vr700": {
           "xr-monado-direct": {
-            "usr/lib/aarch64-linux-gnu/libvultra-direct.so": "53c18a9b50a7c2894e3d0932fee29f5d3eeed481c097d49630823a88825312ba",
-            "usr/include/xrt/vultra_direct.h": "0565d1f169b083df9c967622989f806ca7e6680255d2588aa4842051021cfab0"
+            "usr/lib/aarch64-linux-gnu/libvultra-direct.so": "823ca29b8afa6b99700951e2ff0c5ffa3c3314ca03af41e43f5e158155edbc78",
+            "usr/include/xrt/vultra_direct.h": "c34b44694f314747d9962ded260a7f4270c4bc544a36342fe58c79ec3df5481b"
           },
           "xr-monado-native-runtime": {
             "usr/lib/aarch64-linux-gnu/libmonado.so.25.1.0": "2a2c38c2730a9fa86e844db8c4cfae118c43a420d5f55dbe50493d23b42ab15b",
@@ -204,6 +206,7 @@
       }
     },
     "lumen-board-mix": {
+      "xr-hand-tracking": {"kind": "debian", "directories": ["."]},
       "xr-debug-console": {
         "kind": "debian",
         "cargo_manifest": "backend/Cargo.toml",
@@ -327,6 +330,7 @@
       }
     },
     "lumen-board-vr700": {
+      "xr-hand-tracking": {"kind": "debian", "directories": ["."]},
       "xr-kernel": {
         "kind": "kernel-device",
         "device": "vr700",
