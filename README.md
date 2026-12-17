@@ -163,3 +163,17 @@ CMake directory for the scanout configuration. Package dependency generation
 runs on the final ELF files. The OpenXR binding generator traverses inherited
 profiles by name. The build manifest records its source and derived hashes,
 Python version, and the verified package members.
+
+### Offline Mandarin speech for Zhiwei
+
+`python3 tools/zhiwei_speech.py --inputs INPUTS --output OUTPUT` builds the optional ARM64
+`xr-zhiwei-speech` package. Supply the artifacts named in
+`systems/openkylin/zhiwei-speech.sha256`. Download the CPython 3.12 manylinux aarch64
+[sherpa-onnx](https://pypi.org/project/sherpa-onnx/2.0.4/#files) and matching
+[core](https://pypi.org/project/sherpa-onnx-core/2.0.4/#files) wheels as
+`sherpa.whl` and `sherpa-core.whl`, and the
+[Paraformer Small archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09.tar.bz2)
+as `paraformer.tar.bz2`. The builder verifies every digest before unpacking and uses no network.
+The model is a separate input. Review its upstream terms before distributing images.
+The capsule uses private Python modules and the system PipeWire session. Check microphone
+input and recognition separately from `xr-zhiwei --status`, which only checks availability.

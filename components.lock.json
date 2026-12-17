@@ -66,7 +66,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "6e92d85cbbeb101f1d46154ff03dc46790e40e15"
+      "commit": "c0f09a00c9797d538c9aa76ed42e1ee155e6c749"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -151,7 +151,7 @@
     },
     "xr-agent-dsh": {
       "repository": "https://github.com/bitsk/xr-agent-dsh",
-      "commit": "627b53a96c4bd94b2b305614c3c907b75f1e35f4"
+      "commit": "08957bdd41dc9484641c407443bfec758b483d88"
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
@@ -199,8 +199,8 @@
     },
     "xr-agent-dsh": {
       "source": "xr-agent-dsh",
-      "version": "1.0.0~lumen8",
-      "inputs_sha256": "a0f137dfe1e0963a046e3e55b5fd63fa6dbf470e0eb3bcb12386f3259ea8521b"
+      "version": "1.0.0~lumen9",
+      "inputs_sha256": "6c1d688c1826f1ed1ef77bdc76b6cb9adfbbe951a4e0d206e7fc6f7a83710287"
     },
     "vultra-compositor": {
       "source": "xr-shell",
@@ -239,8 +239,8 @@
     },
     "xr-session-manager": {
       "source": "xr-session-manager",
-      "version": "0.3.42+lumen15",
-      "inputs_sha256": "0a8865829efee5b0e680b891af130d6d225a604ba55fa84da052ed923933d2b1"
+      "version": "0.3.42+lumen17",
+      "inputs_sha256": "94af65fcee83e08e5b46fb398cb29cd4b5dbffe444370e0a5f36238a451ef8df"
     },
     "xr-files": {
       "source": "xr-files",
