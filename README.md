@@ -177,3 +177,22 @@ as `paraformer.tar.bz2`. The builder verifies every digest before unpacking and 
 The model is a separate input. Review its upstream terms before distributing images.
 The capsule uses private Python modules and the system PipeWire session. Check microphone
 input and recognition separately from `xr-zhiwei --status`, which only checks availability.
+
+### On-device conversation and read-aloud
+
+Build the optional ARM64 resource package with
+`python3 tools/zhiwei_dialog.py --inputs INPUTS --output OUTPUT`. Install it
+alongside the speech package and `xr-agent-dsh` with conversation support.
+The four inputs are pinned in `systems/openkylin/zhiwei-dialog.sha256`.
+
+| Local filename | Origin |
+| --- | --- |
+| `piper-arm64.tgz` | [Piper Linux aarch64](https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_aarch64.tar.gz) |
+| `xlow.onnx` | [Mandarin Huayan x_low](https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/huayan/x_low/zh_CN-huayan-x_low.onnx) |
+| `xlow.onnx.json` | [Huayan phoneme and sample rate configuration](https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/huayan/x_low/zh_CN-huayan-x_low.onnx.json) |
+| `silero_vad.onnx` | [Silero VAD](https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx) |
+
+Use the private Piper runtime only with its bundled libraries. A functioning
+PipeWire session, WirePlumber and the WebRTC echo cancellation module are
+required for conversation. The inputs are downloaded separately. Review the
+upstream voice model and runtime terms before redistributing binaries.
