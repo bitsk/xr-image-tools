@@ -163,7 +163,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "2b8c41096e25047215006c3e0e5d2da2addbc5b5"
+      "commit": "7b89b96600c040838bbef5d663e8410f5a92a016"
     }
   },
   "package_versions": {
@@ -229,8 +229,8 @@
     },
     "xr-settings": {
       "source": "xr-settings",
-      "version": "1.0.18",
-      "inputs_sha256": "ae3d497df9fd99c877bdc30e94709451343a5c11b1bd76fad4cb2d734617e5ee"
+      "version": "1.0.19",
+      "inputs_sha256": "756ff3e007c651b59d20236dd82a586195a3134e17e8e1cde41d76d7f4140c03"
     },
     "xr-environments": {
       "source": "xr-environments",
