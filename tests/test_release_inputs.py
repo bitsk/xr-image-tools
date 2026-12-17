@@ -66,11 +66,11 @@ class ReleaseInputsTest(unittest.TestCase):
         shared = ('xr-protocols', 'xr-spatial-kit', 'hyperspace-wm', 'vultra-compositor',
                   'xr-wayland', 'xr-system-ui', 'xr-dock', 'xr-settings', 'xr-session-manager')
         for profile, arch in [('lumen-board-mix', 'arm64'), ('lumen-board-vr700', 'arm64'),
-                              ('lumen-ar-companion', 'amd64')]:
+                              ('lumen-ar-companion', 'amd64'), ('streaming-desktop', 'arm64')]:
             with tempfile.TemporaryDirectory() as temp:
                 plan = json.loads(subprocess.check_output([
                     sys.executable, ROOT / 'tools/components.py', 'plan', '--profile', profile,
-                    '--architecture', arch, '--output', Path(temp) / 'plan']))
+                    '--series', 'lumen', '--architecture', arch, '--output', Path(temp) / 'plan']))
             for name in shared:
                 self.assertEqual(plan['components'][name], lock['components'][name])
         overrides = lock['profile_commits']['lumen-ar-companion']
@@ -101,6 +101,15 @@ class ReleaseInputsTest(unittest.TestCase):
             self.assertEqual(plan[key], digest)
         lock = json.loads((expected / 'components.lock.json').read_bytes())['components']
         self.assertEqual(plan['components']['xr-kernel'], lock['xr-kernel'])
+
+    def test_wireless_session_dependencies(self):
+        profile = json.loads((ROOT / 'profiles/streaming-desktop.json').read_text())
+        self.assertTrue({'xr-settings', 'openkylin-xr-integration', 'xr-session-manager'}
+                        .issubset(profile['components']))
+        self.assertTrue({'xr-lumen-session', 'xr-environment-aether', 'xr-settings',
+                         'xr-shell-session', 'openkylin-xr-companion'}.issubset(profile['packages']))
+        self.assertFalse(profile['automatic_service_enable'])
+        self.assertEqual(profile['vendor_bundles'], [])
 
     def test_existing_ambiguous_name_keeps_alpha(self):
         self.check_plan('vr700-kernel', None, ROOT / 'series/alpha')
