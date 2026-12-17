@@ -26,8 +26,10 @@ test ! -s /etc/machine-id
 test ! -e /etc/xr/lumen/tracking.json
 test ! -e /etc/NetworkManager/conf.d/90-a081-wireless-identity.conf
 test ! -e /opt/qiyu-passthrough-motion/private-calibration.json
-test ! -e /etc/credstore/deepseek.key
-test ! -e /etc/credstore.encrypted/deepseek.key
+for key in deepseek.key openai.key anthropic.key; do
+    test ! -e /etc/credstore/$key
+    test ! -e /etc/credstore.encrypted/$key
+done
 test ! -e /usr/sbin/policy-rc.d
 test -z "$(find /etc/ssh /var/log -type f \( -name 'ssh_host_*' -o -name 'history.log' \) -print 2>/dev/null)"
 for f in /var/lib/xr-session/.[!.]*; do
@@ -58,6 +60,9 @@ test -e /usr/lib/systemd/user/xr-agent-dsh.socket
 test -e /usr/lib/systemd/user/xr-agxrui-bridge.socket
 test -e /usr/lib/systemd/user/xr-debug-console.service
 test -x /usr/libexec/xr-session/xr-dsh-request
+test -e /usr/lib/systemd/user/xr-agent-dsh@.service.d/99-provider-keys.conf
+python3 -B -c 'import xr_zhiwei, xr_zhiwei_host'
+command -v systemd-creds
 test -e /usr/lib/aarch64-linux-gnu/xr-mesa/icd.d/freedreno_icd.aarch64.json
 test -e /usr/share/xdg-desktop-portal/portals/xros.portal
 test -x /usr/libexec/xdg-desktop-portal
