@@ -96,15 +96,15 @@ Shell 释放自己的 OpenXR 会话后，以当前用户启动游戏。退出后
 
 ## HyperSpace 通用 WiVRn 桌面
 
-通用主机的 WiVRn 桌面可用 `xr-build-components build --profile streaming-desktop
+通用主机的 WiVRn 桌面可用 `xr-build-components build --series lumen --profile streaming-desktop
 --output NEW_DIRECTORY` 构建。按目标架构提供工具链，安装该 profile 的 `packages`
 清单，不安装生成目录中的 A081 会话管理包或镜像制作工具。主机另需 Vulkan 驱动、
-OpenXR loader 与 WiVRn；头显提供跟踪和输入。
+OpenXR loader、WiVRn 和 xr-dsh-runtime。头显提供跟踪和输入。
 
 XR SIG WiVRn 控制台的“连接后启动应用”可设为
 `/usr/bin/xr-shell-wivrn --wait-for-headset`，允许服务发布头显状态前的短暂初始化。
 该入口解析当前 WiVRn manifest 后调用 `xr-shell-session`，保留主机图形环境，
-不启动设备采集、不修改全局 runtime。控制台保留服务、配对与编码配置的所有权。
+不启动设备采集、不修改全局 runtime。无线会话的空间设置通过登录总线管理 WiVRn 配对与编码，码率由头显调节。
 断开后的退出由原有 OpenXR 会话生命周期处理；安装与等待连接不表示串流验收通过。
 
 ## openKylin 3.0 ARM64 基础系统

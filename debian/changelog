@@ -1,3 +1,9 @@
+xr-image-tools (0.2.11+lumen4) unstable; urgency=medium
+
+  * Pin WiVRn support across the shared Lumen desktop and test the streaming plan.
+
+ -- openKylin XR SIG <xr@lists.openkylin.top>  Thu, 17 Dec 2026 15:48:24 +0800
+
 xr-image-tools (0.2.11+lumen3) unstable; urgency=medium
 
   * Order AR companion builds by first-parent release history and retain the Git revision.
