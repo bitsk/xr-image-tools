@@ -66,7 +66,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "33f6d3bb7dab1e11557b741a90684d143c097f52"
+      "commit": "9ae89ee8bdf9becfb8f4b7714da396041836a6bd"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -115,7 +115,7 @@
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
-      "commit": "d0369e71baece44b97f0301e81c066482c04617c"
+      "commit": "b6f5d7da9787287622ece9d8eead1fc0ad52c9d4"
     },
     "xr-vendor-assets": {
       "repository": "https://github.com/bitsk/xr-vendor-assets",
@@ -143,7 +143,7 @@
     },
     "hyperspace-wm": {
       "repository": "https://github.com/bitsk/hyperspace-wm",
-      "commit": "db6e6833789e2826d3dfdaea6a99ed3f2e9fa835"
+      "commit": "c2a29f00e15d8dbe8dbb8d1d4a7043037b619907"
     },
     "xr-agxrui-bridge": {
       "repository": "https://github.com/bitsk/xr-agxrui-bridge",
@@ -155,7 +155,7 @@
     },
     "vultra-compositor": {
       "repository": "https://github.com/bitsk/vultra-compositor",
-      "commit": "e4db70c6f4f7d8c18128b361dfb61db8035b7532"
+      "commit": "382281834551493090acc7b6943b45e85b06255e"
     },
     "xr-synapse": {
       "repository": "https://github.com/bitsk/xr-synapse",
@@ -163,7 +163,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "6bc9da6366fa930502593c29b06728fbeef78114"
+      "commit": "2b8c41096e25047215006c3e0e5d2da2addbc5b5"
     }
   },
   "package_versions": {
@@ -189,8 +189,8 @@
     },
     "hyperspace-wm": {
       "source": "hyperspace-wm",
-      "version": "1.0.0~lumen10",
-      "inputs_sha256": "bf4cfc0ea4350a5fdb32dddaca702619d802c17bb5987412f50f079ae3b952d2"
+      "version": "1.0.0~lumen11",
+      "inputs_sha256": "dc15dad20fb121c2004f9943f2dc03ed23c5c663f529de170eeb3015546bd717"
     },
     "xr-agxrui-bridge": {
       "source": "xr-agxrui-bridge",
@@ -204,8 +204,8 @@
     },
     "vultra-compositor": {
       "source": "xr-shell",
-      "version": "0.3.28+lumen50",
-      "inputs_sha256": "dfa497fe4505d15e0b0c07232424fd0ab81f20d1c903291000ec699c944d1895"
+      "version": "0.3.28+lumen51",
+      "inputs_sha256": "306c232626fc75d016c8aa04998699e20db167f85581992fcc834ff88e98fdcb"
     },
     "xr-synapse": {
       "source": "xr-synapse",
@@ -214,8 +214,8 @@
     },
     "xr-wayland": {
       "source": "xr-wayland",
-      "version": "0.1.17+lumen1+mix8",
-      "inputs_sha256": "ca8ecb4d03953b2bb937e569f7b1dd6dccc1b5748f64807a9d1933716da8f0a8"
+      "version": "0.1.17+lumen2",
+      "inputs_sha256": "1154d7b8ff83bfd138921c80cc21171a76a3f3733153d3c7500d9566b657751c"
     },
     "xr-dock": {
       "source": "xr-dock",
@@ -229,8 +229,8 @@
     },
     "xr-settings": {
       "source": "xr-settings",
-      "version": "1.0.17",
-      "inputs_sha256": "65909882e73a74080e362aca9e1bc7568317812b36645194754bcdc18230431d"
+      "version": "1.0.18",
+      "inputs_sha256": "ae3d497df9fd99c877bdc30e94709451343a5c11b1bd76fad4cb2d734617e5ee"
     },
     "xr-environments": {
       "source": "xr-environments",
@@ -239,8 +239,8 @@
     },
     "xr-session-manager": {
       "source": "xr-session-manager",
-      "version": "0.3.42+lumen18",
-      "inputs_sha256": "8763a8dbe3f5a30e0f5414a638e04c459e461844b6f441c8b573d805b3a854f0"
+      "version": "0.3.42+lumen19",
+      "inputs_sha256": "2bbb5ea524623bde7fd9705a6c7635b21e5450a214b3a64f15ae7be307ab89fc"
     },
     "xr-files": {
       "source": "xr-files",
@@ -282,5 +282,10 @@
       "version": "0.1.35",
       "inputs_sha256": "8da6686e785f5af10790fa235d181a7fa6e2d53e9b29332db89fa6690016a6bf"
     }
+  },
+  "release": {
+    "name": "openKylin XR",
+    "version": "1.0",
+    "codename": "澄光（Lumen）"
   }
 }

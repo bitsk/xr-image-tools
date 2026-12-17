@@ -281,6 +281,12 @@ class Scene:
         app_config = Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'xr-applications/Kingsoft'
         app_config.mkdir(mode=0o700, parents=True, exist_ok=True)
         (private / 'config/Kingsoft').symlink_to(app_config, target_is_directory=True)
+        desktop = app_config.parent.parent / 'xr'
+        desktop.mkdir(mode=0o700, parents=True, exist_ok=True)
+        (private / 'config/xr').symlink_to(desktop, target_is_directory=True)
+        # Keep the private desktop's file associations separate from the host.
+        if (desktop / 'mimeapps.list').is_file():
+            (private / 'config/mimeapps.list').write_bytes((desktop / 'mimeapps.list').read_bytes())
         env = dict(os.environ)
         preferences = env.get('XR_SYSTEM_UI_PREFERENCES_FILE') or str(
             Path(env.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'xr-system-ui/preferences.json')

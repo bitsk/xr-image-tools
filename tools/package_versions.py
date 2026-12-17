@@ -20,6 +20,8 @@ def fingerprints(lock, recipes):
                       profiles={k: v[name] for k, v in recipes.get('profile_recipes', {}).items()
                                 if name in v and v[name]['kind'] != 'source'},
                       linked={dep: visit(dep, path + [name]) for dep in graph[name]})
+        if name == 'xr-session-manager':
+            inputs['release'] = lock['release']
         result[name] = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
         return result[name]
 

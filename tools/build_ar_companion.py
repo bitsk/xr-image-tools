@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Assemble the native optical desktop from xr-build-components sources."""
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -75,8 +76,18 @@ def main():
         directory = prefix / 'share/xr/environments' / cover.parent.name
         directory.mkdir(parents=True, exist_ok=True)
         shutil.copy2(cover, directory)
-    for script in ('xr-settingsd', 'xr_lumen_bluetooth.py', 'xr_zhiwei.py', 'xr_zhiwei_host.py'):
+    for script in ('xr-settingsd', 'xr_system_info.py', 'xr_lumen_bluetooth.py', 'xr_zhiwei.py', 'xr_zhiwei_host.py'):
         shutil.copy2(sources / 'xr-session-manager/bin' / script, prefix / 'bin')
+    xr = prefix / 'share/xr'
+    xr.mkdir(parents=True, exist_ok=True)
+    lock = json.loads((root / 'components.lock.json').read_text())
+    (xr / 'release.json').write_text(json.dumps(lock['release']))
+    locked = lock['package_versions']
+    members = {'xr-shell-direct': 'vultra-compositor', 'xr-protocols': 'xr-protocols',
+               'hyperspace-wm': 'hyperspace-wm', 'xr-system-ui': 'xr-system-ui',
+               'xr-settings': 'xr-settings', 'xr-dock': 'xr-dock', 'xr-lumen-session': 'xr-session-manager',
+               'xr-window-server': 'xr-wayland', 'xr-environment-aether': 'xr-environments'}
+    (xr / 'linked-components.json').write_text(json.dumps({k: locked[v]['version'] for k, v in members.items()}))
     entries = prefix / 'share/applications'
     entries.mkdir(parents=True, exist_ok=True)
     shutil.copy2(sources / 'xr-settings/share/xr-settings.desktop', entries)
@@ -108,7 +119,7 @@ def main():
 Version: 1.0.0~ar2+build{build}.git{revision}
 Architecture: amd64
 Maintainer: openKylin XR SIG <xr@lists.openkylin.top>
-Depends: python3, python3-dbus, python3-gi, {dependencies}
+Depends: python3 (>= 3.10), python3-dbus, python3-gi, gir1.2-glib-2.0, {dependencies}
 Recommends: xwayland
 Description: openKylin XR optical desktop for USB-C DisplayPort glasses
  Runs Direct, Wayland, Dock, Control Center and Settings in the logged-in session.

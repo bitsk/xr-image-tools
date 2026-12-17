@@ -149,6 +149,17 @@ def main():
         path = ROOT / 'components.lock.json'
         lock = read(path)
         recipes = read(ROOT / 'build-recipes.json')
+        charter = args.source_cache / 'openkylin-xr-1.0-lumen'
+        if (charter / '.git').exists():
+            project = json.loads(subprocess.check_output(['git', '-C', charter, 'show', 'HEAD:ROADMAP.json']))
+            name, version = project['project'].rsplit(' ', 1)
+            expected = dict(name=name, version=version, codename='{zh}（{en}）'.format(**project['codename']))
+            if args.update:
+                lock['release'] = expected
+            elif lock.get('release') != expected:
+                parser.error('Release metadata differs from the project charter. Run versions --update.')
+        if 'release' not in lock:
+            parser.error('Initialize the release from the project charter with versions --update.')
         releases = refresh_versions(lock, recipes, args.source_cache)
         if (ROOT / '.git').exists():
             base = json.loads(subprocess.check_output(['git', '-C', ROOT, 'show', 'HEAD:components.lock.json']))
@@ -476,6 +487,15 @@ def main():
                             env=component_env, stdout=log, stderr=subprocess.STDOUT)
                 elif recipe['kind'] in ('debian', 'mesa'):
                     source = repo
+                    if name == 'vultra-compositor' and 'package_versions' in lock:
+                        linked_path = out / 'linked-components.json'
+                        write(linked_path, {key: lock['package_versions'][key]['version']
+                                             for key in ('hyperspace-wm', 'xr-protocols')})
+                        component_env['XR_LINKED_COMPONENTS_FILE'] = str(linked_path.resolve())
+                    if name == 'xr-session-manager' and inputs == ROOT:
+                        release_path = out / 'xr-release.json'
+                        write(release_path, lock['release'])
+                        component_env['XR_RELEASE_FILE'] = str(release_path.resolve())
                     if recipe['kind'] == 'mesa':
                         source = out / 'upstream' / name
                         if not source.exists():

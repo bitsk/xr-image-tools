@@ -27,6 +27,14 @@ class ReleaseInputsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'xr-shell produced'):
             check_binary(versions, 'xr-shell', '0.0.1')
 
+    def test_release_identity_is_part_of_the_session_build(self):
+        lock = json.loads((ROOT / 'components.lock.json').read_text())
+        recipes = json.loads((ROOT / 'build-recipes.json').read_text())
+        self.assertTrue(all(lock['release'][k] for k in ('name', 'version', 'codename')))
+        lock['release']['version'] += '.test'
+        with self.assertRaisesRegex(ValueError, 'xr-session-manager'):
+            check_versions(lock, recipes)
+
     def test_linked_sdk_invalidates_consumers(self):
         lock = json.loads((ROOT / 'components.lock.json').read_text())
         recipes = json.loads((ROOT / 'build-recipes.json').read_text())
