@@ -115,7 +115,7 @@
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
-      "commit": "f45656b177e25a0dd93abdd1668ee352612db05b"
+      "commit": "f7d35317932cd69ef99916d650b7ec30d5ea92d0"
     },
     "xr-vendor-assets": {
       "repository": "https://github.com/bitsk/xr-vendor-assets",
@@ -214,8 +214,8 @@
     },
     "xr-wayland": {
       "source": "xr-wayland",
-      "version": "0.1.17+lumen3",
-      "inputs_sha256": "48cb3e6b49dfa175ad05381382fba5baccababcfd32be7b7be85d7d77b6eb7ab"
+      "version": "0.1.17+lumen4",
+      "inputs_sha256": "d0f8c713c61aecea9c6b801df9836ea4253a6835d24a209cdc8a40ee73d22aac"
     },
     "xr-dock": {
       "source": "xr-dock",
