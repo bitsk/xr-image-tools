@@ -48,6 +48,7 @@
     "xr-debug-web",
     "xr-debug-video",
     "ffmpeg",
+    "desktop-file-utils",
     "brightnessctl",
     "power-profiles-daemon",
     "xwayland",

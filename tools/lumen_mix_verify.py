@@ -86,7 +86,8 @@ for app in libreoffice-writer libreoffice-calc libreoffice-impress wps-office-wp
 done
 fc-match -f '%{family}' ':lang=zh-cn' | grep -F 'Noto Sans CJK'
 libreoffice --headless --version
-for name in ffmpeg ffprobe brightnessctl powerprofilesctl wpctl pactl pw-cat pipewire wireplumber Xwayland pluma mate-terminal firefox fcitx5 nmcli bluetoothctl upower; do command -v "$name"; done
+test -s /usr/share/applications/mimeinfo.cache
+for name in update-desktop-database ffplay ffmpeg ffprobe brightnessctl powerprofilesctl wpctl pactl pw-cat pipewire wireplumber Xwayland pluma mate-terminal firefox fcitx5 nmcli bluetoothctl upower; do command -v "$name"; done
 ffmpeg -hide_banner -encoders >/tmp/encoders 2>&1
 grep -w h264_v4l2m2m /tmp/encoders
 grep -w libx264 /tmp/encoders

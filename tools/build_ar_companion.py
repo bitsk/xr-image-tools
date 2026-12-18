@@ -76,7 +76,7 @@ def main():
         directory = prefix / 'share/xr/environments' / cover.parent.name
         directory.mkdir(parents=True, exist_ok=True)
         shutil.copy2(cover, directory)
-    for script in ('xr-settingsd', 'xr_system_info.py', 'xr_lumen_bluetooth.py', 'xr_zhiwei.py', 'xr_zhiwei_host.py'):
+    for script in ('xr-settingsd', 'xr_system_info.py', 'xr_experience.py', 'xr_lumen_bluetooth.py', 'xr_zhiwei.py', 'xr_zhiwei_host.py'):
         shutil.copy2(sources / 'xr-session-manager/bin' / script, prefix / 'bin')
     xr = prefix / 'share/xr'
     xr.mkdir(parents=True, exist_ok=True)

@@ -66,7 +66,7 @@
     },
     "xr-session-manager": {
       "repository": "https://github.com/bitsk/xr-session-manager",
-      "commit": "7a45c87fc1610dff8b5ed71927ec6904e02db511"
+      "commit": "008018ad5c707093960b659ac1c4f53a014a0454"
     },
     "xr-debug-console": {
       "repository": "https://github.com/bitsk/xr-debug-console",
@@ -115,7 +115,7 @@
     },
     "xr-wayland": {
       "repository": "https://github.com/bitsk/xr-wayland",
-      "commit": "b6f5d7da9787287622ece9d8eead1fc0ad52c9d4"
+      "commit": "f45656b177e25a0dd93abdd1668ee352612db05b"
     },
     "xr-vendor-assets": {
       "repository": "https://github.com/bitsk/xr-vendor-assets",
@@ -163,7 +163,7 @@
     },
     "xr-settings": {
       "repository": "https://github.com/bitsk/xr-settings",
-      "commit": "bebd5e37daeddb477a9b856c180210509d9a2a15"
+      "commit": "eca0755c7617c59a33258c3f16adb73d63cbcf78"
     }
   },
   "package_versions": {
@@ -214,8 +214,8 @@
     },
     "xr-wayland": {
       "source": "xr-wayland",
-      "version": "0.1.17+lumen2",
-      "inputs_sha256": "1154d7b8ff83bfd138921c80cc21171a76a3f3733153d3c7500d9566b657751c"
+      "version": "0.1.17+lumen3",
+      "inputs_sha256": "48cb3e6b49dfa175ad05381382fba5baccababcfd32be7b7be85d7d77b6eb7ab"
     },
     "xr-dock": {
       "source": "xr-dock",
@@ -229,8 +229,8 @@
     },
     "xr-settings": {
       "source": "xr-settings",
-      "version": "1.0.20",
-      "inputs_sha256": "f11f2ad7424bbf4e610a4754c261049f210dbaf02c8fe91c3e9f47c276416ada"
+      "version": "1.0.21",
+      "inputs_sha256": "c2ad19ed3fd253442d32824216acf94c2cdd6d4b9386ad6f3c585268417b89d5"
     },
     "xr-environments": {
       "source": "xr-environments",
@@ -239,8 +239,8 @@
     },
     "xr-session-manager": {
       "source": "xr-session-manager",
-      "version": "0.3.42+lumen20",
-      "inputs_sha256": "6bd966456ebc1ef3a092e844457954a03fab5fe491f66c4f24b93d94dc79baae"
+      "version": "0.3.42+lumen21",
+      "inputs_sha256": "169e8eb2ce353d24b4099618d310b4496bf53365313cf7d808ede93b0d564757"
     },
     "xr-files": {
       "source": "xr-files",
